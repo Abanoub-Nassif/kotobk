@@ -6,6 +6,8 @@ import CategoriesSection from '@/components/layout/CategoriesSection'
 import VideosSection from '@/components/layout/VideosSection'
 import CTASection from '@/components/layout/CTASection'
 
+export const dynamic = 'force-dynamic'
+
 async function getHomeData() {
   const [latestBooks, mostRead, bestSellers, freeBooks, paidBooks, featuredBooks, categories, videos] = await Promise.all([
     prisma.book.findMany({

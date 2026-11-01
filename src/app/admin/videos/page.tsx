@@ -1,6 +1,8 @@
 import { prisma } from '@/lib/prisma'
 import VideoManager from './VideoManager'
 
+export const dynamic = 'force-dynamic'
+
 export default async function AdminVideosPage() {
   const [videos, books] = await Promise.all([
     prisma.video.findMany({

@@ -3,6 +3,8 @@ import MainLayout from '@/components/layout/MainLayout'
 import BookCard from '@/components/books/BookCard'
 import Link from 'next/link'
 
+export const dynamic = 'force-dynamic'
+
 interface BooksPageProps {
   searchParams: {
     category?: string

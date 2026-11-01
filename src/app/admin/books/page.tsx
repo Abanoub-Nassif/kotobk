@@ -4,6 +4,8 @@ import Image from 'next/image'
 import { formatPrice } from '@/lib/utils'
 import AdminBookActions from './AdminBookActions'
 
+export const dynamic = 'force-dynamic'
+
 export default async function AdminBooksPage() {
   const books = await prisma.book.findMany({
     orderBy: { createdAt: 'desc' },

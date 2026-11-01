@@ -7,6 +7,8 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { formatPrice, formatDate } from '@/lib/utils'
 
+export const dynamic = 'force-dynamic'
+
 export default async function LibraryPage() {
   const session = await getServerSession(authOptions)
   if (!session) {

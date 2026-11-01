@@ -4,6 +4,8 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { getYouTubeId, getYouTubeThumbnail } from '@/lib/utils'
 
+export const dynamic = 'force-dynamic'
+
 export default async function VideosPage() {
   const videos = await prisma.video.findMany({
     where: { isVisible: true },

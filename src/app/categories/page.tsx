@@ -3,6 +3,8 @@ import MainLayout from '@/components/layout/MainLayout'
 import Link from 'next/link'
 import Image from 'next/image'
 
+export const dynamic = 'force-dynamic'
+
 export default async function CategoriesPage() {
   const categories = await prisma.category.findMany({
     where: { isActive: true },

@@ -4,6 +4,8 @@ import { errorResponse, successResponse, slugify } from '@/lib/utils'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 
+export const dynamic = 'force-dynamic'
+
 export async function GET() {
   try {
     const categories = await prisma.category.findMany({
