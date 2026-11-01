@@ -6,7 +6,7 @@ import { authOptions } from '@/lib/auth'
 
 export const dynamic = 'force-dynamic'
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
     const session = await getServerSession(authOptions)
     if (!session || (session.user as any)?.role !== 'admin') {
@@ -27,7 +27,7 @@ export async function GET() {
           select: { orders: true, library: true },
         },
       },
-    })
+    }).catch(() => [])
 
     return successResponse({ users })
   } catch (error: any) {
