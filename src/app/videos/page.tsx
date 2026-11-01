@@ -1,0 +1,94 @@
+import { prisma } from '@/lib/prisma'
+import MainLayout from '@/components/layout/MainLayout'
+import Link from 'next/link'
+import Image from 'next/image'
+import { getYouTubeId, getYouTubeThumbnail } from '@/lib/utils'
+
+export default async function VideosPage() {
+  const videos = await prisma.video.findMany({
+    where: { isVisible: true },
+    orderBy: { createdAt: 'desc' },
+    include: {
+      book: {
+        select: { id: true, title: true, cover: true },
+      },
+    },
+  })
+
+  return (
+    <MainLayout>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+        <div className="mb-10 text-center">
+          <h1 className="text-3xl sm:text-5xl font-black text-white mb-3">
+            فيديوهات شرح الكتب 🎬
+          </h1>
+          <p className="text-gray-400 text-sm max-w-xl mx-auto">
+            ملخصات مرئية وشروحات تفاعلية لأبرز الكتب لتتعرف على محتواها قبل البدء في القراءة
+          </p>
+        </div>
+
+        {videos.length === 0 ? (
+          <div className="text-center py-20 glass rounded-3xl border border-white/5">
+            <div className="text-6xl mb-4">🎬</div>
+            <h3 className="text-xl font-bold text-white mb-2">لا توجد فيديوهات شرح متاحة حالياً</h3>
+            <p className="text-gray-400 text-sm">سيتم إضافة فيديوهات ملخصات وشروحات للكتب قريباً.</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {videos.map(video => {
+              const ytId = video.youtubeUrl ? getYouTubeId(video.youtubeUrl) : null
+              const thumbnail = video.thumbnail || (ytId ? getYouTubeThumbnail(ytId) : null)
+
+              return (
+                <Link
+                  key={video.id}
+                  href={`/videos/${video.id}`}
+                  className="group glass rounded-2xl overflow-hidden border border-white/5 hover:border-primary/40 transition-all duration-300 hover:shadow-card-hover"
+                >
+                  <div className="relative aspect-video bg-dark-50 overflow-hidden">
+                    {thumbnail ? (
+                      <Image
+                        src={thumbnail}
+                        alt={video.title}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-5xl">🎬</div>
+                    )}
+                    <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                      <div className="w-12 h-12 rounded-full bg-primary/80 backdrop-blur-sm flex items-center justify-center text-white text-lg shadow-purple group-hover:scale-110 transition-transform">
+                        ▶
+                      </div>
+                    </div>
+                    {video.duration && (
+                      <div className="absolute bottom-2 left-2 bg-black/80 px-2 py-0.5 rounded text-[10px] text-white">
+                        {video.duration}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="p-4">
+                    <h3 className="font-bold text-white text-sm mb-1.5 line-clamp-1 group-hover:text-primary-300 transition-colors">
+                      {video.title}
+                    </h3>
+                    {video.book && (
+                      <p className="text-xs text-primary-400 font-medium mb-2">
+                        📖 كتاب: {video.book.title}
+                      </p>
+                    )}
+                    {video.description && (
+                      <p className="text-gray-400 text-xs line-clamp-2 leading-relaxed">
+                        {video.description}
+                      </p>
+                    )}
+                  </div>
+                </Link>
+              )
+            })}
+          </div>
+        )}
+      </div>
+    </MainLayout>
+  )
+}
