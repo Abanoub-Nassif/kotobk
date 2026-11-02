@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import toast from 'react-hot-toast'
+import { UploadButton } from '@/lib/uploadthing'
 
 interface Category {
   id: string
@@ -34,59 +35,7 @@ export default function BookForm({ categories, initialData }: BookFormProps) {
   const [coverUrl, setCoverUrl] = useState(initialData?.cover || '')
   const [pdfUrl, setPdfUrl] = useState(initialData?.pdfFile || '')
 
-  const [uploadingCover, setUploadingCover] = useState(false)
-  const [uploadingPdf, setUploadingPdf] = useState(false)
   const [saving, setSaving] = useState(false)
-
-  const handleUploadCover = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (!file) return
-
-    setUploadingCover(true)
-    const formData = new FormData()
-    formData.append('file', file)
-    formData.append('type', 'covers')
-
-    try {
-      const res = await fetch('/api/upload', { method: 'POST', body: formData })
-      const data = await res.json()
-      if (data.success) {
-        setCoverUrl(data.data.url)
-        toast.success('تم رفع الغلاف بنجاح')
-      } else {
-        toast.error(data.error || 'فشل رفع الغلاف')
-      }
-    } catch {
-      toast.error('حدث خطأ أثناء رفع الغلاف')
-    } finally {
-      setUploadingCover(false)
-    }
-  }
-
-  const handleUploadPdf = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (!file) return
-
-    setUploadingPdf(true)
-    const formData = new FormData()
-    formData.append('file', file)
-    formData.append('type', 'books')
-
-    try {
-      const res = await fetch('/api/upload', { method: 'POST', body: formData })
-      const data = await res.json()
-      if (data.success) {
-        setPdfUrl(data.data.url)
-        toast.success('تم رفع ملف الـ PDF بنجاح')
-      } else {
-        toast.error(data.error || 'فشل رفع الـ PDF')
-      }
-    } catch {
-      toast.error('حدث خطأ أثناء رفع الـ PDF')
-    } finally {
-      setUploadingPdf(false)
-    }
-  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -107,7 +56,7 @@ export default function BookForm({ categories, initialData }: BookFormProps) {
           title,
           author,
           description,
-          categoryId,
+          categoryId: categoryId || null,
           price: isFree ? 0 : parseFloat(String(price)) || 0,
           isFree,
           allowDownload,
@@ -134,7 +83,6 @@ export default function BookForm({ categories, initialData }: BookFormProps) {
       setSaving(false)
     }
   }
-
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -233,32 +181,44 @@ export default function BookForm({ categories, initialData }: BookFormProps) {
                   </div>
                 )}
                 <div className="flex-1">
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={handleUploadCover}
-                    disabled={uploadingCover}
-                    className="text-xs text-gray-400 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary/20 file:text-primary-300 hover:file:bg-primary/30"
+                  <UploadButton
+                    endpoint="coverUploader"
+                    onClientUploadComplete={(res) => {
+                      if (res && res[0]) {
+                        setCoverUrl(res[0].url);
+                        toast.success('تم رفع الغلاف بنجاح سحابياً');
+                      }
+                    }}
+                    onUploadError={(error: Error) => {
+                      toast.error(`حدث خطأ أثناء رفع الغلاف: ${error.message}`);
+                    }}
                   />
-                  {uploadingCover && <p className="text-[10px] text-primary-300 mt-1 animate-pulse">جاري رفع الغلاف...</p>}
                 </div>
               </div>
             </div>
 
             {/* PDF Upload */}
-            <div className="pt-2 border-t border-white/5">
+            <div>
               <label className="block text-xs font-semibold text-gray-300 mb-1.5">ملف الـ PDF *</label>
-              <div className="flex items-center gap-4">
-                <input
-                  type="file"
-                  accept="application/pdf"
-                  onChange={handleUploadPdf}
-                  disabled={uploadingPdf}
-                  className="text-xs text-gray-400 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-600/20 file:text-emerald-300 hover:file:bg-emerald-600/30"
+              <div className="flex flex-col gap-2">
+                <UploadButton
+                  endpoint="pdfUploader"
+                  onClientUploadComplete={(res) => {
+                    if (res && res[0]) {
+                      setPdfUrl(res[0].url);
+                      toast.success('تم رفع ملف الـ PDF بنجاح سحابياً');
+                    }
+                  }}
+                  onUploadError={(error: Error) => {
+                    toast.error(`حدث خطأ أثناء رفع الـ PDF: ${error.message}`);
+                  }}
                 />
+                {pdfUrl && (
+                  <p className="text-xs text-green-400 font-medium truncate mt-1">
+                    ✓ تم تجهيز رابط الملف بنجاح
+                  </p>
+                )}
               </div>
-              {uploadingPdf && <p className="text-[10px] text-emerald-400 mt-1 animate-pulse">جاري رفع وحفظ ملف الـ PDF...</p>}
-              {pdfUrl && <p className="text-[10px] text-emerald-400 mt-1">✓ تم رفع ملف الـ PDF بنجاح وجاهز للقراءة</p>}
             </div>
           </div>
 
@@ -266,99 +226,90 @@ export default function BookForm({ categories, initialData }: BookFormProps) {
           <div className="glass p-6 rounded-3xl border border-white/5 space-y-4">
             <h2 className="text-sm font-bold text-white mb-2">التسعير والصلاحيات</h2>
 
-            {/* Free or Paid */}
-            <div className="flex items-center gap-6">
-              <label className="flex items-center gap-2 cursor-pointer text-xs text-gray-300">
-                <input
-                  type="radio"
-                  name="pricing"
-                  checked={isFree}
-                  onChange={() => setIsFree(true)}
-                  className="text-primary focus:ring-0"
-                />
-                <span>كتاب مجاني 🎁</span>
-              </label>
-
-              <label className="flex items-center gap-2 cursor-pointer text-xs text-gray-300">
-                <input
-                  type="radio"
-                  name="pricing"
-                  checked={!isFree}
-                  onChange={() => setIsFree(false)}
-                  className="text-primary focus:ring-0"
-                />
-                <span>كتاب مدفوع 💎</span>
-              </label>
+            <div className="flex items-center gap-6 p-1 bg-dark-100 rounded-xl border border-white/5 w-fit">
+              <button
+                type="button"
+                onClick={() => setIsFree(true)}
+                className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                  isFree ? 'bg-primary text-white shadow-lg' : 'text-gray-400 hover:text-white'
+                }`}
+              >
+                كتاب مجاني 🎁
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsFree(false)}
+                className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                  !isFree ? 'bg-primary text-white shadow-lg' : 'text-gray-400 hover:text-white'
+                }`}
+              >
+                كتاب مدفوع 💎
+              </button>
             </div>
 
             {!isFree && (
               <div>
-                <label className="block text-xs font-semibold text-gray-300 mb-1.5">السعر (بالجنيه المصري EGP)</label>
+                <label className="block text-xs font-semibold text-gray-300 mb-1.5">سعر الكتاب ($)</label>
                 <input
                   type="number"
                   step="0.01"
-                  min="1"
                   value={price}
                   onChange={e => setPrice(e.target.value)}
+                  required={!isFree}
                   className="input-dark text-sm w-full"
-                  placeholder="50.00"
+                  placeholder="0.00"
                 />
               </div>
             )}
 
-            {/* Checkboxes */}
-            <div className="space-y-2 pt-2 border-t border-white/5">
-              <label className="flex items-center gap-2 text-xs text-gray-300 cursor-pointer">
+            <div className="space-y-3 pt-2">
+              <label className="flex items-center gap-3 cursor-pointer group">
                 <input
                   type="checkbox"
                   checked={allowDownload}
                   onChange={e => setAllowDownload(e.target.checked)}
-                  className="rounded text-primary focus:ring-0"
+                  className="checkbox-dark"
                 />
-                <span>السماح بتحميل الـ PDF (إذا تم إلغاؤه ستتاح القراءة داخل الموقع فقط)</span>
+                <span className="text-xs text-gray-300 group-hover:text-white transition-colors">
+                  السماح بتحميل الـ PDF (إذا تم إلغاؤه ستتاح القراءة أونلاين فقط)
+                </span>
               </label>
 
-              <label className="flex items-center gap-2 text-xs text-gray-300 cursor-pointer">
+              <label className="flex items-center gap-3 cursor-pointer group">
                 <input
                   type="checkbox"
                   checked={isPublished}
                   onChange={e => setIsPublished(e.target.checked)}
-                  className="rounded text-primary focus:ring-0"
+                  className="checkbox-dark"
                 />
-                <span>نشر الكتاب فوراً في المتجر (متاح للجميع)</span>
+                <span className="text-xs text-gray-300 group-hover:text-white transition-colors">
+                  نشر الكتاب مباشرة فور الحفظ
+                </span>
               </label>
 
-              <label className="flex items-center gap-2 text-xs text-gray-300 cursor-pointer">
+              <label className="flex items-center gap-3 cursor-pointer group">
                 <input
                   type="checkbox"
                   checked={isFeatured}
                   onChange={e => setIsFeatured(e.target.checked)}
-                  className="rounded text-primary focus:ring-0"
+                  className="checkbox-dark"
                 />
-                <span>إظهار في قسم الكتب المميزة في الصفحة الرئيسية</span>
+                <span className="text-xs text-gray-300 group-hover:text-white transition-colors">
+                  تمييز الكتاب (بالمعروضة الرئيسية) ⭐
+                </span>
               </label>
             </div>
           </div>
+
+          <button
+            type="submit"
+            disabled={saving}
+            className="w-full btn-primary py-3 rounded-2xl font-bold text-sm shadow-xl disabled:opacity-50"
+          >
+            {saving ? 'جاري الحفظ...' : isEditing ? 'تحديث بيانات الكتاب' : 'حفظ ونشر الكتاب الجديد'}
+          </button>
         </div>
-      </div>
 
-      {/* Submit Button */}
-      <div className="flex justify-end gap-3 pt-4 border-t border-white/5">
-        <button
-          type="button"
-          onClick={() => router.back()}
-          className="btn-secondary text-xs px-6 py-3 rounded-xl"
-        >
-          إلغاء
-        </button>
-
-        <button
-          type="submit"
-          disabled={saving || uploadingPdf || uploadingCover}
-          className="btn-primary text-xs px-8 py-3 rounded-xl font-bold shadow-purple disabled:opacity-50"
-        >
-          {saving ? 'جاري الحفظ...' : isEditing ? 'تحديث بيانات الكتاب' : 'حفظ ونشر الكتاب'}
-        </button>
       </div>
     </form>
   )
