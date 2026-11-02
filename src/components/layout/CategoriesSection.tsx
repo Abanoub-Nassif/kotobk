@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import Image from 'next/image'
+import ImageWithFallback from '@/components/ImageWithFallback'
 
 interface Category {
   id: string
@@ -46,11 +46,15 @@ export default function CategoriesSection({ categories }: { categories: Category
               >
                 <div className="relative h-24 bg-gradient-to-br from-dark-50 to-dark-100 overflow-hidden">
                   {cat.image ? (
-                    <Image
+                    <ImageWithFallback
                       src={cat.image}
                       alt={cat.name}
-                      fill
                       className="object-cover opacity-60 group-hover:opacity-80 transition-opacity group-hover:scale-105 transition-transform duration-500"
+                      fallback={
+                        <span className="text-4xl opacity-60">
+                          {cat.icon || categoryIcons.default}
+                        </span>
+                      }
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center">

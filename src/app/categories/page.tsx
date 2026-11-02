@@ -1,7 +1,7 @@
 import { prisma } from '@/lib/prisma'
 import MainLayout from '@/components/layout/MainLayout'
 import Link from 'next/link'
-import Image from 'next/image'
+import ImageWithFallback from '@/components/ImageWithFallback'
 
 export const dynamic = 'force-dynamic'
 
@@ -46,11 +46,13 @@ export default async function CategoriesPage() {
               >
                 <div className="relative h-36 bg-dark-50 overflow-hidden">
                   {cat.image ? (
-                    <Image
+                    <ImageWithFallback
                       src={cat.image}
                       alt={cat.name}
-                      fill
                       className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-60 group-hover:opacity-80"
+                      fallback={
+                        <span className="text-5xl">{cat.icon || '📚'}</span>
+                      }
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary-950 to-dark-50 text-5xl">

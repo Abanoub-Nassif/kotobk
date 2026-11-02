@@ -1,12 +1,12 @@
 'use client'
 
 import Link from 'next/link'
-import Image from 'next/image'
 import { useState } from 'react'
 import { useSession } from 'next-auth/react'
 import { useCart } from '@/hooks/useCart'
 import { formatPrice } from '@/lib/utils'
 import toast from 'react-hot-toast'
+import ImageWithFallback from '@/components/ImageWithFallback'
 
 interface Book {
   id: string
@@ -79,12 +79,16 @@ export default function BookCard({ book }: { book: Book }) {
         {/* Cover */}
         <div className="relative aspect-[3/4] bg-dark-50 overflow-hidden">
           {book.cover ? (
-            <Image
+            <ImageWithFallback
               src={book.cover}
               alt={book.title}
-              fill
               className="object-cover group-hover:scale-105 transition-transform duration-500"
-              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+              fallback={
+                <div className="text-center">
+                  <div className="text-6xl mb-2">📗</div>
+                  <p className="text-gray-600 text-xs px-2 line-clamp-2">{book.title}</p>
+                </div>
+              }
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-dark-50 to-dark-100">

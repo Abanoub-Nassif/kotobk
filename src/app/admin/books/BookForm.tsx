@@ -2,9 +2,9 @@
 
 import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import Image from 'next/image'
 import toast from 'react-hot-toast'
 import { UploadButton } from '@/lib/uploadthing'
+import ImageWithFallback from '@/components/ImageWithFallback'
 
 interface Category {
   id: string
@@ -177,7 +177,12 @@ export default function BookForm({ categories, initialData }: BookFormProps) {
               <div className="flex items-center gap-4">
                 {coverUrl && (
                   <div className="relative w-16 h-20 rounded-lg overflow-hidden glass shrink-0">
-                    <Image src={coverUrl} alt="Cover" fill className="object-cover" />
+                    <ImageWithFallback
+                      src={coverUrl}
+                      alt="غلاف الكتاب"
+                      className="object-cover"
+                      fallback={<span className="text-2xl">📘</span>}
+                    />
                   </div>
                 )}
                 <div className="flex-1">

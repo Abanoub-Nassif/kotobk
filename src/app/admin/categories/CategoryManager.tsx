@@ -2,8 +2,8 @@
 
 import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import Image from 'next/image'
 import toast from 'react-hot-toast'
+import { UploadButton } from '@/lib/uploadthing'
 
 interface Category {
   id: string
@@ -26,26 +26,6 @@ export default function CategoryManager({ initialCategories }: { initialCategori
   const [imageUrl, setImageUrl] = useState('')
   const [loading, setLoading] = useState(false)
   const [editingId, setEditingId] = useState<string | null>(null)
-
-  const handleUploadImage = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (!file) return
-
-    const formData = new FormData()
-    formData.append('file', file)
-    formData.append('type', 'categories')
-
-    try {
-      const res = await fetch('/api/upload', { method: 'POST', body: formData })
-      const data = await res.json()
-      if (data.success) {
-        setImageUrl(data.data.url)
-        toast.success('تم رفع صورة التصنيف')
-      }
-    } catch {
-      toast.error('فشل رفع الصورة')
-    }
-  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -162,11 +142,18 @@ export default function CategoryManager({ initialCategories }: { initialCategori
 
         <div>
           <label className="block text-xs font-semibold text-gray-300 mb-1">صورة التصنيف</label>
-          <input
-            type="file"
-            accept="image/*"
-            onChange={handleUploadImage}
-            className="text-xs text-gray-400 file:py-1 file:px-2 file:rounded file:border-0 file:text-[11px] file:bg-primary/20 file:text-primary-300"
+          <UploadButton
+            endpoint="coverUploader"
+            onClientUploadComplete={(files) => {
+              const file = files?.[0]
+              if (file) {
+                setImageUrl(file.url)
+                toast.success('تم رفع صورة التصنيف بنجاح')
+              }
+            }}
+            onUploadError={(error: Error) => {
+              toast.error(`فشل رفع صورة التصنيف: ${error.message}`)
+            }}
           />
         </div>
 

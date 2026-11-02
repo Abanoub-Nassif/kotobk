@@ -239,6 +239,11 @@ body {
 
 /* Badge */
 .badge-free {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.25;
+  white-space: nowrap;
   background: linear-gradient(135deg, #10B981, #059669);
   color: white;
   font-size: 0.7rem;
@@ -248,6 +253,11 @@ body {
 }
 
 .badge-paid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.25;
+  white-space: nowrap;
   background: linear-gradient(135deg, #D4AF37, #B8941F);
   color: #0A0A0F;
   font-size: 0.7rem;
@@ -257,6 +267,11 @@ body {
 }
 
 .badge-featured {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.25;
+  white-space: nowrap;
   background: linear-gradient(135deg, #7C3AED, #5B21B6);
   color: white;
   font-size: 0.7rem;

@@ -1,12 +1,12 @@
 import { prisma } from '@/lib/prisma'
 import MainLayout from '@/components/layout/MainLayout'
-import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { formatPrice, formatDate } from '@/lib/utils'
 import BookCard from '@/components/books/BookCard'
+import ImageWithFallback from '@/components/ImageWithFallback'
 import BookActionButtons from './BookActionButtons'
 import ReviewSection from './ReviewSection'
 
@@ -85,12 +85,16 @@ export default async function BookDetailsPage({ params }: BookPageProps) {
           <div className="md:col-span-5 lg:col-span-4 flex justify-center">
             <div className="relative w-full max-w-sm aspect-[3/4] rounded-2xl overflow-hidden glass border border-primary/30 shadow-purple-lg">
               {book.cover ? (
-                <Image
+                <ImageWithFallback
                   src={book.cover}
                   alt={book.title}
-                  fill
                   className="object-cover"
-                  priority
+                  fallback={
+                    <div className="flex flex-col items-center justify-center">
+                      <span className="text-8xl mb-4">📖</span>
+                      <span className="text-gray-400 text-sm">{book.title}</span>
+                    </div>
+                  }
                 />
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center bg-dark-50">

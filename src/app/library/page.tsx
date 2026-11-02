@@ -4,7 +4,7 @@ import { authOptions } from '@/lib/auth'
 import { redirect } from 'next/navigation'
 import MainLayout from '@/components/layout/MainLayout'
 import Link from 'next/link'
-import Image from 'next/image'
+import ImageWithFallback from '@/components/ImageWithFallback'
 import { formatPrice, formatDate } from '@/lib/utils'
 
 export const dynamic = 'force-dynamic'
@@ -79,7 +79,12 @@ export default async function LibraryPage() {
             <div className="flex items-center gap-5">
               <div className="relative w-20 h-28 rounded-xl overflow-hidden glass shrink-0">
                 {lastReadItem.book.cover ? (
-                  <Image src={lastReadItem.book.cover} alt={lastReadItem.book.title} fill className="object-cover" />
+                  <ImageWithFallback
+                    src={lastReadItem.book.cover}
+                    alt={lastReadItem.book.title}
+                    className="object-cover"
+                    fallback={<span className="text-3xl">📘</span>}
+                  />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-3xl">📘</div>
                 )}
@@ -125,7 +130,12 @@ export default async function LibraryPage() {
                 <div key={item.id} className="glass rounded-2xl overflow-hidden border border-white/5 p-3 flex flex-col justify-between">
                   <div className="relative aspect-[3/4] rounded-xl overflow-hidden mb-3 bg-dark-50">
                     {item.book.cover ? (
-                      <Image src={item.book.cover} alt={item.book.title} fill className="object-cover" />
+                      <ImageWithFallback
+                        src={item.book.cover}
+                        alt={item.book.title}
+                        className="object-cover"
+                        fallback={<span className="text-4xl">📗</span>}
+                      />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-4xl">📗</div>
                     )}

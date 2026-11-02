@@ -4,7 +4,7 @@ import React from 'react'
 import MainLayout from '@/components/layout/MainLayout'
 import { useCart } from '@/hooks/useCart'
 import Link from 'next/link'
-import Image from 'next/image'
+import ImageWithFallback from '@/components/ImageWithFallback'
 import { formatPrice } from '@/lib/utils'
 
 export default function CartPage() {
@@ -51,7 +51,12 @@ export default function CartPage() {
                   <div className="flex items-center gap-4">
                     <div className="relative w-16 h-20 rounded-xl overflow-hidden glass bg-dark-50 shrink-0">
                       {item.cover ? (
-                        <Image src={item.cover} alt={item.title} fill className="object-cover" />
+                        <ImageWithFallback
+                          src={item.cover}
+                          alt={item.title}
+                          className="object-cover"
+                          fallback={<span className="text-2xl">📘</span>}
+                        />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center text-2xl">📘</div>
                       )}

@@ -1,8 +1,8 @@
 import { prisma } from '@/lib/prisma'
 import Link from 'next/link'
-import Image from 'next/image'
 import { formatPrice } from '@/lib/utils'
 import AdminBookActions from './AdminBookActions'
+import ImageWithFallback from '@/components/ImageWithFallback'
 
 export const dynamic = 'force-dynamic'
 
@@ -61,7 +61,12 @@ export default async function AdminBooksPage() {
                       <div className="flex items-center gap-3">
                         <div className="relative w-10 h-14 rounded-lg overflow-hidden bg-dark-50 shrink-0">
                           {book.cover ? (
-                            <Image src={book.cover} alt={book.title} fill className="object-cover" />
+                            <ImageWithFallback
+                              src={book.cover}
+                              alt={book.title}
+                              className="object-cover"
+                              fallback={<span className="text-lg">📘</span>}
+                            />
                           ) : (
                             <div className="w-full h-full flex items-center justify-center text-lg">📘</div>
                           )}
