@@ -4,7 +4,8 @@ const nextConfig = {
     serverComponentsExternalPackages: ['@prisma/client', 'bcryptjs'],
   },
   images: {
-    domains: ['localhost', 'img.youtube.com', 'i.ytimg.com'],
+    // تم إضافة 'utfs.io' هنا للسماح بعرض أغلفة الكتب المرفوعة سحابياً
+    domains: ['localhost', 'img.youtube.com', 'i.ytimg.com', 'utfs.io'],
     unoptimized: true,
   },
   webpack: (config) => {
