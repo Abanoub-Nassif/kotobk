@@ -14,6 +14,12 @@ export const ourFileRouter = {
       console.log("PDF upload complete. URL:", file.url);
       return { url: file.url };
     }),
+
+  bookImageUploader: f({ image: { maxFileSize: "10MB", maxFileCount: 1 } })
+    .onUploadComplete(async ({ file }) => {
+      console.log("Book image upload complete. URL:", file.url);
+      return { url: file.url };
+    }),
 } satisfies FileRouter;
 
 export type OurFileRouter = typeof ourFileRouter;

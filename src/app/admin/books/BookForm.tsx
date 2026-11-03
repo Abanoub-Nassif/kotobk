@@ -34,6 +34,9 @@ export default function BookForm({ categories, initialData }: BookFormProps) {
 
   const [coverUrl, setCoverUrl] = useState(initialData?.cover || '')
   const [pdfUrl, setPdfUrl] = useState(initialData?.pdfFile || '')
+  const [bookFileType, setBookFileType] = useState<'pdf' | 'image'>(
+    /\.(avif|gif|jpe?g|png|webp|bmp)(?:$|[?#])/i.test(initialData?.pdfFile || '') ? 'image' : 'pdf'
+  )
 
   const [saving, setSaving] = useState(false)
 
@@ -204,18 +207,22 @@ export default function BookForm({ categories, initialData }: BookFormProps) {
 
             {/* PDF Upload */}
             <div>
-              <label className="block text-xs font-semibold text-gray-300 mb-1.5">ملف الـ PDF *</label>
+                <label className="block text-xs font-semibold text-gray-300 mb-1.5">ملف القراءة *</label>
               <div className="flex flex-col gap-2">
+                <select value={bookFileType} onChange={e => setBookFileType(e.target.value as 'pdf' | 'image')} className="input-dark text-sm w-full bg-dark-50">
+                  <option value="pdf">ملف PDF</option>
+                  <option value="image">صورة للقراءة</option>
+                </select>
                 <UploadButton
-                  endpoint="pdfUploader"
+                  endpoint={bookFileType === 'pdf' ? 'pdfUploader' : 'bookImageUploader'}
                   onClientUploadComplete={(res) => {
                     if (res && res[0]) {
-                      setPdfUrl(res[0].url);
-                      toast.success('تم رفع ملف الـ PDF بنجاح سحابياً');
+                      setPdfUrl(bookFileType === 'image' ? `${res[0].url}#image` : res[0].url);
+                      toast.success(bookFileType === 'pdf' ? 'تم رفع ملف الـ PDF بنجاح سحابياً' : 'تم رفع صورة الكتاب بنجاح');
                     }
                   }}
                   onUploadError={(error: Error) => {
-                    toast.error(`حدث خطأ أثناء رفع الـ PDF: ${error.message}`);
+                    toast.error(`حدث خطأ أثناء رفع الملف: ${error.message}`);
                   }}
                 />
                 {pdfUrl && (

@@ -27,6 +27,7 @@ export default function PDFViewer({
   const [isFullScreen, setIsFullScreen] = useState(false)
   const [jumpPage, setJumpPage] = useState(String(initialPage))
   const [savingProgress, setSavingProgress] = useState(false)
+  const isImage = pdfUrl.endsWith('#image') || /\.(avif|gif|jpe?g|png|webp|bmp)(?:$|[?#])/i.test(pdfUrl)
 
   // Save reading progress on unmount or page change
   useEffect(() => {
@@ -77,7 +78,7 @@ export default function PDFViewer({
   }
 
   // Construct PDF URL with parameters for native embedding viewer
-  const viewerUrl = `${pdfUrl}#page=${currentPage}&zoom=${zoom}`
+  const viewerUrl = `${pdfUrl.split('#')[0]}#page=${currentPage}&zoom=${zoom}`
 
   return (
     <div className={`flex flex-col bg-dark-400 text-white select-none ${isFullScreen ? 'fixed inset-0 z-50 h-screen' : 'min-h-[85vh] rounded-2xl overflow-hidden border border-primary/20 shadow-purple-lg'}`}>
@@ -100,7 +101,7 @@ export default function PDFViewer({
         </div>
 
         {/* Page navigation */}
-        <div className="flex items-center gap-2">
+        {!isImage && <div className="flex items-center gap-2">
           <button
             onClick={handlePrevPage}
             disabled={currentPage <= 1}
@@ -128,11 +129,11 @@ export default function PDFViewer({
           >
             التالي
           </button>
-        </div>
+        </div>}
 
         {/* Zoom & Screen Controls */}
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1 bg-white/5 rounded-lg px-2 py-1">
+          {!isImage && <div className="flex items-center gap-1 bg-white/5 rounded-lg px-2 py-1">
             <button
               onClick={() => setZoom(prev => Math.max(50, prev - 15))}
               className="text-gray-300 hover:text-white px-1.5 py-0.5 text-xs font-bold"
@@ -148,7 +149,7 @@ export default function PDFViewer({
             >
               +
             </button>
-          </div>
+          </div>}
 
           <button
             onClick={toggleFullScreen}
@@ -177,11 +178,16 @@ export default function PDFViewer({
 
       {/* Embedded PDF iframe / object */}
       <div className="flex-1 w-full h-full min-h-[75vh] bg-[#12121A] relative flex items-center justify-center">
-        <iframe
-          src={viewerUrl}
-          className="w-full h-full min-h-[75vh] border-0"
-          title={title}
-        />
+        {isImage ? (
+          <img src={pdfUrl} alt={title} className="max-h-[85vh] max-w-full object-contain" />
+        ) : (
+          <>
+            <iframe src={viewerUrl} className="w-full h-full min-h-[75vh] border-0" title={title} />
+            <a href={pdfUrl} target="_blank" rel="noreferrer" className="absolute bottom-3 left-3 rounded-lg bg-dark-50/90 px-3 py-2 text-xs text-white shadow-lg hover:bg-primary">
+              فتح ملف PDF في نافذة جديدة
+            </a>
+          </>
+        )}
       </div>
 
       {/* Bottom Info Bar */}
