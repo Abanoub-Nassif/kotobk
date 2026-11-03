@@ -58,7 +58,7 @@ git push -u origin main
 - `ADMIN_EMAIL` (بريدك الإلكتروني)
 - `ADMIN_PASSWORD` (كلمة مرور الأدمن)
 - `SUPABASE_URL` (رابط مشروع Supabase)
-- `SUPABASE_SERVICE_ROLE_KEY` (مفتاح الخدمة السري؛ لا تضفه ببادئة `NEXT_PUBLIC_`)
+- `SUPABASE_SECRET_KEY` (مفتاح `sb_secret_`؛ لا تضفه ببادئة `NEXT_PUBLIC_`)
 - `SUPABASE_STORAGE_BUCKET` (`kotobk-files`)
 
 قبل النشر، أنشئ Storage bucket خاصاً باسم `kotobk-files` في مشروع Supabase، واضبط الحد الأقصى للملف على 32 MB أو أكثر. الملفات الجديدة تُرفع بروابط مؤقتة، وتُعرض عبر الموقع.

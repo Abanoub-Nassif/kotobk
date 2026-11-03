@@ -3,11 +3,11 @@ import { PrismaClient } from '@prisma/client'
 
 const prisma = new PrismaClient()
 const supabaseUrl = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '').replace(/\/$/, '')
-const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+const serviceKey = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY
 const bucket = process.env.SUPABASE_STORAGE_BUCKET || 'kotobk-files'
 
 if (!supabaseUrl || !serviceKey) {
-  throw new Error('Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY before running this migration.')
+  throw new Error('Set SUPABASE_URL and SUPABASE_SECRET_KEY before running this migration.')
 }
 
 const uploadthingHost = host => host === 'utfs.io' || host.endsWith('.utfs.io') ||

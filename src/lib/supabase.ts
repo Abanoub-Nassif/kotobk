@@ -1,8 +1,8 @@
 export function getSupabaseConfig() {
   const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+  const serviceKey = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY
   if (!url || !serviceKey) {
-    throw new Error('Supabase is not configured. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.')
+    throw new Error('Supabase is not configured. Set SUPABASE_URL and SUPABASE_SECRET_KEY.')
   }
   return { url: url.replace(/\/$/, ''), serviceKey }
 }
