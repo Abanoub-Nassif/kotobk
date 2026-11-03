@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
+import { createSupabaseSignedRead } from '@/lib/supabase'
 
 export const dynamic = 'force-dynamic'
 
@@ -9,7 +10,7 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
   try {
     const book = await prisma.book.findUnique({
       where: { id: params.id },
-      select: { id: true, pdfFile: true, isFree: true, isPublished: true },
+      select: { id: true, title: true, pdfFile: true, isFree: true, isPublished: true },
     })
 
     if (!book?.pdfFile || !book.isPublished) {
@@ -38,11 +39,21 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
     if (!hasAccess) return new Response('غير مصرح', { status: userId ? 403 : 401 })
 
     const rawUrl = book.pdfFile.split('#')[0]
-    const fileUrl = rawUrl.startsWith('/')
-      ? new URL(rawUrl, request.nextUrl.origin)
-      : new URL(rawUrl)
+    let fileUrl: URL
+    let isSupabaseFile = false
+    if (rawUrl.startsWith('supabase:')) {
+      const key = rawUrl.slice('supabase:'.length)
+      const bucket = process.env.SUPABASE_STORAGE_BUCKET || 'kotobk-files'
+      const signedUrl = await createSupabaseSignedRead(bucket, key, 120)
+      fileUrl = new URL(signedUrl)
+      isSupabaseFile = true
+    } else {
+      fileUrl = rawUrl.startsWith('/')
+        ? new URL(rawUrl, request.nextUrl.origin)
+        : new URL(rawUrl)
+    }
 
-    if (fileUrl.origin !== request.nextUrl.origin) {
+    if (!isSupabaseFile && fileUrl.origin !== request.nextUrl.origin) {
       const host = fileUrl.hostname.toLowerCase()
       const allowedHost = host === 'utfs.io' || host.endsWith('.utfs.io') ||
         host === 'ufs.sh' || host.endsWith('.ufs.sh') ||
@@ -64,9 +75,10 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
       return new Response('تعذر تحميل الملف من مصدره', { status: upstream.status })
     }
 
+    const safeTitle = book.title.replace(/[\r\n"\\]/g, '_').slice(0, 120) || 'book'
     const headers = new Headers({
       'Content-Type': upstream.headers.get('content-type') || 'application/octet-stream',
-      'Content-Disposition': 'inline',
+      'Content-Disposition': `inline; filename="book.pdf"; filename*=UTF-8''${encodeURIComponent(`${safeTitle}.pdf`)}`,
       'Cache-Control': 'private, no-store',
       'X-Content-Type-Options': 'nosniff',
     })

@@ -3,7 +3,7 @@
 import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import toast from 'react-hot-toast'
-import { UploadButton } from '@/lib/uploadthing'
+import StorageUploadButton from '@/components/StorageUploadButton'
 
 interface Category {
   id: string
@@ -142,19 +142,7 @@ export default function CategoryManager({ initialCategories }: { initialCategori
 
         <div>
           <label className="block text-xs font-semibold text-gray-300 mb-1">صورة التصنيف</label>
-          <UploadButton
-            endpoint="coverUploader"
-            onClientUploadComplete={(files) => {
-              const file = files?.[0]
-              if (file) {
-                setImageUrl(file.url)
-                toast.success('تم رفع صورة التصنيف بنجاح')
-              }
-            }}
-            onUploadError={(error: Error) => {
-              toast.error(`فشل رفع صورة التصنيف: ${error.message}`)
-            }}
-          />
+          <StorageUploadButton purpose="category" onUploadComplete={setImageUrl} label="رفع صورة التصنيف" />
         </div>
 
         <div className="flex gap-2 pt-2">

@@ -3,7 +3,7 @@
 import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import toast from 'react-hot-toast'
-import { UploadButton } from '@/lib/uploadthing'
+import StorageUploadButton from '@/components/StorageUploadButton'
 import ImageWithFallback from '@/components/ImageWithFallback'
 
 interface Category {
@@ -189,18 +189,7 @@ export default function BookForm({ categories, initialData }: BookFormProps) {
                   </div>
                 )}
                 <div className="flex-1">
-                  <UploadButton
-                    endpoint="coverUploader"
-                    onClientUploadComplete={(res) => {
-                      if (res && res[0]) {
-                        setCoverUrl(res[0].url);
-                        toast.success('تم رفع الغلاف بنجاح سحابياً');
-                      }
-                    }}
-                    onUploadError={(error: Error) => {
-                      toast.error(`حدث خطأ أثناء رفع الغلاف: ${error.message}`);
-                    }}
-                  />
+                  <StorageUploadButton purpose="cover" onUploadComplete={setCoverUrl} label="رفع صورة الغلاف" />
                 </div>
               </div>
             </div>
@@ -213,17 +202,10 @@ export default function BookForm({ categories, initialData }: BookFormProps) {
                   <option value="pdf">ملف PDF</option>
                   <option value="image">صورة للقراءة</option>
                 </select>
-                <UploadButton
-                  endpoint={bookFileType === 'pdf' ? 'pdfUploader' : 'bookImageUploader'}
-                  onClientUploadComplete={(res) => {
-                    if (res && res[0]) {
-                      setPdfUrl(bookFileType === 'image' ? `${res[0].url}#image` : res[0].url);
-                      toast.success(bookFileType === 'pdf' ? 'تم رفع ملف الـ PDF بنجاح سحابياً' : 'تم رفع صورة الكتاب بنجاح');
-                    }
-                  }}
-                  onUploadError={(error: Error) => {
-                    toast.error(`حدث خطأ أثناء رفع الملف: ${error.message}`);
-                  }}
+                <StorageUploadButton
+                  purpose={bookFileType === 'pdf' ? 'book-pdf' : 'book-image'}
+                  onUploadComplete={setPdfUrl}
+                  label={bookFileType === 'pdf' ? 'رفع ملف PDF' : 'رفع صورة للقراءة'}
                 />
                 {pdfUrl && (
                   <p className="text-xs text-green-400 font-medium truncate mt-1">
