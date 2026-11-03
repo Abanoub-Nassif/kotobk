@@ -15,7 +15,7 @@ export const ourFileRouter = {
       return { url: file.url };
     }),
 
-  bookImageUploader: f({ image: { maxFileSize: "10MB", maxFileCount: 1 } })
+  bookImageUploader: f({ image: { maxFileSize: "8MB", maxFileCount: 1 } })
     .onUploadComplete(async ({ file }) => {
       console.log("Book image upload complete. URL:", file.url);
       return { url: file.url };
