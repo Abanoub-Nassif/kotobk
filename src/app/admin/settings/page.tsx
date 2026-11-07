@@ -8,6 +8,7 @@ export default function AdminSettingsPage() {
   const [contactEmail, setContactEmail] = useState('contact@kotobk.com')
   const [currency, setCurrency] = useState('EGP')
   const [allowGuestBrowse, setAllowGuestBrowse] = useState(true)
+  const [requireLoginToRead, setRequireLoginToRead] = useState(false)
   const [facebookUrl, setFacebookUrl] = useState('')
   const [twitterUrl, setTwitterUrl] = useState('')
   const [instagramUrl, setInstagramUrl] = useState('')
@@ -28,6 +29,7 @@ export default function AdminSettingsPage() {
           if (s.contactEmail) setContactEmail(s.contactEmail)
           if (s.currency) setCurrency(s.currency)
           if (s.allowGuestBrowse !== undefined) setAllowGuestBrowse(s.allowGuestBrowse === 'true')
+          if (s.requireLoginToRead !== undefined) setRequireLoginToRead(s.requireLoginToRead === 'true')
           if (s.facebookUrl) setFacebookUrl(s.facebookUrl)
           if (s.twitterUrl) setTwitterUrl(s.twitterUrl)
           if (s.instagramUrl) setInstagramUrl(s.instagramUrl)
@@ -55,6 +57,7 @@ export default function AdminSettingsPage() {
           contactEmail,
           currency,
           allowGuestBrowse: String(allowGuestBrowse),
+          requireLoginToRead: String(requireLoginToRead),
           facebookUrl,
           twitterUrl,
           instagramUrl,
@@ -190,6 +193,19 @@ export default function AdminSettingsPage() {
                 className="rounded text-primary focus:ring-0"
               />
               <span>السماح للزوار غير المسجلين بتصفح واجهة المتجر والكتب</span>
+            </label>
+
+            <label className="flex items-center gap-2 text-xs text-gray-300 cursor-pointer bg-white/[0.02] p-3 rounded-xl border border-white/5 hover:border-primary/30 transition-all">
+              <input
+                type="checkbox"
+                checked={requireLoginToRead}
+                onChange={e => setRequireLoginToRead(e.target.checked)}
+                className="rounded text-primary focus:ring-0 w-4 h-4"
+              />
+              <div>
+                <span className="font-bold text-white block">إلزام تسجيل الدخول لقراءة الكتب (الكتب المجانية والمدفوعة) 🔒</span>
+                <span className="text-[11px] text-gray-400 block mt-0.5">عند تفعيل هذا الخيار، سيتم تحويل أي زائر يفتح قارئ الكتاب مباشرة لصفحة تسجيل الدخول قبل السماح له بالقراءة.</span>
+              </div>
             </label>
           </div>
         </div>

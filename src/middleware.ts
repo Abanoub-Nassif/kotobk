@@ -19,7 +19,7 @@ export async function middleware(request: NextRequest) {
   // Protect authenticated routes
   if (pathname.startsWith('/library') || pathname.startsWith('/profile')) {
     if (!token) {
-      return NextResponse.redirect(new URL(`/auth/login?callbackUrl=${pathname}`, request.url))
+      return NextResponse.redirect(new URL(`/auth/login?callbackUrl=${encodeURIComponent(pathname)}`, request.url))
     }
   }
 
@@ -30,15 +30,7 @@ export async function middleware(request: NextRequest) {
 
   return NextResponse.next()
 }
-import { withAuth } from 'next-auth/middleware'
-
-export default withAuth({
-  callbacks: {
-    authorized: ({ token }) => token?.role === 'admin',
-  },
-})
 
 export const config = {
   matcher: ['/admin/:path*', '/library/:path*', '/profile/:path*', '/auth/:path*'],
 }
-

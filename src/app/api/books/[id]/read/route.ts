@@ -4,9 +4,22 @@ import { errorResponse, successResponse } from '@/lib/utils'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 
+export const dynamic = 'force-dynamic'
+
 export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
   try {
     const session = await getServerSession(authOptions)
+    
+    // Check if login is required
+    const settingRecord = await prisma.siteSettings.findUnique({
+      where: { key: 'requireLoginToRead' },
+    }).catch(() => null)
+
+    const requireLoginToRead = settingRecord?.value === 'true'
+    if (requireLoginToRead && !session) {
+      return errorResponse('يجب تسجيل الدخول لقراءة الكتب', 401)
+    }
+
     const book = await prisma.book.findUnique({
       where: { id: params.id },
       select: {
@@ -36,7 +49,7 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
     if (userRole === 'admin') {
       hasAccess = true
     }
-    // 2. If free book, free access for all (even guests, or logged in)
+    // 2. If free book, access granted
     else if (book.isFree) {
       hasAccess = true
     }
@@ -46,7 +59,6 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
         return errorResponse('يرجى تسجيل الدخول للتحقق من ملكية هذا الكتاب', 401)
       }
 
-      // Check if user has an item in library or a completed order
       const purchase = await prisma.orderItem.findFirst({
         where: {
           bookId: book.id,

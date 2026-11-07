@@ -13,6 +13,18 @@ export default async function BookReaderPage({ params }: ReadPageProps) {
   const userId = (session?.user as any)?.id
   const userRole = (session?.user as any)?.role
 
+  // Fetch site settings to check if login is required to read
+  const settingRecord = await prisma.siteSettings.findUnique({
+    where: { key: 'requireLoginToRead' },
+  }).catch(() => null)
+
+  const requireLoginToRead = settingRecord?.value === 'true'
+
+  // If reading requires login and user is not logged in
+  if (requireLoginToRead && !session) {
+    redirect(`/auth/login?callbackUrl=${encodeURIComponent(`/books/${params.id}/read`)}`)
+  }
+
   const book = await prisma.book.findUnique({
     where: { id: params.id },
     select: {
@@ -34,9 +46,13 @@ export default async function BookReaderPage({ params }: ReadPageProps) {
   // Access check
   let hasAccess = false
 
-  if (userRole === 'admin' || book.isFree) {
+  if (userRole === 'admin') {
+    hasAccess = true
+  } else if (book.isFree) {
+    // If it's a free book, access is granted (login check already handled above if enabled)
     hasAccess = true
   } else if (userId) {
+    // Paid book: must be purchased
     const purchase = await prisma.orderItem.findFirst({
       where: {
         bookId: book.id,
