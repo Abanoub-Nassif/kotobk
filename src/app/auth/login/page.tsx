@@ -72,7 +72,9 @@ function LoginForm() {
         <div>
           <div className="flex items-center justify-between mb-1.5">
             <label className="text-xs font-semibold text-gray-300">كلمة المرور</label>
-            <span className="text-[11px] text-primary-400 hover:underline cursor-pointer">نسيت كلمة المرور؟</span>
+            <Link href="/auth/forgot-password" className="text-[11px] text-primary-400 hover:underline">
+              نسيت كلمة المرور؟
+            </Link>
           </div>
           <input
             type="password"
