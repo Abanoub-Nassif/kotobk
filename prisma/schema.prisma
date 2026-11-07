@@ -210,6 +210,8 @@ model ContactMessage {
   email     String
   subject   String
   message   String
+  reply     String?
+  repliedAt DateTime?
   isRead    Boolean  @default(false)
   createdAt DateTime @default(now())
 

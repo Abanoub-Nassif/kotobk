@@ -62,6 +62,9 @@ export default function ProfilePage() {
             <Link href="/cart" className="block p-3 rounded-xl hover:bg-white/5 text-gray-300 text-xs font-semibold">
               🛒 سلة المشتريات
             </Link>
+            <Link href="/contact" className="block p-3 rounded-xl hover:bg-white/5 text-gray-300 text-xs font-semibold">
+              ✉️ رسائلي وتذاكر الدعم
+            </Link>
             {(session?.user as any)?.role === 'admin' && (
               <Link href="/admin" className="block p-3 rounded-xl bg-primary/10 text-primary-300 text-xs font-bold border border-primary/20">
                 ⚙️ لوحة تحكم المدير
