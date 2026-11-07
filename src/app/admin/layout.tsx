@@ -19,6 +19,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     { href: '/admin/videos', label: 'إدارة الفيديوهات', icon: '🎬' },
     { href: '/admin/users', label: 'إدارة المستخدمين', icon: '👥' },
     { href: '/admin/orders', label: 'إدارة الطلبات والمبيعات', icon: '💳' },
+    { href: '/admin/messages', label: 'رسائل اتصل بنا', icon: '📬' },
     { href: '/admin/settings', label: 'إعدادات الموقع', icon: '⚙️' },
   ]
 

@@ -15,6 +15,7 @@ export default async function AdminDashboardPage() {
     mostReadBooks,
     bestSellingBooks,
     recentOrders,
+    unreadMessages,
   ] = await Promise.all([
     prisma.book.count(),
     prisma.user.count(),
@@ -42,6 +43,7 @@ export default async function AdminDashboardPage() {
         items: { include: { book: { select: { title: true } } } },
       },
     }),
+    prisma.contactMessage.count({ where: { isRead: false } }).catch(() => 0),
   ])
 
   const totalSales = salesResult._sum.total || 0
@@ -51,6 +53,7 @@ export default async function AdminDashboardPage() {
     { title: 'إجمالي المبيعات', value: formatPrice(totalSales), icon: '💰', desc: 'إجمالي الأرباح المحققة' },
     { title: 'عدد الطلبات', value: totalOrders, icon: '💳', desc: 'عمليات الشراء المسجلة' },
     { title: 'المستخدمين المسجلين', value: totalUsers, icon: '👥', desc: 'القراء والعملاء النشطين' },
+    { title: 'رسائل جديدة', value: unreadMessages, icon: '📬', desc: 'رسائل استفسارات واردة' },
   ]
 
   return (
