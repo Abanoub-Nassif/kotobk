@@ -1,6 +1,20 @@
+import { prisma } from '@/lib/prisma'
 import Link from 'next/link'
 
-export default function Footer() {
+export const dynamic = 'force-dynamic'
+
+export default async function Footer() {
+  const settings = await prisma.siteSettings.findMany().catch(() => [])
+  const settingsMap: Record<string, string> = {}
+  settings.forEach((s) => {
+    settingsMap[s.key] = s.value
+  })
+
+  const facebookUrl = settingsMap.facebookUrl || '#'
+  const twitterUrl = settingsMap.twitterUrl || '#'
+  const instagramUrl = settingsMap.instagramUrl || '#'
+  const youtubeUrl = settingsMap.youtubeUrl || '#'
+
   return (
     <footer className="border-t border-primary/10 bg-dark-50/50 mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
@@ -13,7 +27,7 @@ export default function Footer() {
                 <span className="text-white font-bold text-lg">ك</span>
               </div>
               <div>
-                <span className="text-white font-bold text-xl">كتبك</span>
+                <span className="text-white font-bold text-xl">{settingsMap.siteName || 'كتبك'}</span>
                 <span className="text-primary-400 text-xs block leading-none">KOTOBK</span>
               </div>
             </Link>
@@ -21,11 +35,42 @@ export default function Footer() {
               متجرك الإلكتروني للكتب العربية والعالمية. اكتشف عوالم جديدة من المعرفة والإبداع.
             </p>
             <div className="flex gap-3 mt-4">
-              {['𝕏', '📘', '📸', '▶️'].map((icon, i) => (
-                <button key={i} className="w-9 h-9 rounded-xl glass flex items-center justify-center text-gray-400 hover:text-white hover:border-primary/50 transition-all text-sm border border-white/10">
-                  {icon}
-                </button>
-              ))}
+              <a
+                href={twitterUrl}
+                target={twitterUrl !== '#' ? '_blank' : '_self'}
+                rel="noreferrer"
+                className="w-9 h-9 rounded-xl glass flex items-center justify-center text-gray-400 hover:text-white hover:border-primary/50 transition-all text-sm border border-white/10"
+                title="تويتر / X"
+              >
+                𝕏
+              </a>
+              <a
+                href={facebookUrl}
+                target={facebookUrl !== '#' ? '_blank' : '_self'}
+                rel="noreferrer"
+                className="w-9 h-9 rounded-xl glass flex items-center justify-center text-gray-400 hover:text-white hover:border-primary/50 transition-all text-sm border border-white/10"
+                title="فيسبوك"
+              >
+                📘
+              </a>
+              <a
+                href={instagramUrl}
+                target={instagramUrl !== '#' ? '_blank' : '_self'}
+                rel="noreferrer"
+                className="w-9 h-9 rounded-xl glass flex items-center justify-center text-gray-400 hover:text-white hover:border-primary/50 transition-all text-sm border border-white/10"
+                title="انستجرام"
+              >
+                📸
+              </a>
+              <a
+                href={youtubeUrl}
+                target={youtubeUrl !== '#' ? '_blank' : '_self'}
+                rel="noreferrer"
+                className="w-9 h-9 rounded-xl glass flex items-center justify-center text-gray-400 hover:text-white hover:border-primary/50 transition-all text-sm border border-white/10"
+                title="يوتيوب"
+              >
+                ▶️
+              </a>
             </div>
           </div>
 
@@ -97,7 +142,7 @@ export default function Footer() {
         {/* Bottom */}
         <div className="border-t border-primary/10 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-gray-500 text-sm">
-            © {new Date().getFullYear()} كتبك | KOTOBK. جميع الحقوق محفوظة.
+            © {new Date().getFullYear()} {settingsMap.siteName || 'كتبك | KOTOBK'}. جميع الحقوق محفوظة.
           </p>
           <div className="flex items-center gap-2 text-sm text-gray-500">
             <span>صُنع بـ</span>
