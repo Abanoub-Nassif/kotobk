@@ -1,19 +1,36 @@
-import { prisma } from '@/lib/prisma'
+'use client'
+
+import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
 
-export const dynamic = 'force-dynamic'
+export default function Footer() {
+  const [settings, setSettings] = useState<{
+    siteName?: string
+    facebookUrl?: string
+    twitterUrl?: string
+    instagramUrl?: string
+    youtubeUrl?: string
+  }>({})
 
-export default async function Footer() {
-  const settings = await prisma.siteSettings.findMany().catch(() => [])
-  const settingsMap: Record<string, string> = {}
-  settings.forEach((s) => {
-    settingsMap[s.key] = s.value
-  })
+  useEffect(() => {
+    async function loadSettings() {
+      try {
+        const res = await fetch('/api/admin/settings')
+        const data = await res.json()
+        if (data.success && data.data?.settings) {
+          setSettings(data.data.settings)
+        }
+      } catch {
+        // Fallback silently
+      }
+    }
+    loadSettings()
+  }, [])
 
-  const facebookUrl = settingsMap.facebookUrl || '#'
-  const twitterUrl = settingsMap.twitterUrl || '#'
-  const instagramUrl = settingsMap.instagramUrl || '#'
-  const youtubeUrl = settingsMap.youtubeUrl || '#'
+  const facebookUrl = settings.facebookUrl || '#'
+  const twitterUrl = settings.twitterUrl || '#'
+  const instagramUrl = settings.instagramUrl || '#'
+  const youtubeUrl = settings.youtubeUrl || '#'
 
   return (
     <footer className="border-t border-primary/10 bg-dark-50/50 mt-20">
@@ -27,7 +44,7 @@ export default async function Footer() {
                 <span className="text-white font-bold text-lg">ك</span>
               </div>
               <div>
-                <span className="text-white font-bold text-xl">{settingsMap.siteName || 'كتبك'}</span>
+                <span className="text-white font-bold text-xl">{settings.siteName || 'كتبك'}</span>
                 <span className="text-primary-400 text-xs block leading-none">KOTOBK</span>
               </div>
             </Link>
@@ -51,7 +68,7 @@ export default async function Footer() {
                 className="w-9 h-9 rounded-xl glass flex items-center justify-center text-gray-400 hover:text-white hover:border-primary/50 transition-all text-sm border border-white/10"
                 title="فيسبوك"
               >
-                📘
+                f
               </a>
               <a
                 href={instagramUrl}
@@ -69,7 +86,7 @@ export default async function Footer() {
                 className="w-9 h-9 rounded-xl glass flex items-center justify-center text-gray-400 hover:text-white hover:border-primary/50 transition-all text-sm border border-white/10"
                 title="يوتيوب"
               >
-                ▶️
+                ▶
               </a>
             </div>
           </div>
@@ -81,9 +98,9 @@ export default async function Footer() {
               {[
                 { href: '/books', label: 'جميع الكتب' },
                 { href: '/categories', label: 'التصنيفات' },
-                { href: '/books?filter=free', label: 'الكتب المجانية' },
-                { href: '/videos', label: 'فيديوهات الشرح' },
-                { href: '/search', label: 'البحث المتقدم' },
+                { href: '/books?filter=free', label: 'كتب مجانية' },
+                { href: '/books?filter=paid', label: 'كتب مدفوعة' },
+                { href: '/videos', label: 'فيديوهات وملخصات' },
               ].map(link => (
                 <li key={link.href}>
                   <Link href={link.href} className="text-gray-400 hover:text-primary-300 text-sm transition-colors flex items-center gap-2">
@@ -95,16 +112,16 @@ export default async function Footer() {
             </ul>
           </div>
 
-          {/* Account */}
+          {/* User Links */}
           <div>
-            <h3 className="text-white font-semibold mb-4">الحساب</h3>
+            <h3 className="text-white font-semibold mb-4">حسابي</h3>
             <ul className="space-y-2">
               {[
-                { href: '/auth/register', label: 'إنشاء حساب جديد' },
-                { href: '/auth/login', label: 'تسجيل الدخول' },
-                { href: '/library', label: 'مكتبتي' },
-                { href: '/profile', label: 'الملف الشخصي' },
+                { href: '/library', label: 'مكتبتي وقراءاتي' },
+                { href: '/favorites', label: 'المفضلة' },
                 { href: '/cart', label: 'سلة المشتريات' },
+                { href: '/profile', label: 'الملف الشخصي' },
+                { href: '/auth/login', label: 'تسجيل الدخول' },
               ].map(link => (
                 <li key={link.href}>
                   <Link href={link.href} className="text-gray-400 hover:text-primary-300 text-sm transition-colors flex items-center gap-2">
@@ -116,7 +133,7 @@ export default async function Footer() {
             </ul>
           </div>
 
-          {/* Legal */}
+          {/* Info Links */}
           <div>
             <h3 className="text-white font-semibold mb-4">معلومات</h3>
             <ul className="space-y-2">
@@ -142,7 +159,7 @@ export default async function Footer() {
         {/* Bottom */}
         <div className="border-t border-primary/10 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-gray-500 text-sm">
-            © {new Date().getFullYear()} {settingsMap.siteName || 'كتبك | KOTOBK'}. جميع الحقوق محفوظة.
+            © {new Date().getFullYear()} {settings.siteName || 'كتبك | KOTOBK'}. جميع الحقوق محفوظة.
           </p>
           <div className="flex items-center gap-2 text-sm text-gray-500">
             <span>صُنع بـ</span>
