@@ -49,6 +49,18 @@ export const authOptions: NextAuthOptions = {
         token.id = user.id
         token.role = (user as any).role
       }
+
+      // الدور وحالة الحساب بيتقروا من الداتابيز كل مرة،
+      // عشان حظر مستخدم أو سحب صلاحية أدمن يسري فورًا مش بعد ٣٠ يوم
+      if (token.id) {
+        const dbUser = await prisma.user.findUnique({
+          where: { id: token.id as string },
+          select: { role: true, isActive: true },
+        })
+        if (!dbUser || dbUser.isActive === false) return null as any
+        token.role = dbUser.role
+      }
+
       return token
     },
     async session({ session, token }) {
