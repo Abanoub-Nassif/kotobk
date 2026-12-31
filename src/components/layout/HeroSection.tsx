@@ -54,9 +54,9 @@ export default function HeroSection({ startPrice }: HeroSectionProps) {
 
             <div className="flex items-center gap-8 mt-12 type-body text-ink-faint">
               <span>آلاف الكتب</span>
-              <span className="w-px h-4 bg-white/10" />
+              <span className="w-px h-4 bg-black/[0.06]" />
               <span>قرّاء من كل مكان</span>
-              <span className="w-px h-4 bg-white/10" />
+              <span className="w-px h-4 bg-black/[0.06]" />
               <span>تقييم 5.0</span>
             </div>
           </div>
