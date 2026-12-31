@@ -53,9 +53,7 @@ export default function Navbar() {
 
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2.5">
-              <span className="w-9 h-9 rounded-[10px] bg-primary flex items-center justify-center">
-                <span className="text-white font-bold text-lg">ك</span>
-              </span>
+              <img src="/icon.png" alt="كتبك" width={36} height={36} className="w-9 h-9 rounded-[10px]" />
               <span className="text-ink font-bold text-lg">كتبك</span>
             </Link>
 
@@ -189,9 +187,7 @@ export default function Navbar() {
         <div className="flex flex-col h-full">
           <div className="flex items-center justify-between p-4 border-b border-black/[0.08]">
             <Link href="/" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-2.5">
-              <span className="w-8 h-8 rounded-[10px] bg-primary flex items-center justify-center">
-                <span className="text-white font-bold">ك</span>
-              </span>
+              <img src="/icon.png" alt="كتبك" width={32} height={32} className="w-8 h-8 rounded-[10px]" />
               <span className="text-ink font-bold">كتبك</span>
             </Link>
             <button onClick={() => setIsMobileOpen(false)} aria-label="إغلاق" className="p-2 text-ink-muted hover:text-ink">
