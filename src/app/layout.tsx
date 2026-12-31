@@ -19,10 +19,10 @@ export const metadata: Metadata = {
 const palette = {
   canvas: '#FFFFFF',
   textPrimary: '#1D1D1F',
-  surface: '#F5F5F7',
-  border: 'rgba(0,0,0,0.10)',
-  success: '#248A3D',
-  error: '#D70015',
+  surface: '#F3F9FE',
+  border: 'rgba(16,38,58,0.12)',
+  success: '#2F9E63',
+  error: '#D64545',
 }
 
 export const viewport: Viewport = {
