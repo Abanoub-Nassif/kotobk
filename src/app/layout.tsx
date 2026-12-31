@@ -19,7 +19,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#0B0B0C',
+  themeColor: '#FFFFFF',
 }
 
 export default function RootLayout({
@@ -34,7 +34,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap"
           rel="stylesheet"
         />
       </head>
@@ -45,9 +45,9 @@ export default function RootLayout({
             position="top-center"
             toastOptions={{
               style: {
-                background: '#141416',
-                color: '#EDEAE5',
-                border: '1px solid rgba(237,234,229,0.10)',
+                background: '#FFFFFF',
+                color: '#1D1D1F',
+                border: '1px solid rgba(0,0,0,0.08)',
                 borderRadius: '10px',
                 fontFamily: 'Cairo, sans-serif',
                 direction: 'rtl',
