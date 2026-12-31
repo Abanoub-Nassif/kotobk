@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/prisma'
+import { formatPrice } from '@/lib/utils'
 import MainLayout from '@/components/layout/MainLayout'
 import HeroSection from '@/components/layout/HeroSection'
 import BooksSection from '@/components/books/BooksSection'
@@ -58,15 +59,26 @@ async function getHomeData() {
     }),
   ])
 
-  return { latestBooks, mostRead, bestSellers, freeBooks, paidBooks, featuredBooks, categories, videos }
+  const priceFloor = await prisma.book.aggregate({
+    where: { isPublished: true, isFree: false },
+    _min: { price: true },
+  })
+
+  return { latestBooks, mostRead, bestSellers, freeBooks, paidBooks, featuredBooks, categories, videos, priceFloor }
 }
 
 export default async function HomePage() {
-  const { latestBooks, mostRead, bestSellers, freeBooks, paidBooks, featuredBooks, categories, videos } = await getHomeData()
+  const { latestBooks, mostRead, bestSellers, freeBooks, paidBooks, featuredBooks, categories, videos, priceFloor } = await getHomeData()
+
+  const startPrice =
+    priceFloor._min.price != null && priceFloor._min.price > 0
+      ? formatPrice(priceFloor._min.price)
+      : undefined
 
   return (
     <MainLayout>
-      <HeroSection />
+      <div className="has-mobile-cta">
+      <HeroSection startPrice={startPrice} />
 
       <BooksSection
         title="أحدث الكتب"
@@ -128,6 +140,7 @@ export default async function HomePage() {
       )}
 
       <CTASection />
+      </div>
     </MainLayout>
   )
 }
