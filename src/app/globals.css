@@ -5,16 +5,19 @@
 @tailwind utilities;
 
 :root {
-  --bg: #FFFFFF;
-  --bg-alt: #F5F5F7;
-  --surface: rgba(255, 255, 255, 0.72);
-  --text: #1D1D1F;
-  --muted: #55555A;
-  --faint: #6E6E73;
-  --line: rgba(0, 0, 0, 0.08);
-  --line-strong: rgba(0, 0, 0, 0.14);
-  --accent: #007AFF;
-  --accent-strong: #0066D6;
+  /* ===== الباليت الواحدة (مصدر الحقيقة) ===== */
+  --canvas: #FFFFFF;              /* خلفية الصفحة */
+  --surface: #F5F5F7;             /* سطح صلب (Apple systemGray6) */
+  --surface-glass: rgba(255, 255, 255, 0.62);  /* سطح زجاجي */
+  --text-primary: #1D1D1F;        /* نص أساسي */
+  --text-secondary: #6E6E73;      /* نص ثانوي */
+  --text-tertiary: #8E8E93;       /* نص خفيف */
+  --accent: #0071E3;              /* الأكسنت الوحيد (Apple blue) */
+  --accent-strong: #0062C4;
+  --border: rgba(0, 0, 0, 0.10);
+  --success: #248A3D;
+  --error: #D70015;
+  --nav-glass: rgba(0, 0, 0, 0.62);
   --radius: 18px;
 }
 
@@ -24,14 +27,14 @@ html { direction: rtl; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; 
 
 body {
   font-family: 'Cairo', system-ui, sans-serif;
-  background-color: var(--bg);
+  background-color: var(--canvas);
   background-image:
     radial-gradient(1100px 620px at 88% -8%, rgba(0, 122, 255, 0.13), transparent 62%),
     radial-gradient(900px 520px at 8% 6%, rgba(88, 86, 214, 0.10), transparent 60%),
     radial-gradient(1000px 700px at 50% 108%, rgba(0, 122, 255, 0.09), transparent 62%);
   background-attachment: fixed;
   background-repeat: no-repeat;
-  color: var(--text);
+  color: var(--text-primary);
   min-height: 100vh;
   overflow-x: hidden;
   line-height: 1.7;
@@ -64,7 +67,7 @@ body {
 /* ---------- جلاس حقيقي هادي ---------- */
 .glass,
 .glass-solid {
-  background: rgba(255, 255, 255, 0.62);
+  background: var(--surface-glass);
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.75);
@@ -81,7 +84,7 @@ body {
 }
 
 .glass-nav {
-  background: rgba(0, 0, 0, 0.62);
+  background: var(--nav-glass);
   backdrop-filter: blur(26px) saturate(180%);
   -webkit-backdrop-filter: blur(26px) saturate(180%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
@@ -116,7 +119,7 @@ body {
 .text-gradient-purple {
   background: none;
   -webkit-text-fill-color: currentColor;
-  color: var(--text);
+  color: var(--text-primary);
 }
 
 /* ---------- الكتب ---------- */
@@ -161,11 +164,11 @@ body {
   border-radius: 12px;
   font-size: 0.95rem;
   font-weight: 600;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
   transition: background 0.2s ease, border-color 0.2s ease;
 }
 
-.btn-secondary:hover { background: #FFFFFF; border-color: var(--line-strong); }
+.btn-secondary:hover { background: #FFFFFF; border-color: rgba(0,0,0,0.16); }
 
 .btn-gold {
   display: inline-flex;
@@ -197,8 +200,8 @@ body {
 
 .input-dark {
   background: #FFFFFF;
-  border: 1px solid var(--line);
-  color: var(--text);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
   padding: 0.75rem 1rem;
   border-radius: 12px;
   font-size: 0.9rem;
@@ -213,7 +216,7 @@ body {
   box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.15);
 }
 
-.input-dark::placeholder { color: var(--faint); }
+.input-dark::placeholder { color: var(--text-tertiary); }
 
 .section-title {
   font-family: 'Tajawal', 'Cairo', system-ui, sans-serif;
@@ -221,11 +224,11 @@ body {
   line-height: 1.35;
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: var(--text);
+  color: var(--text-primary);
   margin-bottom: 0.25rem;
 }
 
-.section-subtitle { color: var(--muted); font-size: 0.875rem; line-height: 1.7; }
+.section-subtitle { color: var(--text-secondary); font-size: 0.875rem; line-height: 1.7; }
 
 .skeleton {
   background: linear-gradient(90deg, #F5F5F7 25%, #EDEDF0 50%, #F5F5F7 75%);
@@ -234,7 +237,7 @@ body {
 }
 
 .star-filled { color: #1D1D1F; }
-.star-empty { color: #C7C7CC; }
+.star-empty { color: var(--border); }
 
 /* ---------- حالات نص فقط، بدون كبسولة ---------- */
 .badge-free, .badge-paid, .badge-featured {
@@ -246,12 +249,12 @@ body {
   font-size: 0.72rem;
   font-weight: 600;
   line-height: 1.4;
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 
-.badge-free { color: var(--text); }
-.badge-paid { color: var(--text); }
-.badge-featured { color: var(--text); }
+.badge-free { color: var(--text-primary); }
+.badge-paid { color: var(--text-primary); }
+.badge-featured { color: var(--text-primary); }
 
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(14px); }
@@ -290,12 +293,12 @@ body {
   border-radius: 10px;
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease;
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 
-.admin-sidebar-item:hover, .admin-sidebar-item.active { background: var(--bg-alt); color: var(--text); }
+.admin-sidebar-item:hover, .admin-sidebar-item.active { background: var(--surface); color: var(--text-primary); }
 
-.pdf-reader-container { background: var(--bg-alt); border-radius: 14px; overflow: hidden; }
+.pdf-reader-container { background: var(--surface); border-radius: 14px; overflow: hidden; }
 
 .mobile-menu {
   position: fixed;
@@ -316,3 +319,8 @@ body {
 
 .toast-success { background: #FFFFFF; border: 1px solid rgba(0,0,0,0.12); color: #1D1D1F; }
 .toast-error { background: #FFFFFF; border: 1px solid rgba(0,0,0,0.12); color: #1D1D1F; }
+
+/* بديل الغلاف: سطح هادي بأيقونة */
+.cover-fallback {
+  background: linear-gradient(160deg, var(--surface), #E8E8ED);
+}
