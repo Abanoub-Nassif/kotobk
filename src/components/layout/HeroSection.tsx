@@ -8,7 +8,7 @@ interface HeroSectionProps {
 export default function HeroSection({ startPrice }: HeroSectionProps) {
   return (
     <>
-      <section className="bg-hero pt-14 pb-16 sm:pt-20 sm:pb-24">
+      <section className="bg-hero has-mobile-cta pt-24 pb-16 sm:pt-28 sm:pb-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="max-w-3xl text-right">
             <h1 className="type-hero font-display font-bold text-ink mb-6">
