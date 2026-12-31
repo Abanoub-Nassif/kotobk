@@ -3,7 +3,7 @@ import MainLayout from '@/components/layout/MainLayout'
 import BookCard from '@/components/books/BookCard'
 import SortSelect from '@/components/books/SortSelect'
 import Link from 'next/link'
-import { BookOpen, Gem, Gift, Star } from 'lucide-react'
+import { BookOpen } from 'lucide-react'
 
 export const dynamic = 'force-dynamic'
 
@@ -101,8 +101,10 @@ export default async function BooksPage({ searchParams }: BooksPageProps) {
           <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-none">
 <Link
               href="/books"
-              className={`px-3 py-2 rounded-lg text-[13px] font-semibold whitespace-nowrap transition-all ${
-                !category ? 'bg-primary/30 text-primary border border-primary/40' : 'bg-black/[0.04] text-ink-muted hover:text-ink'
+              className={`inline-flex h-8 items-center rounded-full border px-4 text-[13px] font-semibold whitespace-nowrap transition-colors ${
+                !category
+                  ? 'border-[#BFDBFE] bg-[#EFF6FF] text-[#1D5FD0]'
+                  : 'border-black/[0.06] bg-white text-ink2 hover:bg-[#F5F7FA]'
               }`}
             >
               جميع التصنيفات
@@ -111,8 +113,10 @@ export default async function BooksPage({ searchParams }: BooksPageProps) {
               <Link
                 key={cat.id}
                 href={`/books?category=${cat.slug}${filter ? `&filter=${filter}` : ''}`}
-                className={`px-3 py-2 rounded-lg text-[13px] font-semibold whitespace-nowrap transition-all ${
-                  category === cat.slug ? 'bg-primary/30 text-primary border border-primary/40' : 'bg-black/[0.04] text-ink-muted hover:text-ink'
+                className={`inline-flex h-8 items-center rounded-full border px-4 text-[13px] font-semibold whitespace-nowrap transition-colors ${
+                  category === cat.slug
+                    ? 'border-[#BFDBFE] bg-[#EFF6FF] text-[#1D5FD0]'
+                    : 'border-black/[0.06] bg-white text-ink2 hover:bg-[#F5F7FA]'
                 }`}
               >
                 {cat.name}
