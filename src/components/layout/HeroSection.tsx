@@ -8,7 +8,7 @@ interface HeroSectionProps {
 export default function HeroSection({ startPrice }: HeroSectionProps) {
   return (
     <>
-      <section className="bg-hero has-mobile-cta pt-24 pb-16 sm:pt-28 sm:pb-24">
+      <section className="bg-hero pt-24 pb-16 sm:pt-28 sm:pb-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
 
@@ -61,11 +61,6 @@ export default function HeroSection({ startPrice }: HeroSectionProps) {
         </div>
       </section>
 
-      <div className="mobile-cta">
-        <Link href="/books" className="btn-primary w-full">
-          اكتشف الكتب
-        </Link>
-      </div>
     </>
   )
 }
