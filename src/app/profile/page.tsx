@@ -83,32 +83,32 @@ export default function ProfilePage() {
     <MainLayout>
 <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
 <div className="mb-8">
-<h1 className="text-3xl font-black text-white mb-2">الملف الشخصي <User className="inline w-6 h-6 align-[-3px]" strokeWidth={1.75} /></h1>
-<p className="text-gray-400 text-sm">إدارة حسابك ومعلوماتك وكلمة المرور</p>
+<h1 className="text-3xl font-black text-ink mb-2">الملف الشخصي <User className="inline w-6 h-6 align-[-3px]" strokeWidth={1.75} /></h1>
+<p className="text-ink-muted text-sm">إدارة حسابك ومعلوماتك وكلمة المرور</p>
 </div>
 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Quick links card */}
-          <div className="glass p-6 rounded-2xl border border-white/5 space-y-3 h-fit">
-<div className="flex items-center gap-3 pb-4 border-b border-white/5">
-<div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center font-bold text-lg text-primary-300">
+          <div className="glass p-6 rounded-2xl border border-black/[0.06] space-y-3 h-fit">
+<div className="flex items-center gap-3 pb-4 border-b border-black/[0.06]">
+<div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center font-bold text-lg text-primary">
                 {session?.user?.name?.charAt(0) || 'U'}
               </div>
 <div>
-<h3 className="font-bold text-white text-sm">{session?.user?.name}</h3>
-<p className="text-gray-400 text-xs">{session?.user?.email}</p>
+<h3 className="font-bold text-ink text-sm">{session?.user?.name}</h3>
+<p className="text-ink-muted text-xs">{session?.user?.email}</p>
 </div>
 </div>
-<Link href="/library" className="block p-3 rounded-xl hover:bg-white/5 text-gray-300 text-xs font-semibold transition-colors">
+<Link href="/library" className="block p-3 rounded-xl hover:bg-black/[0.04] text-ink-muted text-xs font-semibold transition-colors">
 <BookOpen className="inline w-4 h-4 align-[-2px]" strokeWidth={1.75} /> مكتبتي وقراءاتي
             </Link>
-<Link href="/cart" className="block p-3 rounded-xl hover:bg-white/5 text-gray-300 text-xs font-semibold transition-colors">
+<Link href="/cart" className="block p-3 rounded-xl hover:bg-black/[0.04] text-ink-muted text-xs font-semibold transition-colors">
 <ShoppingCart className="inline w-4 h-4 align-[-2px]" strokeWidth={1.75} /> سلة المشتريات
             </Link>
-<Link href="/contact" className="block p-3 rounded-xl hover:bg-white/5 text-gray-300 text-xs font-semibold transition-colors">
+<Link href="/contact" className="block p-3 rounded-xl hover:bg-black/[0.04] text-ink-muted text-xs font-semibold transition-colors">
 <Mail className="inline w-4 h-4 align-[-2px]" strokeWidth={1.75} /> رسائلي وتذاكر الدعم
             </Link>
             {(session?.user as any)?.role === 'admin' && (
-              <Link href="/admin" className="block p-3 rounded-xl bg-primary/10 text-primary-300 text-xs font-bold border border-primary/20 hover:bg-primary/20 transition-all">
+              <Link href="/admin" className="block p-3 rounded-xl bg-primary/10 text-primary text-xs font-bold border border-primary/20 hover:bg-primary/20 transition-all">
 <Settings className="inline w-4 h-4 align-[-2px]" strokeWidth={1.75} /> لوحة تحكم المدير
               </Link>
             )}
@@ -117,11 +117,11 @@ export default function ProfilePage() {
           {/* Forms Area */}
           <div className="md:col-span-2 space-y-6">
             {/* Edit info */}
-            <div className="glass p-6 sm:p-8 rounded-2xl border border-white/5">
-<h2 className="text-base font-bold text-white mb-4">تعديل البيانات الأساسية</h2>
+            <div className="glass p-6 sm:p-8 rounded-2xl border border-black/[0.06]">
+<h2 className="text-base font-bold text-ink mb-4">تعديل البيانات الأساسية</h2>
 <form onSubmit={handleUpdateProfile} className="space-y-4">
 <div>
-<label className="block text-xs font-semibold text-gray-300 mb-1.5">الاسم الكامل</label>
+<label className="block text-xs font-semibold text-ink-muted mb-1.5">الاسم الكامل</label>
 <input
                     type="text"
                     value={name}
@@ -131,7 +131,7 @@ export default function ProfilePage() {
                   />
 </div>
 <div>
-<label className="block text-xs font-semibold text-gray-300 mb-1.5">البريد الإلكتروني</label>
+<label className="block text-xs font-semibold text-ink-muted mb-1.5">البريد الإلكتروني</label>
 <input
                     type="email"
                     value={session?.user?.email || ''}
@@ -150,11 +150,11 @@ export default function ProfilePage() {
 </div>
 
             {/* Change Password */}
-            <div className="glass p-6 sm:p-8 rounded-2xl border border-white/5">
-<h2 className="text-base font-bold text-white mb-4">تغيير كلمة المرور</h2>
+            <div className="glass p-6 sm:p-8 rounded-2xl border border-black/[0.06]">
+<h2 className="text-base font-bold text-ink mb-4">تغيير كلمة المرور</h2>
 <form onSubmit={handleChangePassword} className="space-y-4">
 <div>
-<label className="block text-xs font-semibold text-gray-300 mb-1.5">كلمة المرور الحالية</label>
+<label className="block text-xs font-semibold text-ink-muted mb-1.5">كلمة المرور الحالية</label>
 <input
                     type="password"
                     value={currentPassword}
@@ -166,7 +166,7 @@ export default function ProfilePage() {
 </div>
 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
 <div>
-<label className="block text-xs font-semibold text-gray-300 mb-1.5">كلمة المرور الجديدة</label>
+<label className="block text-xs font-semibold text-ink-muted mb-1.5">كلمة المرور الجديدة</label>
 <input
                       type="password"
                       value={newPassword}
@@ -177,7 +177,7 @@ export default function ProfilePage() {
                     />
 </div>
 <div>
-<label className="block text-xs font-semibold text-gray-300 mb-1.5">تأكيد كلمة المرور الجديدة</label>
+<label className="block text-xs font-semibold text-ink-muted mb-1.5">تأكيد كلمة المرور الجديدة</label>
 <input
                       type="password"
                       value={confirmPassword}
