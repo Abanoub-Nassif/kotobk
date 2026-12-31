@@ -1,4 +1,4 @@
-import NextAuth, { NextAuthOptions } from 'next-auth'
+import NextAuth, { NextAuthOptions, getServerSession } from 'next-auth'
 import CredentialsProvider from 'next-auth/providers/credentials'
 import { prisma } from './prisma'
 import bcrypt from 'bcryptjs'
@@ -87,4 +87,12 @@ export const authOptions: NextAuthOptions = {
     maxAge: 30 * 24 * 60 * 60, // 30 days
   },
   secret: process.env.NEXTAUTH_SECRET,
+}
+
+/** فحص موحّد لصلاحية الأدمن — بيرجع الجلسة أو null */
+export async function requireAdmin() {
+  const session = await getServerSession(authOptions)
+  const role = (session?.user as any)?.role
+  if (!session || role !== 'admin') return null
+  return session
 }
