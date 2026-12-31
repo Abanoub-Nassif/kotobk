@@ -8,82 +8,61 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // لون واحد أساسي (أكسنت) — يُستخدم للفعل الأساسي فقط
+        // أزرق آبل — الفعل الأساسي فقط
         primary: {
-          DEFAULT: '#C08B3E',
-          50: '#FAF5EC',
-          100: '#F2E7D2',
-          200: '#E5CFA8',
-          300: '#D5B27C',
-          400: '#C99B57',
-          500: '#C08B3E',
-          600: '#A8752F',
-          700: '#8A5D26',
-          800: '#6B4720',
-          900: '#4A3116',
+          DEFAULT: '#007AFF',
+          50: '#EAF3FF',
+          100: '#D6E9FF',
+          200: '#B3D6FF',
+          300: '#7FBBFF',
+          400: '#3D9BFF',
+          500: '#007AFF',
+          600: '#0066D6',
+          700: '#0052AD',
+          800: '#003E82',
+          900: '#002A57',
         },
-        // قاعدة محايدة هادية
+        // أسطح آبل (systemGray)
         dark: {
-          DEFAULT: '#0B0B0C',
-          50: '#141416',
-          100: '#1C1C1F',
-          200: '#232327',
-          300: '#0E0E10',
-          400: '#08080A',
+          DEFAULT: '#FFFFFF',
+          50: '#F5F5F7',
+          100: '#EDEDF0',
+          200: '#E5E5EA',
+          300: '#FAFAFC',
+          400: '#FFFFFF',
         },
         ink: {
-          DEFAULT: '#EDEAE5',
-          muted: '#9C978F',
-          faint: '#6E6A64',
+          DEFAULT: '#1D1D1F',
+          muted: '#6E6E73',
+          faint: '#8E8E93',
         },
         gold: {
-          DEFAULT: '#C08B3E',
-          light: '#D5B27C',
-          dark: '#A8752F',
+          DEFAULT: '#007AFF',
+          light: '#3D9BFF',
+          dark: '#0066D6',
         },
       },
       fontFamily: {
         arabic: ['Cairo', 'system-ui', 'sans-serif'],
-        display: ['Amiri', 'Cairo', 'serif'],
+        display: ['Tajawal', 'Cairo', 'system-ui', 'sans-serif'],
       },
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
+      boxShadow: {
+        purple: '0 1px 2px rgba(0,0,0,0.04)',
+        'purple-lg': '0 12px 32px rgba(0,0,0,0.10)',
+        card: '0 1px 3px rgba(0,0,0,0.06)',
+        'card-hover': '0 12px 28px rgba(0,0,0,0.10)',
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-in-out',
         'slide-up': 'slideUp 0.5s ease-out',
         'slide-down': 'slideDown 0.3s ease-out',
-        'float': 'float 3s ease-in-out infinite',
-        'shimmer': 'shimmer 2s linear infinite',
+        shimmer: 'shimmer 2s linear infinite',
       },
       keyframes: {
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
-        slideUp: {
-          '0%': { transform: 'translateY(20px)', opacity: '0' },
-          '100%': { transform: 'translateY(0)', opacity: '1' },
-        },
-        slideDown: {
-          '0%': { transform: 'translateY(-10px)', opacity: '0' },
-          '100%': { transform: 'translateY(0)', opacity: '1' },
-        },
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-10px)' },
-        },
-        shimmer: {
-          '0%': { backgroundPosition: '-200% 0' },
-          '100%': { backgroundPosition: '200% 0' },
-        },
-      },
-      boxShadow: {
-        purple: '0 1px 2px rgba(0,0,0,0.4)',
-        'purple-lg': '0 18px 48px rgba(0,0,0,0.45)',
-        card: '0 1px 2px rgba(0,0,0,0.35)',
-        'card-hover': '0 18px 40px rgba(0,0,0,0.5)',
+        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+        slideUp: { '0%': { transform: 'translateY(20px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } },
+        slideDown: { '0%': { transform: 'translateY(-10px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } },
+        shimmer: { '0%': { backgroundPosition: '-200% 0' }, '100%': { backgroundPosition: '200% 0' } },
       },
     },
   },
