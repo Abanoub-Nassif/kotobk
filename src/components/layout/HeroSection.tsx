@@ -11,17 +11,12 @@ export default function HeroSection({ startPrice }: HeroSectionProps) {
       <section className="bg-hero pt-14 pb-16 sm:pt-20 sm:pb-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="max-w-3xl text-right">
-            <p className="type-label text-ink-faint mb-6">
-              مكتبتك الإلكترونية العربية الأولى
-            </p>
-
             <h1 className="type-hero font-display font-bold text-ink mb-6">
               اقرأ آلاف الكتب العربية أونلاين
             </h1>
 
             <p className="type-sub text-ink-muted mb-9 max-w-2xl">
-              عالم من الكتب... بين يديك. اكتشف عوالم جديدة، واقرأ قصصًا ومعارف لا تنتهي مع كتبك،
-              بصيغة PDF على أي جهاز.
+              عالم من الكتب... بين يديك. آلاف الكتب العربية بصيغة PDF تقراها على أي جهاز.
             </p>
 
             <div className="flex items-center gap-7 flex-wrap mb-10">
@@ -52,13 +47,6 @@ export default function HeroSection({ startPrice }: HeroSectionProps) {
               </li>
             </ul>
 
-            <div className="flex items-center gap-8 mt-12 type-body text-ink-faint">
-              <span>آلاف الكتب</span>
-              <span className="w-px h-4 bg-black/[0.06]" />
-              <span>قرّاء من كل مكان</span>
-              <span className="w-px h-4 bg-black/[0.06]" />
-              <span>تقييم 5.0</span>
-            </div>
           </div>
         </div>
       </section>
