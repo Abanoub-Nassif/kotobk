@@ -78,10 +78,10 @@ export default function BookCard({ book }: { book: Book }) {
 
   return (
     <Link href={`/books/${book.id}`} className="book-card group block">
-      <div className="rounded-2xl overflow-hidden bg-dark-50">
+      <div className="glass rounded-2xl overflow-hidden">
 
         {/* الغلاف — نفس النسبة والمقاس لكل الكتب */}
-        <div className="relative aspect-[2/3] bg-dark-100 overflow-hidden">
+        <div className="relative aspect-[2/3] bg-dark-100 overflow-hidden rounded-t-2xl">
           {book.cover ? (
             <ImageWithFallback
               src={book.cover}
