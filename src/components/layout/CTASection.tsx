@@ -14,8 +14,7 @@ export default function CTASection() {
             ابدأ رحلتك مع القراءة اليوم
           </h2>
           <p className="type-body text-ink-muted mb-8 max-w-2xl">
-            انضم إلى مجتمع قراء «كتبك» واستمتع بمكتبة ثرية من أروع الكتب والروايات بصيغة PDF
-            قابلة للقراءة الفورية من أي جهاز.
+            انضم لمجتمع قراء «كتبك» واقرأ فورًا من أي جهاز.
           </p>
 
           <div className="flex items-center gap-7 flex-wrap">
