@@ -83,7 +83,7 @@ export default function Footer() {
           <div>
             <Link href="/" className="flex items-center gap-2.5 mb-4">
               <span className="w-9 h-9 rounded-[10px] bg-primary flex items-center justify-center">
-                <span className="text-[#14100A] font-bold text-lg">ك</span>
+                <span className="text-white font-bold text-lg">ك</span>
               </span>
               <span className="text-ink font-bold text-lg">{settings.siteName || 'كتبك'}</span>
             </Link>
