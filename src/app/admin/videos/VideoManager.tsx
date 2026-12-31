@@ -3,6 +3,7 @@
 import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import toast from 'react-hot-toast'
+import { Trash2 } from 'lucide-react'
 
 interface Video {
   id: string
@@ -87,14 +88,13 @@ export default function VideoManager({ initialVideos, books }: { initialVideos: 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
       {/* Form */}
-      <form onSubmit={handleSubmit} className="glass p-6 rounded-3xl border border-white/5 space-y-4 h-fit">
-        <h2 className="text-sm font-bold text-white mb-2">
+      <form onSubmit={handleSubmit} className="glass p-6 rounded-3xl border border-black/[0.06] space-y-4 h-fit">
+<h2 className="text-sm font-bold text-ink mb-2">
           {editingId ? 'تعديل الفيديو' : 'إضافة فيديو شرح جديد'}
         </h2>
-
-        <div>
-          <label className="block text-xs font-semibold text-gray-300 mb-1">عنوان الفيديو *</label>
-          <input
+<div>
+<label className="block text-xs font-semibold text-ink-muted mb-1">عنوان الفيديو *</label>
+<input
             type="text"
             value={title}
             onChange={e => setTitle(e.target.value)}
@@ -102,91 +102,85 @@ export default function VideoManager({ initialVideos, books }: { initialVideos: 
             className="input-dark text-xs w-full"
             placeholder="مثال: ملخص كتاب أرض زيكولا في 10 دقائق"
           />
-        </div>
-
-        <div>
-          <label className="block text-xs font-semibold text-gray-300 mb-1">رابط يوتيوب</label>
-          <input
+</div>
+<div>
+<label className="block text-xs font-semibold text-ink-muted mb-1">رابط يوتيوب</label>
+<input
             type="url"
             value={youtubeUrl}
             onChange={e => setYoutubeUrl(e.target.value)}
             className="input-dark text-xs w-full"
             placeholder="https://www.youtube.com/watch?v=..."
           />
-        </div>
-
-        <div>
-          <label className="block text-xs font-semibold text-gray-300 mb-1">الكتاب المرتبط</label>
-          <select
+</div>
+<div>
+<label className="block text-xs font-semibold text-ink-muted mb-1">الكتاب المرتبط</label>
+<select
             value={bookId}
             onChange={e => setBookId(e.target.value)}
             className="input-dark text-xs w-full bg-dark-50"
           >
-            <option value="">بدون ربط بكتاب محدد</option>
+<option value="">بدون ربط بكتاب محدد</option>
             {books.map(b => (
               <option key={b.id} value={b.id}>{b.title}</option>
             ))}
           </select>
-        </div>
-
-        <div>
-          <label className="block text-xs font-semibold text-gray-300 mb-1">المدة (اختياري)</label>
-          <input
+</div>
+<div>
+<label className="block text-xs font-semibold text-ink-muted mb-1">المدة (اختياري)</label>
+<input
             type="text"
             value={duration}
             onChange={e => setDuration(e.target.value)}
             className="input-dark text-xs w-full"
             placeholder="مثال: 12:45"
           />
-        </div>
-
-        <div>
-          <label className="block text-xs font-semibold text-gray-300 mb-1">الوصف</label>
-          <textarea
+</div>
+<div>
+<label className="block text-xs font-semibold text-ink-muted mb-1">الوصف</label>
+<textarea
             value={description}
             onChange={e => setDescription(e.target.value)}
             rows={3}
             className="input-dark text-xs w-full"
             placeholder="اكتب نبذة عن الفيديو..."
           />
-        </div>
-
-        <button
+</div>
+<button
           type="submit"
           disabled={loading}
           className="btn-primary text-xs px-5 py-2.5 rounded-xl font-bold w-full shadow-purple"
         >
           {loading ? 'جاري الحفظ...' : editingId ? 'تحديث الفيديو' : 'إضافة الفيديو'}
         </button>
-      </form>
+</form>
 
       {/* Videos List */}
       <div className="lg:col-span-2 space-y-3">
         {videos.length === 0 ? (
-          <div className="glass p-12 rounded-3xl border border-white/5 text-center text-xs text-gray-400">
+          <div className="glass p-12 rounded-3xl border border-black/[0.06] text-center text-xs text-ink-muted">
             لا توجد فيديوهات بعد. أضف أول فيديو من النموذج.
           </div>
         ) : (
           videos.map(v => (
-            <div key={v.id} className="glass p-4 rounded-2xl border border-white/5 flex items-center justify-between gap-4">
-              <div>
-                <h3 className="font-bold text-white text-xs mb-1">{v.title}</h3>
-                {v.book && <span className="text-[11px] text-primary-400 block">مرتبط بكتاب: {v.book.title}</span>}
-                {v.duration && <span className="text-[10px] text-gray-500">المدة: {v.duration}</span>}
+            <div key={v.id} className="glass p-4 rounded-2xl border border-black/[0.06] flex items-center justify-between gap-4">
+<div>
+<h3 className="font-bold text-ink text-xs mb-1">{v.title}</h3>
+                {v.book && <span className="text-[11px] text-primary block">مرتبط بكتاب: {v.book.title}</span>}
+                {v.duration && <span className="text-[10px] text-ink-faint">المدة: {v.duration}</span>}
               </div>
-
-              <div className="flex items-center gap-2">
-                <button
+<div className="flex items-center gap-2">
+<button
                   onClick={() => handleDelete(v.id)}
                   className="p-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs"
                 >
-                  🗑️
-                </button>
-              </div>
-            </div>
+<Trash2 className="w-8 h-8" strokeWidth={1.5} />
+</button>
+</div>
+</div>
           ))
         )}
       </div>
-    </div>
+</div>
   )
 }

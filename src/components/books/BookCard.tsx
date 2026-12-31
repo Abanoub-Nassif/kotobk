@@ -7,6 +7,7 @@ import { useCart } from '@/hooks/useCart'
 import { formatPrice } from '@/lib/utils'
 import toast from 'react-hot-toast'
 import ImageWithFallback from '@/components/ImageWithFallback'
+import { Heart, ShoppingCart, Check, Eye, Star, BookOpen } from 'lucide-react'
 
 interface Book {
   id: string
@@ -18,6 +19,7 @@ interface Book {
   isFeatured: boolean
   readCount: number
   salesCount: number
+  pages?: number | null
   category: { name: string } | null
   reviews?: { rating: number }[]
 }
@@ -59,7 +61,7 @@ export default function BookCard({ book }: { book: Book }) {
     e.preventDefault()
     e.stopPropagation()
     if (isInCart(book.id)) {
-      toast('الكتاب موجود في السلة بالفعل', { icon: '🛒' })
+      toast('الكتاب موجود في السلة بالفعل')
       return
     }
     addItem({
@@ -72,122 +74,98 @@ export default function BookCard({ book }: { book: Book }) {
     toast.success('تمت الإضافة للسلة')
   }
 
+  const inCart = isInCart(book.id)
+
   return (
     <Link href={`/books/${book.id}`} className="book-card group block">
-      <div className="glass rounded-2xl overflow-hidden border border-white/5 hover:border-primary/30 transition-all duration-300">
-        
-        {/* Cover */}
-        <div className="relative aspect-[3/4] bg-dark-50 overflow-hidden">
+      <div className="glass rounded-2xl overflow-hidden">
+
+        {/* الغلاف — نفس النسبة والمقاس لكل الكتب */}
+        <div className="relative aspect-[2/3] bg-dark-100 overflow-hidden rounded-t-2xl">
           {book.cover ? (
             <ImageWithFallback
               src={book.cover}
               alt={book.title}
-              className="object-cover group-hover:scale-105 transition-transform duration-500"
+              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               fallback={
-                <div className="text-center">
-                  <div className="text-6xl mb-2">📗</div>
-                  <p className="text-gray-600 text-xs px-2 line-clamp-2">{book.title}</p>
+                <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-3 cover-fallback">
+                  <BookOpen className="w-7 h-7 text-ink-faint" strokeWidth={1.5} />
+                  <p className="text-ink-muted text-[11px] text-center line-clamp-3 leading-5">{book.title}</p>
                 </div>
               }
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-dark-50 to-dark-100">
-              <div className="text-center">
-                <div className="text-6xl mb-2">📗</div>
-                <p className="text-gray-600 text-xs px-2 text-center line-clamp-2">{book.title}</p>
-              </div>
+            <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-3 cover-fallback">
+              <BookOpen className="w-7 h-7 text-ink-faint" strokeWidth={1.5} />
+              <p className="text-ink-muted text-[11px] text-center line-clamp-3 leading-5">{book.title}</p>
             </div>
           )}
 
-          {/* Overlay on hover */}
-          <div className="book-overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-3">
-            <p className="text-white text-xs font-semibold mb-2 line-clamp-2">{book.title}</p>
-            <div className="flex gap-2">
-              {book.isFree ? (
-                <span className="badge-free">مجاني</span>
-              ) : (
-                <span className="badge-paid">{formatPrice(book.price)}</span>
-              )}
-            </div>
+          {/* تلميح عند المرور */}
+          <div className="book-overlay absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent flex flex-col justify-end p-3">
+            <p className="text-white text-xs font-semibold line-clamp-2 mb-1">{book.title}</p>
+            <p className="text-white/80 text-xs">
+              {book.isFree ? 'مجاني' : formatPrice(book.price)}
+            </p>
           </div>
 
-          {/* Badges */}
-          <div className="absolute top-2 right-2 flex flex-col gap-1">
-            {book.isFeatured && <span className="badge-featured">مميز</span>}
-            {book.isFree && <span className="badge-free text-xs px-1.5 py-0.5">مجاني</span>}
-          </div>
+          {book.isFeatured && (
+            <span className="absolute top-2 right-2 badge-featured">مميز</span>
+          )}
 
-          {/* Favorite button */}
           <button
             onClick={handleFavorite}
             disabled={isLoading}
-            className="absolute top-2 left-2 w-8 h-8 rounded-full glass flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-red-500/20"
+            aria-label="إضافة للمفضلة"
+            className="absolute top-2 left-2 w-8 h-8 rounded-full bg-black/40 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
           >
-            <svg
-              className={`w-4 h-4 transition-colors ${isFavorited ? 'text-red-400 fill-current' : 'text-white'}`}
+            <Heart
+              className={`w-4 h-4 ${isFavorited ? 'text-primary' : 'text-ink'}`}
               fill={isFavorited ? 'currentColor' : 'none'}
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-            </svg>
+              strokeWidth={1.75}
+            />
           </button>
         </div>
 
-        {/* Info */}
-        <div className="p-3 space-y-1.5">
-          <h3 className="text-white font-semibold text-sm line-clamp-1 group-hover:text-primary-300 transition-colors">
-            {book.title}
-          </h3>
-          <p className="text-gray-400 text-xs">{book.author}</p>
-          
-          {book.category && (
-            <span className="inline-block text-xs text-primary-400 bg-primary/10 px-2 py-0.5 rounded-full">
-              {book.category.name}
+        {/* المعلومات: المؤلف والتصنيف والصفحات والسعر */}
+        <div className="p-3 text-right">
+          <h3 className="text-ink font-semibold text-sm line-clamp-1">{book.title}</h3>
+          <p className="text-ink-muted text-xs mt-0.5 line-clamp-1">{book.author}</p>
+          <p className="text-ink-faint text-xs mt-0.5 line-clamp-1">
+            {book.category ? book.category.name : 'بدون تصنيف'}
+            {book.pages ? ` · ${book.pages} صفحة` : ''}
+          </p>
+
+          <div className="flex items-center justify-between mt-2">
+            <span className="text-sm font-bold text-ink">
+              {book.isFree ? 'مجاني' : formatPrice(book.price)}
             </span>
-          )}
-
-          {/* Rating */}
-          {avgRating > 0 && (
-            <div className="flex items-center gap-1">
-              {[1,2,3,4,5].map(s => (
-                <svg key={s} className={`w-3 h-3 ${s <= avgRating ? 'star-filled' : 'star-empty'}`} fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                </svg>
-              ))}
-              <span className="text-gray-500 text-xs">({book.reviews?.length})</span>
-            </div>
-          )}
-
-          {/* Footer */}
-          <div className="flex items-center justify-between pt-1">
-            <div>
-              {book.isFree ? (
-                <span className="text-emerald-400 font-bold text-sm">مجاني</span>
+            <span className="flex items-center gap-1 text-ink-faint text-xs">
+              {avgRating > 0 ? (
+                <>
+                  <Star className="w-3 h-3 text-primary" fill="currentColor" strokeWidth={0} />
+                  {avgRating.toFixed(1)}
+                </>
               ) : (
-                <span className="text-gold font-bold text-sm">{formatPrice(book.price)}</span>
+                <>
+                  <Eye className="w-3 h-3" strokeWidth={1.75} />
+                  {book.readCount}
+                </>
               )}
-            </div>
-            <div className="flex items-center gap-1 text-gray-500 text-xs">
-              <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-              </svg>
-              {book.readCount}
-            </div>
+            </span>
           </div>
 
-          {/* Add to cart button for paid books */}
           {!book.isFree && (
             <button
               onClick={handleAddToCart}
-              className={`w-full py-1.5 rounded-lg text-xs font-semibold transition-all mt-1 ${
-                isInCart(book.id)
-                  ? 'bg-primary/20 text-primary-300 border border-primary/30'
-                  : 'btn-primary'
+              className={`w-full mt-2.5 py-2 rounded-[10px] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
+                inCart
+                  ? 'border border-black/[0.10] text-ink-muted'
+                  : 'border border-black/[0.12] text-ink hover:border-black/25 hover:bg-black/[0.04]'
               }`}
             >
-              {isInCart(book.id) ? '✓ في السلة' : '🛒 أضف للسلة'}
+              {inCart ? <Check className="w-3.5 h-3.5" strokeWidth={2} /> : <ShoppingCart className="w-3.5 h-3.5" strokeWidth={1.75} />}
+              {inCart ? 'في السلة' : 'أضف للسلة'}
             </button>
           )}
         </div>

@@ -2,6 +2,8 @@ import { prisma } from '@/lib/prisma'
 import MainLayout from '@/components/layout/MainLayout'
 import Link from 'next/link'
 import ImageWithFallback from '@/components/ImageWithFallback'
+import { ArrowLeft } from 'lucide-react'
+import { categoryIcon } from '@/components/CategoryIcon'
 
 export const dynamic = 'force-dynamic'
 
@@ -20,71 +22,60 @@ export default async function CategoriesPage() {
 
   return (
     <MainLayout>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-        <div className="mb-10 text-center">
-          <h1 className="text-3xl sm:text-5xl font-black text-white mb-3">
-            تصنيفات الكتب 📂
-          </h1>
-          <p className="text-gray-400 text-sm max-w-xl mx-auto">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-12">
+        <div className="mb-10 text-right">
+          <h1 className="type-title font-display font-bold text-ink mb-2">تصنيفات الكتب</h1>
+          <p className="type-body text-ink-muted max-w-xl">
             تصفح مكتبتنا المنظمة بعناية حسب المجالات والاهتمامات، واختر ما يلهم فكرك
           </p>
         </div>
 
         {categories.length === 0 ? (
-          <div className="text-center py-20 glass rounded-3xl border border-white/5">
-            <div className="text-6xl mb-4">📂</div>
-            <h3 className="text-xl font-bold text-white mb-2">لا توجد تصنيفات حالياً</h3>
-            <p className="text-gray-400 text-sm">يمكن للمدير إضافة تصنيفات جديدة من لوحة التحكم.</p>
+          <div className="py-20 text-center">
+            <p className="text-ink-muted type-body">لا توجد تصنيفات حالياً</p>
+            <p className="text-ink-faint text-sm mt-2">يمكن للمدير إضافة تصنيفات جديدة من لوحة التحكم.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {categories.map(cat => (
-              <Link
-                key={cat.id}
-                href={`/categories/${cat.slug}`}
-                className="group glass rounded-2xl overflow-hidden border border-white/5 hover:border-primary/40 transition-all duration-300 hover:shadow-card-hover flex flex-col justify-between"
-              >
-                <div className="relative h-36 bg-dark-50 overflow-hidden">
-                  {cat.image ? (
-                    <ImageWithFallback
-                      src={cat.image}
-                      alt={cat.name}
-                      className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-60 group-hover:opacity-80"
-                      fallback={
-                        <span className="text-5xl">{cat.icon || '📚'}</span>
-                      }
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary-950 to-dark-50 text-5xl">
-                      {cat.icon || '📚'}
-                    </div>
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-dark to-transparent" />
-                </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
+            {categories.map(cat => {
+              const Icon = categoryIcon(cat.icon, cat.slug)
+              return (
+                <Link key={cat.id} href={`/categories/${cat.slug}`} className="group block text-right">
+                  <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-dark-50">
+                    {cat.image ? (
+                      <ImageWithFallback
+                        src={cat.image}
+                        alt={cat.name}
+                        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        fallback={<Icon className="w-10 h-10 text-ink-faint" strokeWidth={1.5} />}
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center">
+                        <Icon className="w-10 h-10 text-ink-faint group-hover:text-ink-muted transition-colors" strokeWidth={1.5} />
+                      </div>
+                    )}
+                  </div>
 
-                <div className="p-5">
-                  <div className="flex items-center justify-between mb-2">
-                    <h3 className="text-lg font-bold text-white group-hover:text-primary-300 transition-colors">
+                  <div className="flex items-baseline justify-between gap-3 mt-3">
+                    <h3 className="text-ink font-semibold text-base group-hover:text-primary transition-colors">
                       {cat.name}
                     </h3>
-                    <span className="text-xs bg-primary/20 text-primary-300 px-2 py-0.5 rounded-full font-semibold">
-                      {cat._count.books} كتاب
-                    </span>
+                    <span className="text-ink-faint text-xs shrink-0">{cat._count.books} كتاب</span>
                   </div>
 
                   {cat.description && (
-                    <p className="text-gray-400 text-xs line-clamp-2 mb-4 leading-relaxed">
+                    <p className="text-ink-muted text-xs mt-1.5 line-clamp-2 leading-relaxed">
                       {cat.description}
                     </p>
                   )}
 
-                  <div className="flex items-center text-xs text-primary-400 font-semibold group-hover:translate-x-[-4px] transition-transform">
-                    <span>استكشف كتب القسم</span>
-                    <span className="mr-1">←</span>
-                  </div>
-                </div>
-              </Link>
-            ))}
+                  <span className="inline-flex items-center gap-1.5 text-xs text-ink-muted group-hover:text-ink transition-colors mt-2">
+                    استكشف كتب القسم
+                    <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.75} />
+                  </span>
+                </Link>
+              )
+            })}
           </div>
         )}
       </div>

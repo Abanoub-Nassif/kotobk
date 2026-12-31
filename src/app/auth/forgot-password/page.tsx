@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import toast from 'react-hot-toast'
+import { ArrowLeft, Lock } from 'lucide-react'
 
 export default function ForgotPasswordPage() {
   const router = useRouter()
@@ -54,21 +55,20 @@ export default function ForgotPasswordPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 bg-dark py-12">
-      <div className="w-full max-w-md glass-dark p-8 sm:p-10 rounded-3xl border border-primary/30 shadow-purple-lg">
-        <div className="text-center mb-8">
-          <Link href="/" className="inline-flex items-center gap-2 mb-3">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary to-primary-800 flex items-center justify-center shadow-purple">
-              <span className="text-white font-black text-2xl">ك</span>
-            </div>
-          </Link>
-          <h1 className="text-2xl font-black text-white">استعادة كلمة المرور 🔐</h1>
-          <p className="text-gray-400 text-xs mt-1">أدخل بريدك الإلكتروني لتعيين كلمة مرور جديدة لحسابك</p>
-        </div>
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-xs font-semibold text-gray-300 mb-1.5">البريد الإلكتروني المسجل</label>
-            <input
+<div className="w-full max-w-md glass-dark p-8 sm:p-10 rounded-3xl border border-primary/30 shadow-purple-lg">
+<div className="text-center mb-8">
+<Link href="/" className="inline-flex items-center gap-2 mb-3">
+<div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary to-primary-800 flex items-center justify-center shadow-purple">
+<span className="text-ink font-black text-2xl">ك</span>
+</div>
+</Link>
+<h1 className="text-2xl font-black text-ink">استعادة كلمة المرور <Lock className="inline w-6 h-6 align-[-3px]" strokeWidth={1.75} /></h1>
+<p className="text-ink-muted text-xs mt-1">أدخل بريدك الإلكتروني لتعيين كلمة مرور جديدة لحسابك</p>
+</div>
+<form onSubmit={handleSubmit} className="space-y-4">
+<div>
+<label className="block text-xs font-semibold text-ink-muted mb-1.5">البريد الإلكتروني المسجل</label>
+<input
               type="email"
               value={email}
               onChange={e => setEmail(e.target.value)}
@@ -76,11 +76,10 @@ export default function ForgotPasswordPage() {
               required
               className="input-dark text-sm w-full"
             />
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-gray-300 mb-1.5">كلمة المرور الجديدة</label>
-            <input
+</div>
+<div>
+<label className="block text-xs font-semibold text-ink-muted mb-1.5">كلمة المرور الجديدة</label>
+<input
               type="password"
               value={newPassword}
               onChange={e => setNewPassword(e.target.value)}
@@ -89,11 +88,10 @@ export default function ForgotPasswordPage() {
               minLength={6}
               className="input-dark text-sm w-full"
             />
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-gray-300 mb-1.5">تأكيد كلمة المرور الجديدة</label>
-            <input
+</div>
+<div>
+<label className="block text-xs font-semibold text-ink-muted mb-1.5">تأكيد كلمة المرور الجديدة</label>
+<input
               type="password"
               value={confirmPassword}
               onChange={e => setConfirmPassword(e.target.value)}
@@ -102,26 +100,24 @@ export default function ForgotPasswordPage() {
               minLength={6}
               className="input-dark text-sm w-full"
             />
-          </div>
-
-          <button
+</div>
+<button
             type="submit"
             disabled={loading}
             className="btn-primary w-full py-3.5 rounded-xl font-bold text-sm mt-2 disabled:opacity-50 shadow-purple"
           >
             {loading ? 'جاري التحديث...' : 'تعيين كلمة المرور الجديدة'}
           </button>
-        </form>
-
-        <div className="text-center mt-6 pt-6 border-t border-white/5 text-xs text-gray-400 flex items-center justify-between">
-          <Link href="/auth/login" className="text-primary-300 hover:underline">
-            ← العودة لتسجيل الدخول
+</form>
+<div className="text-center mt-6 pt-6 border-t border-black/[0.06] text-xs text-ink-muted flex items-center justify-between">
+<Link href="/auth/login" className="text-primary hover:underline">
+<ArrowLeft className="inline w-4 h-4 align-[-2px]" strokeWidth={1.75} /> العودة لتسجيل الدخول
           </Link>
-          <Link href="/contact" className="text-gray-400 hover:text-white">
+<Link href="/contact" className="text-ink-muted hover:text-ink">
             بحاجة لمساعدة؟
           </Link>
-        </div>
-      </div>
-    </div>
+</div>
+</div>
+</div>
   )
 }

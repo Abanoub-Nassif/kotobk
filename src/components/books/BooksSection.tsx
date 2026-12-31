@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
+import { ArrowLeft } from 'lucide-react'
 import BookCard from './BookCard'
 
 interface Book {
@@ -13,6 +15,7 @@ interface Book {
   isFeatured: boolean
   readCount: number
   salesCount: number
+  pages?: number | null
   category: { name: string } | null
   reviews?: { rating: number }[]
 }
@@ -32,34 +35,34 @@ export default function BooksSection({ title, subtitle, books, emptyMessage, vie
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => { if (entry.isIntersecting) setIsVisible(true) },
-      { threshold: 0.1 }
+      { threshold: 0.05 }
     )
     if (ref.current) observer.observe(ref.current)
     return () => observer.disconnect()
   }, [])
 
   return (
-    <section ref={ref} className={`py-12 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="flex items-end justify-between mb-8">
-          <div>
+    <section
+      ref={ref}
+      className={`py-12 sm:py-16 transition-opacity duration-700 ${isVisible ? 'opacity-100' : 'opacity-0'}`}
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <div className="flex items-end justify-between gap-4 mb-8">
+          <div className="text-right">
             <h2 className="section-title">{title}</h2>
             {subtitle && <p className="section-subtitle">{subtitle}</p>}
           </div>
           {viewAllHref && books.length > 0 && (
-            <a href={viewAllHref} className="btn-secondary text-sm px-4 py-2 flex items-center gap-1">
+            <Link href={viewAllHref} className="link-quiet shrink-0">
               عرض الكل
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-            </a>
+              <ArrowLeft className="w-4 h-4" />
+            </Link>
           )}
         </div>
 
         {books.length === 0 ? (
-          <div className="text-center py-16 glass rounded-2xl border border-white/5">
-            <div className="text-6xl mb-4">📚</div>
-            <p className="text-gray-400">{emptyMessage || 'لا توجد كتب متاحة حالياً'}</p>
+          <div className="text-center py-16 glass rounded-2xl">
+            <p className="text-ink-muted type-body">{emptyMessage || 'لا توجد كتب متاحة حالياً'}</p>
           </div>
         ) : (
           <div className="books-grid">
@@ -67,7 +70,7 @@ export default function BooksSection({ title, subtitle, books, emptyMessage, vie
               <div
                 key={book.id}
                 className="animate-fadeInUp"
-                style={{ animationDelay: `${index * 50}ms` }}
+                style={{ animationDelay: `${index * 40}ms` }}
               >
                 <BookCard book={book} />
               </div>

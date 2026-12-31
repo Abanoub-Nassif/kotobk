@@ -67,7 +67,7 @@ export default function StorageUploadButton({ purpose, onUploadComplete, label =
         type="button"
         disabled={uploading}
         onClick={() => inputRef.current?.click()}
-        className="rounded-lg border border-primary/30 bg-primary/10 px-4 py-2 text-xs font-semibold text-primary-200 transition-colors hover:bg-primary/20 disabled:cursor-wait disabled:opacity-60"
+        className="rounded-lg border border-primary/30 bg-primary/10 px-4 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary/20 disabled:cursor-wait disabled:opacity-60"
       >
         {uploading ? 'جاري الرفع...' : label}
       </button>

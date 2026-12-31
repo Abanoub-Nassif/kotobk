@@ -1,4 +1,5 @@
 import MainLayout from '@/components/layout/MainLayout'
+import { HelpCircle } from 'lucide-react'
 
 export default function FAQPage() {
   const faqs = [
@@ -22,22 +23,21 @@ export default function FAQPage() {
 
   return (
     <MainLayout>
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-14">
-        <div className="text-center mb-10">
-          <span className="text-4xl mb-2 inline-block">❓</span>
-          <h1 className="text-3xl sm:text-4xl font-black text-white mb-2">الأسئلة الشائعة</h1>
-          <p className="text-gray-400 text-xs">إجابات على أكثر الأسئلة شيوعاً حول منصة كتبك</p>
-        </div>
-
-        <div className="space-y-4">
+<div className="max-w-4xl mx-auto px-4 sm:px-6 py-14">
+<div className="text-center mb-10">
+<HelpCircle className="w-4 h-4" strokeWidth={1.75} />
+<h1 className="text-3xl sm:text-4xl font-black text-ink mb-2">الأسئلة الشائعة</h1>
+<p className="text-ink-muted text-xs">إجابات على أكثر الأسئلة شيوعاً حول منصة كتبك</p>
+</div>
+<div className="space-y-4">
           {faqs.map((f, i) => (
-            <div key={i} className="glass p-6 rounded-2xl border border-white/5">
-              <h3 className="font-bold text-white text-sm mb-2">❓ {f.q}</h3>
-              <p className="text-gray-400 text-xs leading-relaxed">{f.a}</p>
-            </div>
+            <div key={i} className="glass p-6 rounded-2xl border border-black/[0.06]">
+<h3 className="font-bold text-ink text-sm mb-2"><HelpCircle className="inline w-6 h-6 align-[-3px]" strokeWidth={1.75} /> {f.q}</h3>
+<p className="text-ink-muted text-xs leading-relaxed">{f.a}</p>
+</div>
           ))}
         </div>
-      </div>
-    </MainLayout>
+</div>
+</MainLayout>
   )
 }

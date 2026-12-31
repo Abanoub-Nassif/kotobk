@@ -3,6 +3,7 @@ import MainLayout from '@/components/layout/MainLayout'
 import BookCard from '@/components/books/BookCard'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
+import { categoryIcon } from '@/components/CategoryIcon'
 
 interface CategoryPageProps {
   params: { slug: string }
@@ -27,48 +28,37 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
     notFound()
   }
 
+  const Icon = categoryIcon(category.icon, category.slug)
+
   return (
     <MainLayout>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-12">
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs text-gray-400 mb-6">
-          <Link href="/" className="hover:text-white">الرئيسية</Link>
+        <div className="flex items-center gap-2 text-xs text-ink-faint mb-8">
+          <Link href="/" className="hover:text-ink transition-colors">الرئيسية</Link>
           <span>/</span>
-          <Link href="/categories" className="hover:text-white">التصنيفات</Link>
+          <Link href="/categories" className="hover:text-ink transition-colors">التصنيفات</Link>
           <span>/</span>
-          <span className="text-primary-300 font-semibold">{category.name}</span>
+          <span className="text-ink">{category.name}</span>
         </div>
 
         {/* Header */}
-        <div className="glass p-6 sm:p-10 rounded-3xl border border-primary/20 shadow-purple mb-10">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <div className="flex items-center gap-3 mb-2">
-                <span className="text-4xl">{category.icon || '📂'}</span>
-                <h1 className="text-2xl sm:text-4xl font-black text-white">
-                  {category.name}
-                </h1>
-              </div>
-              {category.description && (
-                <p className="text-gray-400 text-sm max-w-2xl leading-relaxed">
-                  {category.description}
-                </p>
-              )}
-            </div>
-            <div className="text-left">
-              <span className="inline-block px-4 py-2 rounded-xl bg-primary/20 text-primary-300 font-bold text-sm border border-primary/30">
-                {category.books.length} كتاب متاح
-              </span>
-            </div>
+        <div className="border-b border-black/[0.08] pb-8 mb-10 text-right">
+          <div className="flex items-center gap-3 mb-3">
+            <Icon className="w-6 h-6 text-ink-muted" strokeWidth={1.5} />
+            <h1 className="type-title font-display font-bold text-ink">{category.name}</h1>
           </div>
+          {category.description && (
+            <p className="type-body text-ink-muted max-w-2xl mb-3">{category.description}</p>
+          )}
+          <p className="text-ink-faint text-sm">{category.books.length} كتاب متاح</p>
         </div>
 
         {/* Books Grid */}
         {category.books.length === 0 ? (
-          <div className="text-center py-20 glass rounded-3xl border border-white/5">
-            <div className="text-6xl mb-4">📚</div>
-            <h3 className="text-xl font-bold text-white mb-2">لا توجد كتب في هذا التصنيف بعد</h3>
-            <p className="text-gray-400 text-sm">سيتم إضافة كتب جديدة قريباً لهذا القسم.</p>
+          <div className="py-20 text-center">
+            <p className="text-ink-muted type-body">لا توجد كتب في هذا التصنيف بعد</p>
+            <p className="text-ink-faint text-sm mt-2">سيتم إضافة كتب جديدة قريباً لهذا القسم.</p>
           </div>
         ) : (
           <div className="books-grid">

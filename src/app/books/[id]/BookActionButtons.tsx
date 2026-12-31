@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { useCart } from '@/hooks/useCart'
 import { useSession } from 'next-auth/react'
 import toast from 'react-hot-toast'
+import { BookOpen, CreditCard, ShoppingCart } from 'lucide-react'
 
 interface BookActionButtonsProps {
   bookId: string
@@ -36,7 +37,7 @@ export default function BookActionButtons({
 
   const handleAddToCart = () => {
     if (isInCart(bookId)) {
-      toast('الكتاب موجود بالفعل في سلة مشترياتك', { icon: '🛒' })
+      toast('الكتاب موجود بالفعل في سلة مشترياتك', { icon: '' })
       router.push('/cart')
       return
     }
@@ -57,37 +58,36 @@ export default function BookActionButtons({
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-white/5">
+    <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-black/[0.06]">
       {canRead ? (
         <Link
           href={`/books/${bookId}/read`}
           className="btn-primary flex-1 py-4 text-center text-base font-bold rounded-xl flex items-center justify-center gap-2 shadow-purple-lg"
         >
-          <span>📖</span>
-          <span>اقرأ الآن مجاناً</span>
-        </Link>
+<BookOpen className="w-4 h-4" strokeWidth={1.75} />
+<span>اقرأ الآن مجاناً</span>
+</Link>
       ) : (
         <>
-          <button
+<button
             onClick={handleInstantBuy}
             className="btn-gold flex-1 py-4 text-center text-base font-bold rounded-xl flex items-center justify-center gap-2 shadow-purple"
           >
-            <span>💳</span>
-            <span>شراء الكتاب الآن</span>
-          </button>
-
-          <button
+<CreditCard className="w-4 h-4" strokeWidth={1.75} />
+<span>شراء الكتاب الآن</span>
+</button>
+<button
             onClick={handleAddToCart}
             className={`px-6 py-4 rounded-xl font-bold text-sm transition-all flex items-center gap-2 ${
               isInCart(bookId)
-                ? 'bg-primary/20 text-primary-300 border border-primary/40'
+                ? 'bg-primary/20 text-primary border border-primary/40'
                 : 'btn-secondary'
             }`}
           >
-            <span>🛒</span>
-            <span>{isInCart(bookId) ? 'في السلة' : 'أضف للسلة'}</span>
-          </button>
-        </>
+<ShoppingCart className="w-4 h-4" strokeWidth={1.75} />
+<span>{isInCart(bookId) ? 'في السلة' : 'أضف للسلة'}</span>
+</button>
+</>
       )}
     </div>
   )

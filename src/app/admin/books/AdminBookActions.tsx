@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import toast from 'react-hot-toast'
+import { Pencil, Trash2 } from 'lucide-react'
 
 export default function AdminBookActions({ bookId, isPublished }: { bookId: string; isPublished: boolean }) {
   const router = useRouter()
@@ -46,29 +47,29 @@ export default function AdminBookActions({ bookId, isPublished }: { bookId: stri
 
   return (
     <div className="flex items-center justify-center gap-2">
-      <Link
+<Link
         href={`/admin/books/${bookId}/edit`}
-        className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-primary-300 text-xs"
+        className="p-1.5 rounded-lg bg-black/[0.04] hover:bg-black/[0.06] text-primary text-xs"
         title="تعديل الكتاب"
       >
-        ✏️
-      </Link>
-      <button
+<Pencil className="w-8 h-8" strokeWidth={1.5} />
+</Link>
+<button
         onClick={handleTogglePublish}
         disabled={loading}
-        className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs"
+        className="p-1.5 rounded-lg bg-black/[0.04] hover:bg-black/[0.06] text-xs"
         title={isPublished ? 'إخفاء من المتجر' : 'نشر في المتجر'}
       >
-        {isPublished ? '👁️' : '🙈'}
+        {isPublished ? '' : ''}
       </button>
-      <button
+<button
         onClick={handleDelete}
         disabled={loading}
         className="p-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs"
         title="حذف الكتاب"
       >
-        🗑️
-      </button>
-    </div>
+<Trash2 className="w-8 h-8" strokeWidth={1.5} />
+</button>
+</div>
   )
 }

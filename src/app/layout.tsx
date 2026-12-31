@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import { Providers } from './providers'
 import { Toaster } from 'react-hot-toast'
@@ -15,6 +15,23 @@ export const metadata: Metadata = {
   },
 }
 
+// قيم الباليت (مطابقة لـ :root في globals.css)
+const palette = {
+  canvas: '#F5F5F7',
+  textPrimary: '#1C1C1E',
+  surface: '#FFFFFF',
+  border: 'rgba(9,18,30,0.10)',
+  success: '#2E9E6B',
+  error: '#D64545',
+}
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: palette.surface,
+}
+
 export default function RootLayout({
   children,
 }: {
@@ -27,7 +44,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800;900&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap"
           rel="stylesheet"
         />
       </head>
@@ -38,22 +55,24 @@ export default function RootLayout({
             position="top-center"
             toastOptions={{
               style: {
-                background: '#1A1A2E',
-                color: '#E2E8F0',
-                border: '1px solid rgba(124,58,237,0.4)',
+                background: palette.surface,
+                color: palette.textPrimary,
+                border: `1px solid ${palette.border}`,
+                borderRadius: '10px',
                 fontFamily: 'Cairo, sans-serif',
                 direction: 'rtl',
+                fontSize: '0.9rem',
               },
               success: {
                 iconTheme: {
-                  primary: '#10B981',
-                  secondary: '#1A1A2E',
+                  primary: palette.success,
+                  secondary: palette.canvas,
                 },
               },
               error: {
                 iconTheme: {
-                  primary: '#EF4444',
-                  secondary: '#1A1A2E',
+                  primary: palette.error,
+                  secondary: palette.canvas,
                 },
               },
             }}

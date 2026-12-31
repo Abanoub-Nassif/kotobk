@@ -49,16 +49,16 @@ function LoginForm() {
       <div className="text-center mb-8">
         <Link href="/" className="inline-flex items-center gap-2 mb-3">
           <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary to-primary-800 flex items-center justify-center shadow-purple">
-            <span className="text-white font-black text-2xl">ك</span>
+            <span className="text-ink font-black text-2xl">ك</span>
           </div>
         </Link>
-        <h1 className="text-2xl font-black text-white">تسجيل الدخول إلى كتبك</h1>
-        <p className="text-gray-400 text-xs mt-1">مرحباً بك مجدداً، أدخل بياناتك للمتابعة</p>
+        <h1 className="text-2xl font-black text-ink">تسجيل الدخول إلى كتبك</h1>
+        <p className="text-ink-muted text-xs mt-1">مرحباً بك مجدداً، أدخل بياناتك للمتابعة</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-xs font-semibold text-gray-300 mb-1.5">البريد الإلكتروني</label>
+          <label className="block text-xs font-semibold text-ink-muted mb-1.5">البريد الإلكتروني</label>
           <input
             type="email"
             value={email}
@@ -71,8 +71,8 @@ function LoginForm() {
 
         <div>
           <div className="flex items-center justify-between mb-1.5">
-            <label className="text-xs font-semibold text-gray-300">كلمة المرور</label>
-            <Link href="/auth/forgot-password" className="text-[11px] text-primary-400 hover:underline">
+            <label className="text-xs font-semibold text-ink-muted">كلمة المرور</label>
+            <Link href="/auth/forgot-password" className="text-[11px] text-primary hover:underline">
               نسيت كلمة المرور؟
             </Link>
           </div>
@@ -95,9 +95,9 @@ function LoginForm() {
         </button>
       </form>
 
-      <div className="text-center mt-6 pt-6 border-t border-white/5 text-xs text-gray-400">
+      <div className="text-center mt-6 pt-6 border-t border-black/[0.06] text-xs text-ink-muted">
         ليس لديك حساب بعد؟{' '}
-        <Link href={`/auth/register?callbackUrl=${encodeURIComponent(callbackUrl)}`} className="text-primary-300 font-bold hover:underline">
+        <Link href={`/auth/register?callbackUrl=${encodeURIComponent(callbackUrl)}`} className="text-primary font-bold hover:underline">
           إنشاء حساب جديد
         </Link>
       </div>
@@ -108,7 +108,7 @@ function LoginForm() {
 export default function LoginPage() {
   return (
     <div className="min-h-screen flex items-center justify-center p-4 bg-hero">
-      <Suspense fallback={<div className="text-white text-sm">جاري التحميل...</div>}>
+      <Suspense fallback={<div className="text-ink text-sm">جاري التحميل...</div>}>
         <LoginForm />
       </Suspense>
     </div>

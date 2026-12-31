@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import toast from 'react-hot-toast'
 import StorageUploadButton from '@/components/StorageUploadButton'
 import ImageWithFallback from '@/components/ImageWithFallback'
+import { Book, Check, Gem, Gift, Star } from 'lucide-react'
 
 interface Category {
   id: string
@@ -88,15 +89,14 @@ export default function BookForm({ categories, initialData }: BookFormProps) {
   }
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        
-        {/* Left Column: Basic Details */}
-        <div className="glass p-6 rounded-3xl border border-white/5 space-y-4">
-          <h2 className="text-sm font-bold text-white mb-2">بيانات الكتاب الأساسية</h2>
+<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-          <div>
-            <label className="block text-xs font-semibold text-gray-300 mb-1.5">اسم الكتاب *</label>
-            <input
+        {/* Left Column: Basic Details */}
+        <div className="glass p-6 rounded-3xl border border-black/[0.06] space-y-4">
+<h2 className="text-sm font-bold text-ink mb-2">بيانات الكتاب الأساسية</h2>
+<div>
+<label className="block text-xs font-semibold text-ink-muted mb-1.5">اسم الكتاب *</label>
+<input
               type="text"
               value={title}
               onChange={e => setTitle(e.target.value)}
@@ -104,11 +104,10 @@ export default function BookForm({ categories, initialData }: BookFormProps) {
               className="input-dark text-sm w-full"
               placeholder="مثال: قواعد العشق الأربعون"
             />
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-gray-300 mb-1.5">اسم المؤلف *</label>
-            <input
+</div>
+<div>
+<label className="block text-xs font-semibold text-ink-muted mb-1.5">اسم المؤلف *</label>
+<input
               type="text"
               value={author}
               onChange={e => setAuthor(e.target.value)}
@@ -116,135 +115,131 @@ export default function BookForm({ categories, initialData }: BookFormProps) {
               className="input-dark text-sm w-full"
               placeholder="مثال: إليف شافاق"
             />
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-gray-300 mb-1.5">التصنيف</label>
-            <select
+</div>
+<div>
+<label className="block text-xs font-semibold text-ink-muted mb-1.5">التصنيف</label>
+<select
               value={categoryId}
               onChange={e => setCategoryId(e.target.value)}
               className="input-dark text-sm w-full bg-dark-50"
             >
-              <option value="">بدون تصنيف</option>
+<option value="">بدون تصنيف</option>
               {categories.map(c => (
                 <option key={c.id} value={c.id}>{c.name}</option>
               ))}
             </select>
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-gray-300 mb-1.5">وصف الكتاب</label>
-            <textarea
+</div>
+<div>
+<label className="block text-xs font-semibold text-ink-muted mb-1.5">وصف الكتاب</label>
+<textarea
               value={description}
               onChange={e => setDescription(e.target.value)}
               rows={4}
               className="input-dark text-sm w-full"
               placeholder="اكتب نبذة شيقة عن أحداث أو محتوى الكتاب..."
             />
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block text-xs font-semibold text-gray-300 mb-1.5">عدد الصفحات</label>
-              <input
+</div>
+<div className="grid grid-cols-2 gap-3">
+<div>
+<label className="block text-xs font-semibold text-ink-muted mb-1.5">عدد الصفحات</label>
+<input
                 type="number"
                 value={pages}
                 onChange={e => setPages(e.target.value)}
                 className="input-dark text-sm w-full"
                 placeholder="مثال: 320"
               />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-gray-300 mb-1.5">اللغة</label>
-              <select
+</div>
+<div>
+<label className="block text-xs font-semibold text-ink-muted mb-1.5">اللغة</label>
+<select
                 value={language}
                 onChange={e => setLanguage(e.target.value)}
                 className="input-dark text-sm w-full bg-dark-50"
               >
-                <option value="ar">العربية</option>
-                <option value="en">الإنجليزية</option>
-              </select>
-            </div>
-          </div>
-        </div>
+<option value="ar">العربية</option>
+<option value="en">الإنجليزية</option>
+</select>
+</div>
+</div>
+</div>
 
         {/* Right Column: Uploads & Pricing */}
         <div className="space-y-6">
           {/* File Uploads */}
-          <div className="glass p-6 rounded-3xl border border-white/5 space-y-4">
-            <h2 className="text-sm font-bold text-white mb-2">الملفات والغلاف</h2>
+          <div className="glass p-6 rounded-3xl border border-black/[0.06] space-y-4">
+<h2 className="text-sm font-bold text-ink mb-2">الملفات والغلاف</h2>
 
             {/* Cover Upload */}
             <div>
-              <label className="block text-xs font-semibold text-gray-300 mb-1.5">صورة الغلاف</label>
-              <div className="flex items-center gap-4">
+<label className="block text-xs font-semibold text-ink-muted mb-1.5">صورة الغلاف</label>
+<div className="flex items-center gap-4">
                 {coverUrl && (
                   <div className="relative w-16 h-20 rounded-lg overflow-hidden glass shrink-0">
-                    <ImageWithFallback
+<ImageWithFallback
                       src={coverUrl}
                       alt="غلاف الكتاب"
                       className="object-cover"
-                      fallback={<span className="text-2xl">📘</span>}
+                      fallback={<Book className="w-4 h-4" strokeWidth={1.75} />}
                     />
-                  </div>
+</div>
                 )}
                 <div className="flex-1">
-                  <StorageUploadButton purpose="cover" onUploadComplete={setCoverUrl} label="رفع صورة الغلاف" />
-                </div>
-              </div>
-            </div>
+<StorageUploadButton purpose="cover" onUploadComplete={setCoverUrl} label="رفع صورة الغلاف" />
+</div>
+</div>
+</div>
 
             {/* PDF Upload */}
             <div>
-                <label className="block text-xs font-semibold text-gray-300 mb-1.5">ملف القراءة *</label>
-              <div className="flex flex-col gap-2">
-                <select value={bookFileType} onChange={e => setBookFileType(e.target.value as 'pdf' | 'image')} className="input-dark text-sm w-full bg-dark-50">
-                  <option value="pdf">ملف PDF</option>
-                  <option value="image">صورة للقراءة</option>
-                </select>
-                <StorageUploadButton
+<label className="block text-xs font-semibold text-ink-muted mb-1.5">ملف القراءة *</label>
+<div className="flex flex-col gap-2">
+<select value={bookFileType} onChange={e => setBookFileType(e.target.value as 'pdf' | 'image')} className="input-dark text-sm w-full bg-dark-50">
+<option value="pdf">ملف PDF</option>
+<option value="image">صورة للقراءة</option>
+</select>
+<StorageUploadButton
                   purpose={bookFileType === 'pdf' ? 'book-pdf' : 'book-image'}
                   onUploadComplete={setPdfUrl}
                   label={bookFileType === 'pdf' ? 'رفع ملف PDF' : 'رفع صورة للقراءة'}
                 />
                 {pdfUrl && (
                   <p className="text-xs text-green-400 font-medium truncate mt-1">
-                    ✓ تم تجهيز رابط الملف بنجاح
+<Check className="inline w-4 h-4 align-[-2px]" strokeWidth={1.75} /> تم تجهيز رابط الملف بنجاح
                   </p>
                 )}
               </div>
-            </div>
-          </div>
+</div>
+</div>
 
           {/* Pricing & Permissions */}
-          <div className="glass p-6 rounded-3xl border border-white/5 space-y-4">
-            <h2 className="text-sm font-bold text-white mb-2">التسعير والصلاحيات</h2>
-
-            <div className="flex items-center gap-6 p-1 bg-dark-100 rounded-xl border border-white/5 w-fit">
-              <button
+          <div className="glass p-6 rounded-3xl border border-black/[0.06] space-y-4">
+<h2 className="text-sm font-bold text-ink mb-2">التسعير والصلاحيات</h2>
+<div className="flex items-center gap-6 p-1 bg-dark-100 rounded-xl border border-black/[0.06] w-fit">
+<button
                 type="button"
                 onClick={() => setIsFree(true)}
                 className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                  isFree ? 'bg-primary text-white shadow-lg' : 'text-gray-400 hover:text-white'
+                  isFree ? 'bg-primary text-white shadow-lg' : 'text-ink-muted hover:text-ink'
                 }`}
               >
-                كتاب مجاني 🎁
-              </button>
-              <button
+                كتاب مجاني <Gift className="inline w-4 h-4 align-[-2px]" strokeWidth={1.75} />
+</button>
+<button
                 type="button"
                 onClick={() => setIsFree(false)}
                 className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                  !isFree ? 'bg-primary text-white shadow-lg' : 'text-gray-400 hover:text-white'
+                  !isFree ? 'bg-primary text-white shadow-lg' : 'text-ink-muted hover:text-ink'
                 }`}
               >
-                كتاب مدفوع 💎
-              </button>
-            </div>
+                كتاب مدفوع <Gem className="inline w-4 h-4 align-[-2px]" strokeWidth={1.75} />
+</button>
+</div>
 
             {!isFree && (
               <div>
-                <label className="block text-xs font-semibold text-gray-300 mb-1.5">سعر الكتاب ($)</label>
-                <input
+<label className="block text-xs font-semibold text-ink-muted mb-1.5">سعر الكتاب ($)</label>
+<input
                   type="number"
                   step="0.01"
                   value={price}
@@ -253,58 +248,54 @@ export default function BookForm({ categories, initialData }: BookFormProps) {
                   className="input-dark text-sm w-full"
                   placeholder="0.00"
                 />
-              </div>
+</div>
             )}
 
             <div className="space-y-3 pt-2">
-              <label className="flex items-center gap-3 cursor-pointer group">
-                <input
+<label className="flex items-center gap-3 cursor-pointer group">
+<input
                   type="checkbox"
                   checked={allowDownload}
                   onChange={e => setAllowDownload(e.target.checked)}
                   className="checkbox-dark"
                 />
-                <span className="text-xs text-gray-300 group-hover:text-white transition-colors">
+<span className="text-xs text-ink-muted group-hover:text-ink transition-colors">
                   السماح بتحميل الـ PDF (إذا تم إلغاؤه ستتاح القراءة أونلاين فقط)
                 </span>
-              </label>
-
-              <label className="flex items-center gap-3 cursor-pointer group">
-                <input
+</label>
+<label className="flex items-center gap-3 cursor-pointer group">
+<input
                   type="checkbox"
                   checked={isPublished}
                   onChange={e => setIsPublished(e.target.checked)}
                   className="checkbox-dark"
                 />
-                <span className="text-xs text-gray-300 group-hover:text-white transition-colors">
+<span className="text-xs text-ink-muted group-hover:text-ink transition-colors">
                   نشر الكتاب مباشرة فور الحفظ
                 </span>
-              </label>
-
-              <label className="flex items-center gap-3 cursor-pointer group">
-                <input
+</label>
+<label className="flex items-center gap-3 cursor-pointer group">
+<input
                   type="checkbox"
                   checked={isFeatured}
                   onChange={e => setIsFeatured(e.target.checked)}
                   className="checkbox-dark"
                 />
-                <span className="text-xs text-gray-300 group-hover:text-white transition-colors">
-                  تمييز الكتاب (بالمعروضة الرئيسية) ⭐
-                </span>
-              </label>
-            </div>
-          </div>
-
-          <button
+<span className="text-xs text-ink-muted group-hover:text-ink transition-colors">
+                  تمييز الكتاب (بالمعروضة الرئيسية) <Star className="inline w-4 h-4 align-[-2px]" strokeWidth={1.75} />
+</span>
+</label>
+</div>
+</div>
+<button
             type="submit"
             disabled={saving}
             className="w-full btn-primary py-3 rounded-2xl font-bold text-sm shadow-xl disabled:opacity-50"
           >
             {saving ? 'جاري الحفظ...' : isEditing ? 'تحديث بيانات الكتاب' : 'حفظ ونشر الكتاب الجديد'}
           </button>
-        </div>
-
-      </div>
-    </form>
+</div>
+</div>
+</form>
   )
 }

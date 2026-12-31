@@ -6,6 +6,7 @@ import { useSession } from 'next-auth/react'
 import { formatDate } from '@/lib/utils'
 import Link from 'next/link'
 import toast from 'react-hot-toast'
+import { Check, Inbox, Mail } from 'lucide-react'
 
 interface UserMessage {
   id: string
@@ -89,36 +90,35 @@ export default function ContactPage() {
 
   return (
     <MainLayout>
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-14">
-        <div className="text-center mb-10">
-          <span className="text-4xl mb-2 inline-block">✉️</span>
-          <h1 className="text-3xl sm:text-4xl font-black text-white mb-2">اتصل بنا ومتابعة الردود</h1>
-          <p className="text-gray-400 text-xs">يسعدنا تلقي استفساراتك واقتراحاتك، وسيقوم فريق الدعم بالرد عليك هنا على الموقع</p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<div className="max-w-4xl mx-auto px-4 sm:px-6 py-14">
+<div className="text-center mb-10">
+<Mail className="w-4 h-4" strokeWidth={1.75} />
+<h1 className="text-3xl sm:text-4xl font-black text-ink mb-2">اتصل بنا ومتابعة الردود</h1>
+<p className="text-ink-muted text-xs">يسعدنا تلقي استفساراتك واقتراحاتك، وسيقوم فريق الدعم بالرد عليك هنا على الموقع</p>
+</div>
+<div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Contact Form */}
-          <div className={`${session ? 'lg:col-span-7' : 'lg:col-span-12 max-w-2xl mx-auto w-full'} glass p-8 rounded-3xl border border-white/5`}>
+          <div className={`${session ? 'lg:col-span-7' : 'lg:col-span-12 max-w-2xl mx-auto w-full'} glass p-8 rounded-3xl border border-black/[0.06]`}>
             {submitted ? (
               <div className="text-center py-8">
-                <span className="text-5xl mb-3 block">✅</span>
-                <h3 className="text-lg font-bold text-white mb-2">شكراً لتواصلك معنا!</h3>
-                <p className="text-gray-400 text-xs mb-6">
+<Check className="w-4 h-4" strokeWidth={1.75} />
+<h3 className="text-lg font-bold text-ink mb-2">شكراً لتواصلك معنا!</h3>
+<p className="text-ink-muted text-xs mb-6">
                   تم استلام رسالتك وحفظها، وستظهر لك هنا بمجرد رد إدارة الموقع عليها.
                 </p>
-                <button
+<button
                   onClick={() => setSubmitted(false)}
                   className="btn-primary text-xs px-6 py-2.5 rounded-xl font-bold"
                 >
                   إرسال رسالة أخرى
                 </button>
-              </div>
+</div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
-                <h2 className="text-sm font-bold text-white mb-3">أرسل استفسارك:</h2>
-                <div>
-                  <label className="block text-xs font-semibold text-gray-300 mb-1.5">الاسم</label>
-                  <input
+<h2 className="text-sm font-bold text-ink mb-3">أرسل استفسارك:</h2>
+<div>
+<label className="block text-xs font-semibold text-ink-muted mb-1.5">الاسم</label>
+<input
                     type="text"
                     required
                     value={formData.name}
@@ -126,11 +126,10 @@ export default function ContactPage() {
                     className="input-dark text-sm w-full"
                     placeholder="اسمك الكريم"
                   />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-gray-300 mb-1.5">البريد الإلكتروني</label>
-                  <input
+</div>
+<div>
+<label className="block text-xs font-semibold text-ink-muted mb-1.5">البريد الإلكتروني</label>
+<input
                     type="email"
                     required
                     value={formData.email}
@@ -138,11 +137,10 @@ export default function ContactPage() {
                     className="input-dark text-sm w-full"
                     placeholder="email@example.com"
                   />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-gray-300 mb-1.5">الموضوع</label>
-                  <input
+</div>
+<div>
+<label className="block text-xs font-semibold text-ink-muted mb-1.5">الموضوع</label>
+<input
                     type="text"
                     required
                     value={formData.subject}
@@ -150,11 +148,10 @@ export default function ContactPage() {
                     className="input-dark text-sm w-full"
                     placeholder="موضوع الرسالة"
                   />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-gray-300 mb-1.5">الرسالة</label>
-                  <textarea
+</div>
+<div>
+<label className="block text-xs font-semibold text-ink-muted mb-1.5">الرسالة</label>
+<textarea
                     rows={4}
                     required
                     value={formData.message}
@@ -162,42 +159,41 @@ export default function ContactPage() {
                     className="input-dark text-sm w-full"
                     placeholder="اكتب تفاصيل رسالتك هنا..."
                   />
-                </div>
-
-                <button
+</div>
+<button
                   type="submit"
                   disabled={loading}
                   className="btn-primary w-full py-3.5 rounded-xl font-bold text-xs shadow-purple disabled:opacity-50"
                 >
                   {loading ? 'جاري الإرسال...' : 'إرسال الرسالة'}
                 </button>
-              </form>
+</form>
             )}
           </div>
 
           {/* User's Sent Messages & Admin Replies Section */}
           {session ? (
             <div className="lg:col-span-5 space-y-4">
-              <div className="flex items-center justify-between pb-2 border-b border-white/5">
-                <h2 className="text-sm font-bold text-white flex items-center gap-2">
-                  <span>📬</span>
-                  <span>رسائلي وردود الإدارة</span>
-                </h2>
-                <button
+<div className="flex items-center justify-between pb-2 border-b border-black/[0.06]">
+<h2 className="text-sm font-bold text-ink flex items-center gap-2">
+<Inbox className="w-4 h-4" strokeWidth={1.75} />
+<span>رسائلي وردود الإدارة</span>
+</h2>
+<button
                   onClick={fetchMyMessages}
-                  className="text-[11px] text-primary-300 hover:underline"
+                  className="text-[11px] text-primary hover:underline"
                 >
                   تحديث
                 </button>
-              </div>
+</div>
 
               {loadingMessages ? (
-                <div className="text-center py-8 text-xs text-gray-500 animate-pulse">
+                <div className="text-center py-8 text-xs text-ink-faint animate-pulse">
                   جاري جلب رسائلك...
                 </div>
               ) : myMessages.length === 0 ? (
-                <div className="glass p-6 rounded-2xl border border-white/5 text-center text-xs text-gray-400">
-                  <span className="text-3xl mb-2 block">📭</span>
+                <div className="glass p-6 rounded-2xl border border-black/[0.06] text-center text-xs text-ink-muted">
+<Inbox className="w-4 h-4" strokeWidth={1.75} />
                   لم تقم بإرسال أي رسائل تواصل بعد.
                 </div>
               ) : (
@@ -205,39 +201,38 @@ export default function ContactPage() {
                   {myMessages.map((msg) => (
                     <div
                       key={msg.id}
-                      className="glass p-4 rounded-2xl border border-white/5 space-y-2.5"
+                      className="glass p-4 rounded-2xl border border-black/[0.06] space-y-2.5"
                     >
-                      <div className="flex items-center justify-between">
-                        <h4 className="font-bold text-white text-xs line-clamp-1">{msg.subject}</h4>
-                        <span className="text-[10px] text-gray-500">{formatDate(msg.createdAt)}</span>
-                      </div>
-
-                      <p className="text-gray-300 text-xs bg-dark-50/50 p-2.5 rounded-xl leading-relaxed">
+<div className="flex items-center justify-between">
+<h4 className="font-bold text-ink text-xs line-clamp-1">{msg.subject}</h4>
+<span className="text-[10px] text-ink-faint">{formatDate(msg.createdAt)}</span>
+</div>
+<p className="text-ink-muted text-xs bg-dark-50/50 p-2.5 rounded-xl leading-relaxed">
                         {msg.message}
                       </p>
 
                       {/* Admin Reply Card */}
                       {msg.reply ? (
                         <div className="p-3 bg-emerald-950/30 border border-emerald-500/40 rounded-xl space-y-1">
-                          <div className="flex items-center justify-between">
-                            <span className="text-[11px] font-bold text-emerald-400 flex items-center gap-1">
-                              <span>👑</span> رد إدارة كتبك:
+<div className="flex items-center justify-between">
+<span className="text-[11px] font-bold text-emerald-400 flex items-center gap-1">
+<span></span> رد إدارة كتبك:
                             </span>
                             {msg.repliedAt && (
-                              <span className="text-[9px] text-gray-400">
+                              <span className="text-[9px] text-ink-muted">
                                 {formatDate(msg.repliedAt)}
                               </span>
                             )}
                           </div>
-                          <p className="text-xs text-emerald-100 whitespace-pre-wrap leading-relaxed">
+<p className="text-xs text-emerald-100 whitespace-pre-wrap leading-relaxed">
                             {msg.reply}
                           </p>
-                        </div>
+</div>
                       ) : (
                         <div className="flex items-center gap-1.5 text-[11px] text-amber-400/90 pt-1">
-                          <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping" />
-                          <span>قيد المراجعة من الإدارة...</span>
-                        </div>
+<span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping" />
+<span>قيد المراجعة من الإدارة...</span>
+</div>
                       )}
                     </div>
                   ))}
@@ -245,15 +240,15 @@ export default function ContactPage() {
               )}
             </div>
           ) : (
-            <div className="lg:col-span-12 text-center text-xs text-gray-400 mt-4">
-              <span>هل لديك حساب بالفعل؟ </span>
-              <Link href="/auth/login?callbackUrl=/contact" className="text-primary-300 font-bold hover:underline">
+            <div className="lg:col-span-12 text-center text-xs text-ink-muted mt-4">
+<span>هل لديك حساب بالفعل؟ </span>
+<Link href="/auth/login?callbackUrl=/contact" className="text-primary font-bold hover:underline">
                 سجل الدخول لمتابعة رسائلك وردود الإدارة عليها
               </Link>
-            </div>
+</div>
           )}
         </div>
-      </div>
-    </MainLayout>
+</div>
+</MainLayout>
   )
 }
