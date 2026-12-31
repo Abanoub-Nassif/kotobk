@@ -83,42 +83,6 @@ export default async function BooksPage({ searchParams }: BooksPageProps) {
         {/* Filters Bar */}
         <div className="glass p-4 rounded-2xl border border-black/[0.06] mb-8 flex flex-wrap items-center justify-between gap-4">
 
-          {/* Quick Filter Tabs */}
-          <div className="flex flex-wrap items-center gap-2">
-<Link
-              href="/books"
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
-                !filter ? 'bg-primary text-white shadow-purple' : 'bg-black/[0.04] text-ink-muted hover:text-ink'
-              }`}
-            >
-              الكل
-            </Link>
-<Link
-              href="/books?filter=free"
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
-                filter === 'free' ? 'bg-emerald-600 text-ink' : 'bg-black/[0.04] text-ink-muted hover:text-ink'
-              }`}
-            >
-<Gift className="inline w-4 h-4 align-[-2px]" strokeWidth={1.75} /> كتب مجانية
-            </Link>
-<Link
-              href="/books?filter=paid"
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
-                filter === 'paid' ? 'bg-amber-600 text-ink' : 'bg-black/[0.04] text-ink-muted hover:text-ink'
-              }`}
-            >
-<Gem className="inline w-4 h-4 align-[-2px]" strokeWidth={1.75} /> كتب مدفوعة
-            </Link>
-<Link
-              href="/books?filter=featured"
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
-                filter === 'featured' ? 'bg-primary text-white' : 'bg-black/[0.04] text-ink-muted hover:text-ink'
-              }`}
-            >
-<Star className="inline w-4 h-4 align-[-2px]" strokeWidth={1.75} /> مميزة
-            </Link>
-</div>
-
           {/* Sort Selection & Category dropdown */}
           <div className="flex flex-wrap items-center gap-3">
 <form method="GET" action="/books" className="flex items-center gap-2">
@@ -171,7 +135,9 @@ export default async function BooksPage({ searchParams }: BooksPageProps) {
         {/* Books Grid */}
         {books.length === 0 ? (
           <div className="text-center py-20 glass rounded-3xl border border-black/[0.06]">
-<div className="text-6xl mb-4"><BookOpen className="w-8 h-8" strokeWidth={1.5} /></div>
+<div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/80 border border-black/[0.06]">
+              <BookOpen className="h-6 w-6 text-primary" strokeWidth={1.5} />
+            </div>
 <h3 className="text-xl font-bold text-ink mb-2">لا توجد كتب متاحة حالياً</h3>
 <p className="text-ink-muted text-sm max-w-md mx-auto">
               لم تتم إضافة كتب مطابقة لهذا التصنيف أو الفلتر بعد. يمكنك التحقق لاحقاً أو استعراض تصنيفات أخرى.
