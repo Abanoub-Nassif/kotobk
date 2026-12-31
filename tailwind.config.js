@@ -7,22 +7,21 @@ module.exports = {
   ],
   theme: {
     extend: {
+      // ===== الباليت الواحدة (نفس قيم :root في globals.css — لازم يفضلوا متطابقين) =====
       colors: {
-        // أزرق آبل — الفعل الأساسي فقط
         primary: {
-          DEFAULT: '#007AFF',
-          50: '#EAF3FF',
-          100: '#D6E9FF',
-          200: '#B3D6FF',
-          300: '#7FBBFF',
-          400: '#3D9BFF',
-          500: '#007AFF',
-          600: '#0066D6',
-          700: '#0052AD',
-          800: '#003E82',
-          900: '#002A57',
+          DEFAULT: '#0071E3',
+          50: '#EAF2FE',
+          100: '#D3E4FC',
+          200: '#A7C9F9',
+          300: '#6EA6F2',
+          400: '#3B86E8',
+          500: '#0071E3',
+          600: '#0062C4',
+          700: '#0050A0',
+          800: '#003E7C',
+          900: '#002C58',
         },
-        // أسطح آبل (systemGray)
         dark: {
           DEFAULT: '#FFFFFF',
           50: '#F5F5F7',
@@ -37,9 +36,9 @@ module.exports = {
           faint: '#8E8E93',
         },
         gold: {
-          DEFAULT: '#007AFF',
-          light: '#3D9BFF',
-          dark: '#0066D6',
+          DEFAULT: '#0071E3',
+          light: '#3B86E8',
+          dark: '#0062C4',
         },
       },
       fontFamily: {
