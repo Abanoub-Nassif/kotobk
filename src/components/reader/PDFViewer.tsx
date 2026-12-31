@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { ArrowLeft, Download } from 'lucide-react'
+import { ArrowLeft, Download , Maximize2, Minimize2 } from 'lucide-react'
 
 interface PDFViewerProps {
   bookId: string
@@ -136,7 +136,7 @@ export default function PDFViewer({
             className="p-1.5 rounded-lg bg-black/[0.04] hover:bg-black/[0.06] text-ink-muted text-xs"
             title={isFullScreen ? "خروج من وضع ملء الشاشة" : "ملء الشاشة"}
           >
-            {isFullScreen ? '' : ''}
+            {isFullScreen ? (<Minimize2 className="w-4 h-4" strokeWidth={1.75} />) : (<Maximize2 className="w-4 h-4" strokeWidth={1.75} />)}
           </button>
 
           {allowDownload && (
