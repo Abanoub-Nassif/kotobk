@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
       return errorResponse('المستخدم غير موجود', 404)
     }
 
-    const hashedPassword = await bcrypt.hash(newPassword, 10)
+    const hashedPassword = await bcrypt.hash(newPassword, 12)
 
     await prisma.user.update({
       where: { id: userId },
@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
     })
 
     return successResponse({
-      message: `تم تغيير كلمة مرور المستخدم ${targetUser.name || targetUser.email} بنجاح إلى: ${newPassword}`,
+      message: `تم تغيير كلمة مرور ${targetUser.name || targetUser.email} بنجاح.`,
     })
   } catch (error) {
     console.error('Admin reset password error:', error)
