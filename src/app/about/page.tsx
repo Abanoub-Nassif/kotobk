@@ -9,13 +9,13 @@ export default function AboutPage() {
 <BookOpen className="w-4 h-4" strokeWidth={1.75} />
 <h1 className="text-3xl sm:text-5xl font-black text-ink mb-4">من نحن | كتبك KOTOBK</h1>
 <p className="text-primary text-sm max-w-xl mx-auto">
-            منصة عربية رائدة مكرسة لنشر المعرفة وجعل القراءة تجربة رقمية استثنائية وسهلة للجميع
+            منصة عربية لنشر الكتب وجعل القراءة أسهل للجميع
           </p>
 </div>
 <div className="glass p-8 sm:p-12 rounded-3xl border border-black/[0.06] space-y-6 text-ink-muted text-sm leading-relaxed">
 <h2 className="text-xl font-bold text-ink mb-2">رؤيتنا</h2>
 <p>
-            انطلقت منصة «كتبك» برؤية واضحة تهدف إلى إثراء المحتوى المعرفي العربي وتوفير أحدث الكتب والروايات بصيغة رقمية فائقة الجودة. نؤمن بأن المعرفة حق لكل شغوف بالقراءة، ونسعى لتجاوز كل الحدود الجغرافية لنضع بين يديك أعظم الأعمال الفكرية والأدبية.
+            «كتبك» منصة عربية تنشر الكتب والروايات بصيغة رقمية عالية الجودة، وتوصلها لكل قارئ عربي أينما كان.
           </p>
 <h2 className="text-xl font-bold text-ink mb-2 pt-4">ما يميزنا</h2>
 <ul className="list-disc list-inside space-y-2 text-ink-muted">
