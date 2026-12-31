@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
+import { ArrowLeft, Play } from 'lucide-react'
 import { getYouTubeId, getYouTubeThumbnail } from '@/lib/utils'
 
 interface Video {
@@ -14,15 +15,16 @@ interface Video {
 
 export default function VideosSection({ videos }: { videos: Video[] }) {
   return (
-    <section className="py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="flex items-end justify-between mb-8">
-          <div>
+    <section className="py-12 sm:py-16">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <div className="flex items-end justify-between gap-4 mb-8">
+          <div className="text-right">
             <h2 className="section-title">فيديوهات شرح الكتب</h2>
             <p className="section-subtitle">استمع وشاهد قبل القراءة</p>
           </div>
-          <Link href="/videos" className="btn-secondary text-sm px-4 py-2">
+          <Link href="/videos" className="link-quiet shrink-0">
             عرض الكل
+            <ArrowLeft className="w-4 h-4" />
           </Link>
         </div>
 
@@ -32,48 +34,36 @@ export default function VideosSection({ videos }: { videos: Video[] }) {
             const thumbnail = video.thumbnail || (ytId ? getYouTubeThumbnail(ytId) : null)
 
             return (
-              <Link
-                key={video.id}
-                href={`/videos/${video.id}`}
-                className="group glass rounded-2xl overflow-hidden border border-white/5 hover:border-primary/30 transition-all duration-300 hover:shadow-card-hover"
-              >
-                <div className="relative h-44 bg-dark-50 overflow-hidden">
+              <Link key={video.id} href={`/videos/${video.id}`} className="group block text-right">
+                <div className="relative aspect-video rounded-xl overflow-hidden bg-dark-50">
                   {thumbnail ? (
                     <Image
                       src={thumbnail}
                       alt={video.title}
                       fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-dark-50 to-dark-100">
-                      <span className="text-5xl opacity-50">🎬</span>
+                    <div className="w-full h-full flex items-center justify-center">
+                      <Play className="w-8 h-8 text-ink-faint" strokeWidth={1.5} />
                     </div>
                   )}
-                  <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-center justify-center">
-                    <div className="w-14 h-14 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <svg className="w-6 h-6 text-white mr-1" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
-                    </div>
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/15 transition-colors">
+                    <span className="w-12 h-12 rounded-full bg-black/45 backdrop-blur-sm flex items-center justify-center">
+                      <Play className="w-5 h-5 text-ink" fill="currentColor" strokeWidth={0} />
+                    </span>
                   </div>
                   {video.duration && (
-                    <div className="absolute bottom-2 left-2 bg-black/70 text-white text-xs px-2 py-0.5 rounded">
-                      {video.duration}
-                    </div>
+                    <span className="absolute bottom-2 left-2 text-ink text-xs">{video.duration}</span>
                   )}
                 </div>
-                <div className="p-4">
-                  <h3 className="text-white font-semibold text-sm mb-1 group-hover:text-primary-300 transition-colors line-clamp-2">
-                    {video.title}
-                  </h3>
-                  {video.book && (
-                    <p className="text-primary-400 text-xs">📚 {video.book.title}</p>
-                  )}
-                  {video.description && (
-                    <p className="text-gray-500 text-xs mt-1 line-clamp-2">{video.description}</p>
-                  )}
-                </div>
+                <h3 className="text-ink font-semibold text-sm mt-3 line-clamp-2">{video.title}</h3>
+                {video.book && (
+                  <p className="text-ink-muted text-xs mt-1">كتاب: {video.book.title}</p>
+                )}
+                {video.description && (
+                  <p className="text-ink-faint text-xs mt-1 line-clamp-2">{video.description}</p>
+                )}
               </Link>
             )
           })}
