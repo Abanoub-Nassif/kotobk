@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import toast from 'react-hot-toast'
-import { Pencil, Trash2 } from 'lucide-react'
+import { Pencil, Trash2 , Eye, EyeOff } from 'lucide-react'
 
 export default function AdminBookActions({ bookId, isPublished }: { bookId: string; isPublished: boolean }) {
   const router = useRouter()
@@ -60,7 +60,7 @@ export default function AdminBookActions({ bookId, isPublished }: { bookId: stri
         className="p-1.5 rounded-lg bg-black/[0.04] hover:bg-black/[0.06] text-xs"
         title={isPublished ? 'إخفاء من المتجر' : 'نشر في المتجر'}
       >
-        {isPublished ? '' : ''}
+        {isPublished ? (<EyeOff className="w-4 h-4" strokeWidth={1.75} />) : (<Eye className="w-4 h-4" strokeWidth={1.75} />)}
       </button>
 <button
         onClick={handleDelete}
@@ -68,7 +68,7 @@ export default function AdminBookActions({ bookId, isPublished }: { bookId: stri
         className="p-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs"
         title="حذف الكتاب"
       >
-<Trash2 className="w-8 h-8" strokeWidth={1.5} />
+<Trash2 className="w-4 h-4" strokeWidth={1.75} />
 </button>
 </div>
   )
