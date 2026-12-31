@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowLeft, Check } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 
 interface HeroSectionProps {
   startPrice?: string
@@ -31,23 +31,15 @@ export default function HeroSection({ startPrice }: HeroSectionProps) {
                 </Link>
               </div>
 
-              <ul className="space-y-3 type-body text-ink-muted">
-                <li className="flex items-start gap-3">
-                  <Check className="w-4 h-4 mt-1.5 shrink-0 text-primary" strokeWidth={2.5} />
-                  <span>
-                    كتب مجانية وكتب مدفوعة
-                    {startPrice ? ` تبدأ من ${startPrice}` : ''} — السعر ظاهر على كل كتاب قبل ما تفتحه.
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Check className="w-4 h-4 mt-1.5 shrink-0 text-primary" strokeWidth={2.5} />
-                  <span>الدفع مرة واحدة، والقراءة أونلاين فورًا — من غير شحن ومن غير انتظار.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Check className="w-4 h-4 mt-1.5 shrink-0 text-primary" strokeWidth={2.5} />
-                  <span>مكتبتك بتفضل معاك على أي جهاز، وتقدر تكمّل من المكان اللي وقفت فيه.</span>
-                </li>
-              </ul>
+              <div className="glass rounded-2xl border border-white/70 shadow-[0_10px_30px_rgba(9,18,30,0.06)] px-5 py-4 sm:px-6 sm:py-5">
+                <ul className="space-y-2.5 type-body text-ink-muted">
+                  <li>
+                    كتب مجانية وكتب مدفوعة{startPrice ? ` تبدأ من ${startPrice}` : ''} — السعر ظاهر على كل كتاب قبل ما تفتحه.
+                  </li>
+                  <li>الدفع مرة واحدة، والقراءة أونلاين فورًا — من غير شحن ومن غير انتظار.</li>
+                  <li>مكتبتك بتفضل معاك على أي جهاز، وتقدر تكمّل من المكان اللي وقفت فيه.</li>
+                </ul>
+              </div>
             </div>
 
             <div className="w-full flex justify-center lg:justify-center">
