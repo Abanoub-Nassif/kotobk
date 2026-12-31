@@ -93,14 +93,14 @@ export default async function BookDetailsPage({ params }: BookPageProps) {
                   fallback={
                     <div className="flex flex-col items-center justify-center">
 <BookOpen className="w-4 h-4" strokeWidth={1.75} />
-<span className="text-gray-400 text-sm">{book.title}</span>
+<span className="text-ink-muted text-sm">{book.title}</span>
 </div>
                   }
                 />
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center bg-dark-50">
 <BookOpen className="w-4 h-4" strokeWidth={1.75} />
-<span className="text-gray-400 text-sm">{book.title}</span>
+<span className="text-ink-muted text-sm">{book.title}</span>
 </div>
               )}
 
@@ -123,7 +123,7 @@ export default async function BookDetailsPage({ params }: BookPageProps) {
                 {book.category && (
                   <Link
                     href={`/categories/${book.category.slug}`}
-                    className="text-xs font-semibold px-3 py-1 rounded-full bg-primary/20 text-primary-300 border border-primary/30 hover:bg-primary/30 transition-colors"
+                    className="text-xs font-semibold text-primary hover:bg-primary/30 transition-colors"
                   >
                     {book.category.name}
                   </Link>
@@ -134,19 +134,19 @@ export default async function BookDetailsPage({ params }: BookPageProps) {
               </div>
 
               {/* Title & Author */}
-              <h1 className="text-2xl sm:text-4xl font-black text-white mb-2 leading-tight">
+              <h1 className="text-2xl sm:text-4xl font-black text-ink mb-2 leading-tight">
                 {book.title}
               </h1>
-<p className="text-base sm:text-lg text-primary-300 font-medium mb-4">
+<p className="text-base sm:text-lg text-primary font-medium mb-4">
                 المؤلف: {book.author}
               </p>
 
               {/* Rating & Reads */}
-              <div className="flex items-center gap-6 py-3 border-y border-white/5 mb-6 text-sm text-gray-300">
+              <div className="flex items-center gap-6 py-3 border-y border-black/[0.06] mb-6 text-sm text-ink-muted">
 <div className="flex items-center gap-1.5">
 <span className="text-amber-400"></span>
-<span className="font-bold text-white">{avgRating ? avgRating.toFixed(1) : 'لا يوجد'}</span>
-<span className="text-xs text-gray-500">({book.reviews.length} تقييم)</span>
+<span className="font-bold text-ink">{avgRating ? avgRating.toFixed(1) : 'لا يوجد'}</span>
+<span className="text-xs text-ink-faint">({book.reviews.length} تقييم)</span>
 </div>
 <div className="flex items-center gap-1.5">
 <Eye className="w-4 h-4" strokeWidth={1.75} />
@@ -160,29 +160,29 @@ export default async function BookDetailsPage({ params }: BookPageProps) {
 
               {/* Description */}
               <div className="mb-8">
-<h3 className="text-sm font-semibold text-gray-300 mb-2">نبذة عن الكتاب:</h3>
-<p className="text-gray-400 text-sm sm:text-base leading-relaxed whitespace-pre-line">
+<h3 className="text-sm font-semibold text-ink-muted mb-2">نبذة عن الكتاب:</h3>
+<p className="text-ink-muted text-sm sm:text-base leading-relaxed whitespace-pre-line">
                   {book.description || 'لا يوجد وصف متاح لهذا الكتاب حالياً.'}
                 </p>
 </div>
 
               {/* Specs Table */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-xl glass border border-white/5 mb-8 text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-xl glass border border-black/[0.06] mb-8 text-xs">
 <div>
-<span className="text-gray-500 block">الصيغة</span>
-<span className="font-semibold text-white">PDF إلكتروني</span>
+<span className="text-ink-faint block">الصيغة</span>
+<span className="font-semibold text-ink">PDF إلكتروني</span>
 </div>
 <div>
-<span className="text-gray-500 block">اللغة</span>
-<span className="font-semibold text-white">{book.language === 'ar' ? 'العربية' : book.language}</span>
+<span className="text-ink-faint block">اللغة</span>
+<span className="font-semibold text-ink">{book.language === 'ar' ? 'العربية' : book.language}</span>
 </div>
 <div>
-<span className="text-gray-500 block">تاريخ الإضافة</span>
-<span className="font-semibold text-white">{formatDate(book.createdAt)}</span>
+<span className="text-ink-faint block">تاريخ الإضافة</span>
+<span className="font-semibold text-ink">{formatDate(book.createdAt)}</span>
 </div>
 <div>
-<span className="text-gray-500 block">التحميل المباشر</span>
-<span className="font-semibold text-white">{book.allowDownload ? 'متاح' : 'قراءة فقط'}</span>
+<span className="text-ink-faint block">التحميل المباشر</span>
+<span className="font-semibold text-ink">{book.allowDownload ? 'متاح' : 'قراءة فقط'}</span>
 </div>
 </div>
 </div>
@@ -206,7 +206,7 @@ export default async function BookDetailsPage({ params }: BookPageProps) {
 <h2 className="section-title mb-6">فيديوهات شرح هذا الكتاب <Film className="inline w-6 h-6 align-[-3px]" strokeWidth={1.75} /></h2>
 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {book.videos.map(video => (
-                <div key={video.id} className="glass rounded-2xl overflow-hidden border border-white/5 p-4">
+                <div key={video.id} className="glass rounded-2xl overflow-hidden border border-black/[0.06] p-4">
 <div className="aspect-video mb-3 rounded-xl overflow-hidden bg-black/40 relative">
                     {video.youtubeUrl ? (
                       <iframe
@@ -219,9 +219,9 @@ export default async function BookDetailsPage({ params }: BookPageProps) {
                       <div className="w-full h-full flex items-center justify-center text-4xl"><Film className="w-8 h-8" strokeWidth={1.5} /></div>
                     )}
                   </div>
-<h3 className="font-bold text-white text-sm mb-1">{video.title}</h3>
+<h3 className="font-bold text-ink text-sm mb-1">{video.title}</h3>
                   {video.description && (
-                    <p className="text-xs text-gray-400 line-clamp-2">{video.description}</p>
+                    <p className="text-xs text-ink-muted line-clamp-2">{video.description}</p>
                   )}
                 </div>
               ))}
