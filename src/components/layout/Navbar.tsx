@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { useSession, signOut } from 'next-auth/react'
 import { useCart } from '@/hooks/useCart'
@@ -18,6 +18,15 @@ export default function Navbar() {
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [isSearchOpen, setIsSearchOpen] = useState(false)
+  const navRef = useRef<HTMLDivElement | null>(null)
+  const linkRefs = useRef<(HTMLAnchorElement | null)[]>([])
+  const [indicator, setIndicator] = useState({ left: 0, width: 0, ready: false })
+
+  useEffect(() => {
+    const idx = navLinks.findIndex(l => l.href === pathname)
+    const el = linkRefs.current[idx]
+    if (el) setIndicator({ left: el.offsetLeft, width: el.offsetWidth, ready: true })
+  }, [pathname])
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20)
@@ -58,15 +67,25 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop nav */}
-            <div className="hidden lg:flex items-center gap-7">
-              {navLinks.map(link => {
+            <div ref={navRef} className="hidden lg:flex relative items-center gap-7">
+              <span
+                aria-hidden="true"
+                className="nav-indicator"
+                style={{
+                  width: indicator.width,
+                  transform: `translateX(${indicator.left}px)`,
+                  opacity: indicator.ready ? 1 : 0,
+                }}
+              />
+              {navLinks.map((link, i) => {
                 const active = pathname === link.href
                 return (
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`flex items-center gap-1.5 text-sm transition-colors ${
-                      active ? 'text-ink' : 'text-ink-muted hover:text-ink'
+                    ref={el => { linkRefs.current[i] = el }}
+                    className={`relative z-10 flex items-center gap-1.5 px-3 py-1.5 text-sm transition-colors ${
+                      active ? 'text-ink font-semibold' : 'text-ink-muted hover:text-ink'
                     }`}
                   >
                     <link.Icon className="w-4 h-4" strokeWidth={1.75} />
