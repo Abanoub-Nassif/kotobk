@@ -18,7 +18,7 @@ export default function HeroSection({ startPrice }: HeroSectionProps) {
               </h1>
 
               <p className="type-sub text-ink-muted mb-9 max-w-2xl">
-                آلاف الكتب العربية بصيغة PDF، تقراها أونلاين على أي جهاز.
+                كتب عربية بصيغة PDF، تقراها أونلاين على أي جهاز — من غير تحميل تطبيق.
               </p>
 
               <div className="flex items-center gap-7 flex-wrap mb-10">
