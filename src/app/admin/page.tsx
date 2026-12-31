@@ -65,16 +65,18 @@ export default async function AdminDashboardPage() {
 </div>
 
       {/* Stats Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {statCards.map((card, idx) => (
-          <div key={idx} className="glass p-5 rounded-2xl border border-primary/20 shadow-purple">
-<div className="flex items-center justify-between mb-3">
-<span className="text-xs text-ink-muted font-semibold">{card.title}</span>
-<card.icon className="w-5 h-5 text-primary" strokeWidth={1.75} />
-</div>
-<div className="text-xl sm:text-2xl font-black text-ink mb-1">{card.value}</div>
-<span className="text-[11px] text-primary">{card.desc}</span>
-</div>
+          <div key={idx} className="rounded-lg border bg-white p-5" style={{ borderColor: 'var(--border)', boxShadow: 'var(--shadow-sm)' }}>
+            <div className="mb-4 flex items-start justify-between">
+              <span className="text-ink2" style={{ fontSize: '13px' }}>{card.title}</span>
+              <span className="flex h-10 w-10 items-center justify-center rounded-full" style={{ background: 'var(--accent-soft)' }}>
+                <card.icon className="h-5 w-5" style={{ color: 'var(--accent-strong)' }} strokeWidth={1.75} />
+              </span>
+            </div>
+            <div className="font-extrabold text-ink" style={{ fontSize: '28px', lineHeight: 1.2, fontVariantNumeric: 'tabular-nums' }}>{card.value}</div>
+            <span className="text-ink2" style={{ fontSize: '12px' }}>{card.desc}</span>
+          </div>
         ))}
       </div>
 
