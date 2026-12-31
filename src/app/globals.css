@@ -82,15 +82,15 @@ body {
 .glass-nav .text-ink,
 .glass .text-white,
 .glass-solid .text-white,
-.glass-nav .text-white { color: #F5F5F7; }
+.glass-nav .text-white { color: #F5F5F7 !important; }
 
 .glass .text-ink-muted,
 .glass-solid .text-ink-muted,
-.glass-nav .text-ink-muted { color: rgba(245, 245, 247, 0.72); }
+.glass-nav .text-ink-muted { color: rgba(245, 245, 247, 0.72) !important; }
 
 .glass .text-ink-faint,
 .glass-solid .text-ink-faint,
-.glass-nav .text-ink-faint { color: rgba(245, 245, 247, 0.55); }
+.glass-nav .text-ink-faint { color: rgba(245, 245, 247, 0.55) !important; }
 
 .glass .hover\:text-ink:hover,
 .glass-nav .hover\:text-ink:hover { color: #FFFFFF; }
@@ -106,7 +106,7 @@ body {
 .glass-nav .input-dark::placeholder { color: rgba(245, 245, 247, 0.55); }
 
 .glass .badge-paid, .glass .badge-featured, .glass .badge-free,
-.glass-nav .badge-paid { color: #F5F5F7; }
+.glass-nav .badge-paid { color: #F5F5F7 !important; }
 
 .purple-glow { box-shadow: none; }
 .purple-glow-lg { box-shadow: none; }
