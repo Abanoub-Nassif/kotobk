@@ -60,24 +60,12 @@ body {
 
 .type-sub { font-size: 1.0625rem; line-height: 1.7; }
 .type-body { font-size: 0.9375rem; line-height: 1.7; }
-.type-label { font-size: 0.75rem; line-height: 1.4; letter-spacing: 0.02em; }
-
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 3px; }
 
 /* ---------- جلاس حقيقي هادي ---------- */
 .glass,
-.glass-solid {
-  background: var(--surface-glass);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 22px 60px -34px rgba(9, 18, 30, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-}
-
-.glass-solid { background: rgba(255, 255, 255, 0.86); }
-
 .footer-glass {
   background: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(24px) saturate(180%);
@@ -123,16 +111,7 @@ body {
 .glass .badge-paid, .glass .badge-featured, .glass .badge-free,
 .glass-nav .badge-paid { color: #F5F5F7 !important; }
 
-.purple-glow { box-shadow: none; }
-.purple-glow-lg { box-shadow: none; }
-
 .text-gradient,
-.text-gradient-purple {
-  background: none;
-  -webkit-text-fill-color: currentColor;
-  color: var(--text-primary);
-}
-
 /* ---------- الكتب ---------- */
 .book-card { transition: transform 0.35s ease; cursor: pointer; }
 .book-card:hover { transform: translateY(-3px); }
@@ -140,8 +119,6 @@ body {
 .book-overlay { opacity: 0; transition: opacity 0.3s ease; }
 
 .bg-hero { background: transparent; }
-.bg-section { background: transparent; }
-
 /* ---------- الأزرار ---------- */
 .btn-primary {
   display: inline-flex;
@@ -241,15 +218,6 @@ body {
 
 .section-subtitle { color: var(--text-secondary); font-size: 0.875rem; line-height: 1.7; }
 
-.skeleton {
-  background: linear-gradient(90deg, #F5F5F7 25%, #EDEDF0 50%, #F5F5F7 75%);
-  background-size: 200% 100%;
-  animation: shimmer 2s linear infinite;
-}
-
-.star-filled { color: var(--accent); }
-.star-empty { color: var(--border); }
-
 /* ---------- حالات نص فقط، بدون كبسولة ---------- */
 .badge-free, .badge-paid, .badge-featured {
   display: inline;
@@ -296,21 +264,6 @@ body {
 @media (min-width: 768px) { .mobile-cta { display: none; } }
 @media (max-width: 767px) { .has-mobile-cta { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); } }
 
-.admin-sidebar-item {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.7rem 0.9rem;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
-  color: var(--text-secondary);
-}
-
-.admin-sidebar-item:hover, .admin-sidebar-item.active { background: var(--surface); color: var(--text-primary); }
-
-.pdf-reader-container { background: var(--surface); border-radius: 14px; overflow: hidden; }
-
 .mobile-menu {
   position: fixed;
   top: 0;
@@ -327,9 +280,6 @@ body {
 }
 
 .mobile-menu.open { transform: translateX(0); }
-
-.toast-success { background: #FFFFFF; border: 1px solid rgba(0,0,0,0.12); color: #1D1D1F; }
-.toast-error { background: #FFFFFF; border: 1px solid rgba(0,0,0,0.12); color: #1D1D1F; }
 
 /* بديل الغلاف: سطح هادي بأيقونة */
 .cover-fallback {
