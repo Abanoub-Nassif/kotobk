@@ -2,32 +2,18 @@
 
 import React, { useState } from 'react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import toast from 'react-hot-toast'
-import { ArrowLeft, Lock } from 'lucide-react'
+import { ArrowRight, Mail } from 'lucide-react'
 
 export default function ForgotPasswordPage() {
-  const router = useRouter()
   const [email, setEmail] = useState('')
-  const [newPassword, setNewPassword] = useState('')
-  const [confirmPassword, setConfirmPassword] = useState('')
   const [loading, setLoading] = useState(false)
+  const [sent, setSent] = useState(false)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-
-    if (!email || !newPassword) {
-      toast.error('يرجى ملء جميع الحقول')
-      return
-    }
-
-    if (newPassword !== confirmPassword) {
-      toast.error('كلمتا المرور غير متطابقتين')
-      return
-    }
-
-    if (newPassword.length < 6) {
-      toast.error('كلمة المرور يجب ألا تقل عن 6 أحرف')
+    if (!email) {
+      toast.error('اكتب إيميلك الأول')
       return
     }
 
@@ -36,15 +22,13 @@ export default function ForgotPasswordPage() {
       const res = await fetch('/api/auth/forgot-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, newPassword }),
+        body: JSON.stringify({ email }),
       })
-
       const data = await res.json()
       if (data.success) {
-        toast.success(data.data?.message || 'تم تحديث كلمة المرور بنجاح!')
-        router.push('/auth/login')
+        setSent(true)
       } else {
-        toast.error(data.error || 'فشلت عملية استعادة كلمة المرور')
+        toast.error(data.error || 'حدث خطأ، جرب تاني')
       }
     } catch {
       toast.error('حدث خطأ في الاتصال بالسيرفر')
@@ -54,70 +38,67 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-dark py-12">
-<div className="w-full max-w-md glass-dark p-8 sm:p-10 rounded-3xl border border-primary/30 shadow-purple-lg">
-<div className="text-center mb-8">
-<Link href="/" className="inline-flex items-center gap-2 mb-3">
-<div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary to-primary-800 flex items-center justify-center shadow-purple">
-<span className="text-ink font-black text-2xl">ك</span>
-</div>
-</Link>
-<h1 className="text-2xl font-black text-ink">استعادة كلمة المرور <Lock className="inline w-6 h-6 align-[-3px]" strokeWidth={1.75} /></h1>
-<p className="text-ink-muted text-xs mt-1">أدخل بريدك الإلكتروني لتعيين كلمة مرور جديدة لحسابك</p>
-</div>
-<form onSubmit={handleSubmit} className="space-y-4">
-<div>
-<label className="block text-xs font-semibold text-ink-muted mb-1.5">البريد الإلكتروني المسجل</label>
-<input
-              type="email"
-              value={email}
-              onChange={e => setEmail(e.target.value)}
-              placeholder="example@kotobk.com"
-              required
-              className="input-dark text-sm w-full"
-            />
-</div>
-<div>
-<label className="block text-xs font-semibold text-ink-muted mb-1.5">كلمة المرور الجديدة</label>
-<input
-              type="password"
-              value={newPassword}
-              onChange={e => setNewPassword(e.target.value)}
-              placeholder="••••••••"
-              required
-              minLength={6}
-              className="input-dark text-sm w-full"
-            />
-</div>
-<div>
-<label className="block text-xs font-semibold text-ink-muted mb-1.5">تأكيد كلمة المرور الجديدة</label>
-<input
-              type="password"
-              value={confirmPassword}
-              onChange={e => setConfirmPassword(e.target.value)}
-              placeholder="••••••••"
-              required
-              minLength={6}
-              className="input-dark text-sm w-full"
-            />
-</div>
-<button
-            type="submit"
-            disabled={loading}
-            className="btn-primary w-full py-3.5 rounded-xl font-bold text-sm mt-2 disabled:opacity-50 shadow-purple"
-          >
-            {loading ? 'جاري التحديث...' : 'تعيين كلمة المرور الجديدة'}
-          </button>
-</form>
-<div className="text-center mt-6 pt-6 border-t border-black/[0.06] text-xs text-ink-muted flex items-center justify-between">
-<Link href="/auth/login" className="text-primary hover:underline">
-<ArrowLeft className="inline w-4 h-4 align-[-2px]" strokeWidth={1.75} /> العودة لتسجيل الدخول
+    <div className="flex min-h-screen items-center justify-center bg-[#F5F5F7] p-4 py-12">
+      <div
+        className="w-full max-w-[420px] rounded-xl border bg-white p-8 sm:p-10"
+        style={{ borderColor: 'var(--border)', boxShadow: 'var(--shadow-lg)' }}
+      >
+        <div className="mb-8 text-center">
+          <Link href="/" className="mb-4 inline-flex items-center gap-2">
+            <img src="/icon.png" alt="كتبك" width={40} height={40} className="h-10 w-10 rounded-[10px]" />
+            <span className="text-lg font-bold text-ink">كتبك</span>
           </Link>
-<Link href="/contact" className="text-ink-muted hover:text-ink">
-            بحاجة لمساعدة؟
+          <h1 className="font-bold text-ink" style={{ fontSize: '24px', lineHeight: 1.3 }}>
+            تعيين كلمة مرور جديدة
+          </h1>
+          <p className="mt-2 text-ink2" style={{ fontSize: '14px', lineHeight: 1.7 }}>
+            اكتب الإيميل المسجل عندنا، وهنبعتلك رابط لتعيين كلمة مرور جديدة.
+          </p>
+        </div>
+
+        {sent ? (
+          <div className="rounded-lg p-5 text-center" style={{ background: 'var(--accent-soft)' }}>
+            <Mail className="mx-auto mb-3 h-6 w-6" style={{ color: 'var(--accent-strong)' }} strokeWidth={1.6} />
+            <p className="font-semibold text-ink" style={{ fontSize: '15px' }}>شوف إيميلك</p>
+            <p className="mt-1 text-ink2" style={{ fontSize: '13px', lineHeight: 1.7 }}>
+              لو الإيميل ده مسجل عندنا، هيوصلك رابط لتعيين كلمة مرور جديدة خلال دقايق. الرابط صالح لمدة ساعة.
+            </p>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label className="mb-1.5 block font-semibold text-ink2" style={{ fontSize: '13px' }}>
+                البريد الإلكتروني
+              </label>
+              <input
+                type="email"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                placeholder="example@kotobk.com"
+                required
+                className="input-dark w-full"
+                style={{ height: '52px', borderRadius: '12px', fontSize: '15px' }}
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="btn-primary w-full"
+              style={{ height: '52px', fontSize: '15px' }}
+            >
+              {loading ? 'جاري الإرسال…' : 'أرسل رابط لتعيين كلمة مرور جديدة'}
+            </button>
+          </form>
+        )}
+
+        <div className="mt-6 text-center">
+          <Link href="/auth/login" className="inline-flex items-center gap-1.5 text-ink2 hover:text-primary" style={{ fontSize: '14px' }}>
+            <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+            رجوع لتسجيل الدخول
           </Link>
-</div>
-</div>
-</div>
+        </div>
+      </div>
+    </div>
   )
 }
