@@ -92,7 +92,7 @@ export default async function BooksPage({ searchParams }: BooksPageProps) {
               <select
                 name="sort"
                 defaultValue={sort || 'latest'}
-                className="bg-dark-50 border border-primary/30 rounded-xl px-3 py-1.5 text-xs text-ink focus:outline-none"
+                className="h-10 bg-white/70 border border-black/10 rounded-xl px-3 text-[13px] text-ink focus:outline-none focus:border-primary/40"
               >
 <option value="latest">الأحدث إضافة</option>
 <option value="mostRead">الأكثر قراءة</option>
@@ -100,7 +100,7 @@ export default async function BooksPage({ searchParams }: BooksPageProps) {
 <option value="priceAsc">السعر: من الأقل للأعلى</option>
 <option value="priceDesc">السعر: من الأعلى للأقل</option>
 </select>
-<button type="submit" className="px-3 py-1.5 bg-primary/20 text-primary rounded-xl text-xs hover:bg-primary/30">
+<button type="submit" className="h-10 px-4 bg-primary/10 text-primary border border-primary/25 rounded-xl text-[13px] font-semibold hover:bg-primary/15">
                 ترتيب
               </button>
 </form>
@@ -112,7 +112,7 @@ export default async function BooksPage({ searchParams }: BooksPageProps) {
           <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-none">
 <Link
               href="/books"
-              className={`px-3 py-1 rounded-lg text-xs whitespace-nowrap transition-all ${
+              className={`px-3 py-2 rounded-lg text-[13px] font-semibold whitespace-nowrap transition-all ${
                 !category ? 'bg-primary/30 text-primary border border-primary/40' : 'bg-black/[0.04] text-ink-muted hover:text-ink'
               }`}
             >
@@ -122,7 +122,7 @@ export default async function BooksPage({ searchParams }: BooksPageProps) {
               <Link
                 key={cat.id}
                 href={`/books?category=${cat.slug}${filter ? `&filter=${filter}` : ''}`}
-                className={`px-3 py-1 rounded-lg text-xs whitespace-nowrap transition-all ${
+                className={`px-3 py-2 rounded-lg text-[13px] font-semibold whitespace-nowrap transition-all ${
                   category === cat.slug ? 'bg-primary/30 text-primary border border-primary/40' : 'bg-black/[0.04] text-ink-muted hover:text-ink'
                 }`}
               >
