@@ -340,3 +340,19 @@ body {
   font-size: 13px;
   line-height: 1.5;
 }
+
+/* ===== توحيد الظلال والحدود على دستور التصميم ===== */
+.shadow-purple,
+.shadow-purple-lg,
+.shadow-xl,
+.shadow-2xl {
+  box-shadow: var(--shadow-md);
+}
+
+[class*="border-black/["] {
+  border-color: var(--border) !important;
+}
+
+[class*="shadow-["] {
+  box-shadow: var(--shadow-sm);
+}
