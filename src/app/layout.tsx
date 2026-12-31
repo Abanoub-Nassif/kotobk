@@ -17,19 +17,19 @@ export const metadata: Metadata = {
 
 // قيم الباليت (مطابقة لـ :root في globals.css)
 const palette = {
-  canvas: '#0A0A0F',
-  textPrimary: '#F4F1FF',
-  surface: '#14131F',
-  border: 'rgba(255,255,255,0.10)',
-  success: '#2FBF71',
-  error: '#FF5A5F',
+  canvas: '#F5F5F7',
+  textPrimary: '#1C1C1E',
+  surface: '#FFFFFF',
+  border: 'rgba(9,18,30,0.10)',
+  success: '#2E9E6B',
+  error: '#D64545',
 }
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: palette.canvas,
+  themeColor: palette.surface,
 }
 
 export default function RootLayout({
