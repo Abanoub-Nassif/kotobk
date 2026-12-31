@@ -5,7 +5,8 @@ import ImageWithFallback from '@/components/ImageWithFallback'
 import { ArrowLeft } from 'lucide-react'
 import { categoryIcon } from '@/components/CategoryIcon'
 
-export const dynamic = 'force-dynamic'
+// صفحة عامة: تتخزن وتتجدد كل دقيقة بدل ما تتبني من الداتابيز مع كل زيارة
+export const revalidate = 60
 
 export default async function CategoriesPage() {
   const categories = await prisma.category.findMany({
