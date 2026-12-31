@@ -40,7 +40,9 @@ export default async function FavoritesPage() {
 
         {favorites.length === 0 ? (
           <div className="glass p-12 sm:p-16 rounded-3xl border border-black/[0.06] text-center">
-<Heart className="w-4 h-4" strokeWidth={1.75} />
+<div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/80 border border-black/[0.06]">
+              <Heart className="h-7 w-7 text-primary" strokeWidth=1.5 />
+            </div>
 <h2 className="text-xl font-bold text-ink mb-2">قائمتك المفضلة فارغة</h2>
 <p className="text-ink-muted text-xs max-w-sm mx-auto mb-6">
               لم تقم بإضافة أي كتاب إلى المفضلة بعد. تصفح الكتب واضغط على رمز القلب لإضافته هنا!
