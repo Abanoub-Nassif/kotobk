@@ -1,7 +1,7 @@
 import { prisma } from '@/lib/prisma'
 import { formatPrice, formatDate } from '@/lib/utils'
 import Link from 'next/link'
-import { BarChart3, BookOpen, CreditCard, Eye, Gem, Trophy } from 'lucide-react'
+import { BarChart3, BookOpen, CreditCard, Eye, Gem, Trophy, ShoppingBag, Users, Mail } from 'lucide-react'
 
 export const dynamic = 'force-dynamic'
 
@@ -50,11 +50,11 @@ export default async function AdminDashboardPage() {
   const totalSales = salesResult._sum.total || 0
 
   const statCards = [
-    { title: 'إجمالي الكتب', value: totalBooks, icon: '', desc: `${freeBooksCount} مجاني / ${paidBooksCount} مدفوع` },
-    { title: 'إجمالي المبيعات', value: formatPrice(totalSales), icon: '', desc: 'إجمالي الأرباح المحققة' },
-    { title: 'عدد الطلبات', value: totalOrders, icon: '', desc: 'عمليات الشراء المسجلة' },
-    { title: 'المستخدمين المسجلين', value: totalUsers, icon: '', desc: 'القراء والعملاء النشطين' },
-    { title: 'رسائل جديدة', value: unreadMessages, icon: '', desc: 'رسائل استفسارات واردة' },
+    { title: 'إجمالي الكتب', value: totalBooks, icon: BookOpen, desc: `${freeBooksCount} مجاني / ${paidBooksCount} مدفوع` },
+    { title: 'إجمالي المبيعات', value: formatPrice(totalSales), icon: CreditCard, desc: 'إجمالي الأرباح المحققة' },
+    { title: 'عدد الطلبات', value: totalOrders, icon: ShoppingBag, desc: 'عمليات الشراء المسجلة' },
+    { title: 'المستخدمين المسجلين', value: totalUsers, icon: Users, desc: 'القراء والعملاء النشطين' },
+    { title: 'رسائل جديدة', value: unreadMessages, icon: Mail, desc: 'رسائل استفسارات واردة' },
   ]
 
   return (
@@ -70,7 +70,7 @@ export default async function AdminDashboardPage() {
           <div key={idx} className="glass p-5 rounded-2xl border border-primary/20 shadow-purple">
 <div className="flex items-center justify-between mb-3">
 <span className="text-xs text-ink-muted font-semibold">{card.title}</span>
-<span className="text-2xl">{card.icon}</span>
+<card.icon className="w-5 h-5 text-primary" strokeWidth={1.75} />
 </div>
 <div className="text-xl sm:text-2xl font-black text-ink mb-1">{card.value}</div>
 <span className="text-[11px] text-primary">{card.desc}</span>
