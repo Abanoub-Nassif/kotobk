@@ -5,7 +5,8 @@ import Image from 'next/image'
 import { getYouTubeId, getYouTubeThumbnail } from '@/lib/utils'
 import { BookOpen, Film } from 'lucide-react'
 
-export const dynamic = 'force-dynamic'
+// صفحة عامة: تتخزن وتتجدد كل دقيقة بدل ما تتبني من الداتابيز مع كل زيارة
+export const revalidate = 60
 
 export default async function VideosPage() {
   const videos = await prisma.video.findMany({
