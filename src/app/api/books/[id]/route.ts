@@ -6,6 +6,9 @@ import { authOptions } from '@/lib/auth'
 
 export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
   try {
+    const session = await getServerSession(authOptions)
+    const isAdmin = (session?.user as any)?.role === 'admin'
+
     const book = await prisma.book.findUnique({
       where: { id: params.id },
       include: {
@@ -22,11 +25,14 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
       },
     })
 
-    if (!book) {
+    if (!book || (!book.isPublished && !isAdmin)) {
       return errorResponse('الكتاب غير موجود', 404)
     }
 
-    return successResponse({ book })
+    if (isAdmin) return successResponse({ book })
+
+    const { pdfFile, ...publicBook } = book as any
+    return successResponse({ book: publicBook })
   } catch (error: any) {
     console.error('Fetch book error:', error)
     return errorResponse(error.message || 'حدث خطأ أثناء جلب بيانات الكتاب', 500)
