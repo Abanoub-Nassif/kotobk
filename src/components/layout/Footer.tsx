@@ -80,7 +80,7 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-10 text-right">
 
           {/* Brand */}
-          <div>
+          <div className="col-span-2 md:col-span-1">
             <Link href="/" className="flex items-center gap-2.5 mb-4">
               <span className="w-9 h-9 rounded-[10px] bg-white/10 flex items-center justify-center overflow-hidden">
                 <span role="img" aria-label="كتبك" className="logo-mark w-9 h-9" />
