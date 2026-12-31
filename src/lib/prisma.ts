@@ -20,7 +20,7 @@ export const prisma =
         url: databaseUrl,
       },
     },
-    log: ['query'],
+    log: process.env.NODE_ENV === 'development' ? ['query'] : ['error'],
   })
 
 if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma
