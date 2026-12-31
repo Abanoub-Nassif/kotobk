@@ -1,4 +1,4 @@
-# كتبك | KOTOBK 📚
+# كتبك | KOTOBK 
 > متجر كتب إلكترونية عربي متكامل واحترافي لبيع وعرض وقراءة الكتب بصيغة PDF.
 
 ![Next.js](https://img.shields.io/badge/Next.js-14-black?style=for-the-badge&logo=next.js)
