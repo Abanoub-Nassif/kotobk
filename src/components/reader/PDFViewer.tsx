@@ -157,7 +157,7 @@ export default function PDFViewer({
 </div>
 
       {/* Embedded PDF iframe / object */}
-      <div className="flex-1 w-full h-full min-h-[75vh] bg-[#12121A] relative flex items-center justify-center">
+      <div className="flex-1 w-full h-full min-h-[75vh] bg-dark-100 relative flex items-center justify-center">
         {isImage ? (
           <img src={fileUrl} alt={title} className="max-h-[85vh] max-w-full object-contain" />
         ) : (
