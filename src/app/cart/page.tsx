@@ -30,10 +30,10 @@ export default function CartPage() {
         </div>
 
         {cart.items.length === 0 ? (
-          <div className="glass p-12 sm:p-16 rounded-3xl border border-black/[0.06] text-center">
-<div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/80 border border-black/[0.06]">
-              <ShoppingCart className="h-7 w-7 text-primary" strokeWidth=1.5 />
-            </div>
+          <div className="mx-auto flex min-h-[360px] w-full max-w-lg flex-col items-center justify-center rounded-xl border bg-white px-6 py-12 text-center" style={{ borderColor: 'var(--border)', boxShadow: 'var(--shadow-sm)' }}>
+<div className="mb-5 flex h-24 w-24 items-center justify-center rounded-full" style={{ background: 'var(--accent-soft)' }}>
+        <ShoppingCart className="h-14 w-14" style={{ color: 'var(--accent-strong)' }} strokeWidth={1.4} />
+      </div>
 <h2 className="text-xl font-bold text-ink mb-2">سلتك فارغة</h2>
 <p className="text-ink-muted text-xs max-w-sm mx-auto mb-6">
               لم تقم بإضافة أي كتاب مدفوع إلى سلة المشتريات بعد.
