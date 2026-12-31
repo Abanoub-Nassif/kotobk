@@ -101,7 +101,7 @@ export default function Navbar() {
                 <button
                   onClick={() => setIsSearchOpen(!isSearchOpen)}
                   aria-label="بحث"
-                  className="p-2 text-ink-muted hover:text-ink transition-colors"
+                  className="p-3 text-ink-muted hover:text-ink transition-colors"
                 >
                   <Search className="w-5 h-5" strokeWidth={1.75} />
                 </button>
@@ -122,7 +122,7 @@ export default function Navbar() {
                 )}
               </div>
 
-              <Link href="/cart" aria-label="السلة" className="relative p-2 text-ink-muted hover:text-ink transition-colors">
+              <Link href="/cart" aria-label="السلة" className="relative p-3 text-ink-muted hover:text-ink transition-colors">
                 <ShoppingCart className="w-5 h-5" strokeWidth={1.75} />
                 {cart.items.length > 0 && (
                   <span className="absolute top-0.5 left-0.5 text-[10px] font-bold text-primary">
@@ -131,7 +131,7 @@ export default function Navbar() {
                 )}
               </Link>
 
-              <Link href="/favorites" aria-label="المفضلة" className="p-2 text-ink-muted hover:text-ink transition-colors">
+              <Link href="/favorites" aria-label="المفضلة" className="p-3 text-ink-muted hover:text-ink transition-colors">
                 <Heart className="w-5 h-5" strokeWidth={1.75} />
               </Link>
 
@@ -186,7 +186,7 @@ export default function Navbar() {
               <button
                 onClick={() => setIsMobileOpen(true)}
                 aria-label="القائمة"
-                className="lg:hidden p-2 text-ink-muted hover:text-ink transition-colors"
+                className="lg:hidden p-3 text-ink-muted hover:text-ink transition-colors"
               >
                 <Menu className="w-6 h-6" strokeWidth={1.75} />
               </button>
@@ -209,7 +209,7 @@ export default function Navbar() {
               <span role="img" aria-label="كتبك" className="logo-mark w-8 h-8" />
               <span className="text-ink font-bold">كتبك</span>
             </Link>
-            <button onClick={() => setIsMobileOpen(false)} aria-label="إغلاق" className="p-2 text-ink-muted hover:text-ink">
+            <button onClick={() => setIsMobileOpen(false)} aria-label="إغلاق" className="p-3 text-ink-muted hover:text-ink">
               <X className="w-5 h-5" strokeWidth={1.75} />
             </button>
           </div>
