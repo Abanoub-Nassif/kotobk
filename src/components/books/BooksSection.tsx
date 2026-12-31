@@ -44,9 +44,9 @@ export default function BooksSection({ title, subtitle, books, emptyMessage, vie
   return (
     <section
       ref={ref}
-      className={`py-12 sm:py-16 transition-opacity duration-700 ${isVisible ? 'opacity-100' : 'opacity-0'}`}
+      className={`section-pad transition-opacity duration-700 ${isVisible ? 'opacity-100' : 'opacity-0'}`}
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+      <div className="container-page">
         <div className="flex items-end justify-between gap-4 mb-8">
           <div className="text-right">
             <h2 className="section-title">{title}</h2>
