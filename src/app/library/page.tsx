@@ -66,9 +66,9 @@ export default async function LibraryPage() {
         {/* Header */}
         <div className="mb-10">
 <div className="flex items-center gap-3 mb-2">
-<div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/80 border border-black/[0.06]">
-              <BookOpen className="h-7 w-7 text-primary" strokeWidth=1.5 />
-            </div>
+<div className="mb-5 flex h-24 w-24 items-center justify-center rounded-full" style={{ background: 'var(--accent-soft)' }}>
+        <BookOpen className="h-14 w-14" style={{ color: 'var(--accent-strong)' }} strokeWidth={1.4} />
+      </div>
 <h1 className="text-3xl sm:text-4xl font-black text-ink">مكتبتي الشخصية</h1>
 </div>
 <p className="text-ink-muted text-sm">
@@ -116,7 +116,7 @@ export default async function LibraryPage() {
         <div className="mb-14">
 <h2 className="section-title mb-6">الكتب المضافة لمكتبتي ({libraryItems.length})</h2>
           {libraryItems.length === 0 ? (
-            <div className="glass p-12 rounded-3xl border border-black/[0.06] text-center">
+            <div className="mx-auto flex min-h-[360px] w-full max-w-lg flex-col items-center justify-center rounded-xl border bg-white px-6 py-12 text-center" style={{ borderColor: 'var(--border)', boxShadow: 'var(--shadow-sm)' }}>
 <BookOpen className="w-4 h-4" strokeWidth={1.75} />
 <h3 className="text-lg font-bold text-ink mb-2">مكتبتك فارغة حالياً</h3>
 <p className="text-ink-muted text-xs max-w-sm mx-auto mb-6">
