@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import { Providers } from './providers'
 import { Toaster } from 'react-hot-toast'
@@ -15,6 +15,13 @@ export const metadata: Metadata = {
   },
 }
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#0B0B0C',
+}
+
 export default function RootLayout({
   children,
 }: {
@@ -27,7 +34,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800;900&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
@@ -38,22 +45,24 @@ export default function RootLayout({
             position="top-center"
             toastOptions={{
               style: {
-                background: '#1A1A2E',
-                color: '#E2E8F0',
-                border: '1px solid rgba(124,58,237,0.4)',
+                background: '#141416',
+                color: '#EDEAE5',
+                border: '1px solid rgba(237,234,229,0.10)',
+                borderRadius: '10px',
                 fontFamily: 'Cairo, sans-serif',
                 direction: 'rtl',
+                fontSize: '0.9rem',
               },
               success: {
                 iconTheme: {
-                  primary: '#10B981',
-                  secondary: '#1A1A2E',
+                  primary: '#8FBF9A',
+                  secondary: '#141416',
                 },
               },
               error: {
                 iconTheme: {
-                  primary: '#EF4444',
-                  secondary: '#1A1A2E',
+                  primary: '#D88A8A',
+                  secondary: '#141416',
                 },
               },
             }}
