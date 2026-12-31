@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server'
 import { prisma } from '@/lib/prisma'
-import { errorResponse, successResponse } from '@/lib/utils'
+import { errorResponse, successResponse, rateLimit, clientIp } from '@/lib/utils'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 
@@ -9,6 +9,11 @@ export const dynamic = 'force-dynamic'
 // Public or User: Send a contact message
 export async function POST(req: NextRequest) {
   try {
+    const limit = rateLimit(`contact:${clientIp(req)}`, 5, 60_000)
+    if (!limit.allowed) {
+      return errorResponse('محاولات كثيرة، جرب تاني بعد دقيقة', 429)
+    }
+
     const { name, email, subject, message } = await req.json()
 
     if (!name || !email || !subject || !message) {
