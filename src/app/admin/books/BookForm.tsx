@@ -220,7 +220,7 @@ export default function BookForm({ categories, initialData }: BookFormProps) {
                 type="button"
                 onClick={() => setIsFree(true)}
                 className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                  isFree ? 'bg-primary text-ink shadow-lg' : 'text-ink-muted hover:text-ink'
+                  isFree ? 'bg-primary text-white shadow-lg' : 'text-ink-muted hover:text-ink'
                 }`}
               >
                 كتاب مجاني <Gift className="inline w-4 h-4 align-[-2px]" strokeWidth={1.75} />
@@ -229,7 +229,7 @@ export default function BookForm({ categories, initialData }: BookFormProps) {
                 type="button"
                 onClick={() => setIsFree(false)}
                 className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                  !isFree ? 'bg-primary text-ink shadow-lg' : 'text-ink-muted hover:text-ink'
+                  !isFree ? 'bg-primary text-white shadow-lg' : 'text-ink-muted hover:text-ink'
                 }`}
               >
                 كتاب مدفوع <Gem className="inline w-4 h-4 align-[-2px]" strokeWidth={1.75} />
