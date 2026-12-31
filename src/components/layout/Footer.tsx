@@ -83,7 +83,7 @@ export default function Footer() {
           <div>
             <Link href="/" className="flex items-center gap-2.5 mb-4">
               <span className="w-9 h-9 rounded-[10px] bg-white/10 flex items-center justify-center overflow-hidden">
-                <img src="/icon.png" alt="كتبك" width={36} height={36} className="w-9 h-9" />
+                <span role="img" aria-label="كتبك" className="logo-mark w-9 h-9" />
               </span>
               <span className="text-ink font-bold text-lg">{settings.siteName || 'كتبك'}</span>
             </Link>
