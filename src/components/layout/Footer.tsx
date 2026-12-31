@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { ArrowLeft, Facebook, Instagram, Youtube, Twitter } from 'lucide-react'
+import { Facebook, Instagram, Youtube, Twitter } from 'lucide-react'
 
 export default function Footer() {
   const [settings, setSettings] = useState<{
@@ -75,9 +75,9 @@ export default function Footer() {
   ]
 
   return (
-    <footer className="border-t border-black/[0.08] mt-20">
+    <footer className="glass-nav mt-20">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 text-right">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-10 text-right">
 
           {/* Brand */}
           <div>
@@ -113,8 +113,7 @@ export default function Footer() {
               <ul className="space-y-2.5">
                 {group.links.map(link => (
                   <li key={link.href}>
-                    <Link href={link.href} className="text-ink-muted hover:text-ink text-sm transition-colors flex items-center gap-2">
-                      <ArrowLeft className="w-3 h-3 text-ink-faint" strokeWidth={2} />
+                    <Link href={link.href} className="text-ink-muted hover:text-ink text-sm transition-colors">
                       {link.label}
                     </Link>
                   </li>
