@@ -3,7 +3,7 @@ import MainLayout from '@/components/layout/MainLayout'
 import Link from 'next/link'
 import Image from 'next/image'
 import { getYouTubeId, getYouTubeThumbnail } from '@/lib/utils'
-import { BookOpen, Film } from 'lucide-react'
+import { BookOpen, Film, Play } from 'lucide-react'
 
 // صفحة عامة: تتخزن وتتجدد كل دقيقة بدل ما تتبني من الداتابيز مع كل زيارة
 export const revalidate = 60
@@ -60,19 +60,19 @@ export default async function VideosPage() {
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-5xl"><Film className="w-8 h-8" strokeWidth={1.5} /></div>
                     )}
-                    <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-center justify-center">
-<div className="w-12 h-12 rounded-full bg-primary/80 backdrop-blur-sm flex items-center justify-center text-white text-lg shadow-purple group-hover:scale-110 transition-transform">
-                        ▶
+                    <div className="absolute inset-0 flex items-center justify-center transition-colors" style={{ background: 'linear-gradient(to top, rgba(9,18,30,0.55), rgba(9,18,30,0.10))' }}>
+<div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 backdrop-blur-sm transition-transform duration-200 group-hover:scale-105" style={{ boxShadow: 'var(--shadow-md)' }}>
+                        <Play className="h-5 w-5 text-ink" fill="currentColor" strokeWidth={0} />
                       </div>
 </div>
                     {video.duration && (
-                      <div className="absolute bottom-2 left-2 bg-black/80 px-2 py-0.5 rounded text-[10px] text-ink">
+                      <div className="absolute bottom-2 left-2 rounded-sm bg-black/75 px-2 py-0.5 font-semibold text-white" style={{ fontSize: '12px' }}>
                         {video.duration}
                       </div>
                     )}
                   </div>
 <div className="p-4">
-<h3 className="font-bold text-ink text-sm mb-1.5 line-clamp-1 group-hover:text-primary transition-colors">
+<h3 className="mb-1.5 line-clamp-2 font-semibold text-ink transition-colors group-hover:text-primary" style={{ fontSize: '16px', lineHeight: 1.4 }}>
                       {video.title}
                     </h3>
                     {video.book && (
@@ -81,7 +81,7 @@ export default async function VideosPage() {
                       </p>
                     )}
                     {video.description && (
-                      <p className="text-ink-muted text-xs line-clamp-2 leading-relaxed">
+                      <p className="line-clamp-2 text-ink2" style={{ fontSize: '13px', lineHeight: 1.5 }}>
                         {video.description}
                       </p>
                     )}
