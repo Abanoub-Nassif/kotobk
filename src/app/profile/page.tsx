@@ -5,6 +5,7 @@ import { useSession } from 'next-auth/react'
 import MainLayout from '@/components/layout/MainLayout'
 import Link from 'next/link'
 import toast from 'react-hot-toast'
+import { BookOpen, Mail, Settings, ShoppingCart, User } from 'lucide-react'
 
 export default function ProfilePage() {
   const { data: session, update } = useSession()
@@ -80,37 +81,35 @@ export default function ProfilePage() {
 
   return (
     <MainLayout>
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
-        <div className="mb-8">
-          <h1 className="text-3xl font-black text-white mb-2">الملف الشخصي 👤</h1>
-          <p className="text-gray-400 text-sm">إدارة حسابك ومعلوماتك وكلمة المرور</p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+<div className="mb-8">
+<h1 className="text-3xl font-black text-white mb-2">الملف الشخصي <User className="inline w-6 h-6 align-[-3px]" strokeWidth={1.75} /></h1>
+<p className="text-gray-400 text-sm">إدارة حسابك ومعلوماتك وكلمة المرور</p>
+</div>
+<div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Quick links card */}
           <div className="glass p-6 rounded-2xl border border-white/5 space-y-3 h-fit">
-            <div className="flex items-center gap-3 pb-4 border-b border-white/5">
-              <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center font-bold text-lg text-primary-300">
+<div className="flex items-center gap-3 pb-4 border-b border-white/5">
+<div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center font-bold text-lg text-primary-300">
                 {session?.user?.name?.charAt(0) || 'U'}
               </div>
-              <div>
-                <h3 className="font-bold text-white text-sm">{session?.user?.name}</h3>
-                <p className="text-gray-400 text-xs">{session?.user?.email}</p>
-              </div>
-            </div>
-
-            <Link href="/library" className="block p-3 rounded-xl hover:bg-white/5 text-gray-300 text-xs font-semibold transition-colors">
-              📖 مكتبتي وقراءاتي
+<div>
+<h3 className="font-bold text-white text-sm">{session?.user?.name}</h3>
+<p className="text-gray-400 text-xs">{session?.user?.email}</p>
+</div>
+</div>
+<Link href="/library" className="block p-3 rounded-xl hover:bg-white/5 text-gray-300 text-xs font-semibold transition-colors">
+<BookOpen className="inline w-4 h-4 align-[-2px]" strokeWidth={1.75} /> مكتبتي وقراءاتي
             </Link>
-            <Link href="/cart" className="block p-3 rounded-xl hover:bg-white/5 text-gray-300 text-xs font-semibold transition-colors">
-              🛒 سلة المشتريات
+<Link href="/cart" className="block p-3 rounded-xl hover:bg-white/5 text-gray-300 text-xs font-semibold transition-colors">
+<ShoppingCart className="inline w-4 h-4 align-[-2px]" strokeWidth={1.75} /> سلة المشتريات
             </Link>
-            <Link href="/contact" className="block p-3 rounded-xl hover:bg-white/5 text-gray-300 text-xs font-semibold transition-colors">
-              ✉️ رسائلي وتذاكر الدعم
+<Link href="/contact" className="block p-3 rounded-xl hover:bg-white/5 text-gray-300 text-xs font-semibold transition-colors">
+<Mail className="inline w-4 h-4 align-[-2px]" strokeWidth={1.75} /> رسائلي وتذاكر الدعم
             </Link>
             {(session?.user as any)?.role === 'admin' && (
               <Link href="/admin" className="block p-3 rounded-xl bg-primary/10 text-primary-300 text-xs font-bold border border-primary/20 hover:bg-primary/20 transition-all">
-                ⚙️ لوحة تحكم المدير
+<Settings className="inline w-4 h-4 align-[-2px]" strokeWidth={1.75} /> لوحة تحكم المدير
               </Link>
             )}
           </div>
@@ -119,46 +118,44 @@ export default function ProfilePage() {
           <div className="md:col-span-2 space-y-6">
             {/* Edit info */}
             <div className="glass p-6 sm:p-8 rounded-2xl border border-white/5">
-              <h2 className="text-base font-bold text-white mb-4">تعديل البيانات الأساسية</h2>
-              <form onSubmit={handleUpdateProfile} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-semibold text-gray-300 mb-1.5">الاسم الكامل</label>
-                  <input
+<h2 className="text-base font-bold text-white mb-4">تعديل البيانات الأساسية</h2>
+<form onSubmit={handleUpdateProfile} className="space-y-4">
+<div>
+<label className="block text-xs font-semibold text-gray-300 mb-1.5">الاسم الكامل</label>
+<input
                     type="text"
                     value={name}
                     onChange={e => setName(e.target.value)}
                     className="input-dark text-sm w-full"
                     required
                   />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-gray-300 mb-1.5">البريد الإلكتروني</label>
-                  <input
+</div>
+<div>
+<label className="block text-xs font-semibold text-gray-300 mb-1.5">البريد الإلكتروني</label>
+<input
                     type="email"
                     value={session?.user?.email || ''}
                     disabled
                     className="input-dark text-sm w-full opacity-60 cursor-not-allowed"
                   />
-                </div>
-
-                <button
+</div>
+<button
                   type="submit"
                   disabled={loading}
                   className="btn-primary text-xs px-6 py-2.5 rounded-xl font-bold shadow-purple disabled:opacity-50"
                 >
                   {loading ? 'جاري الحفظ...' : 'حفظ تعديلات الاسم'}
                 </button>
-              </form>
-            </div>
+</form>
+</div>
 
             {/* Change Password */}
             <div className="glass p-6 sm:p-8 rounded-2xl border border-white/5">
-              <h2 className="text-base font-bold text-white mb-4">تغيير كلمة المرور</h2>
-              <form onSubmit={handleChangePassword} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-semibold text-gray-300 mb-1.5">كلمة المرور الحالية</label>
-                  <input
+<h2 className="text-base font-bold text-white mb-4">تغيير كلمة المرور</h2>
+<form onSubmit={handleChangePassword} className="space-y-4">
+<div>
+<label className="block text-xs font-semibold text-gray-300 mb-1.5">كلمة المرور الحالية</label>
+<input
                     type="password"
                     value={currentPassword}
                     onChange={e => setCurrentPassword(e.target.value)}
@@ -166,12 +163,11 @@ export default function ProfilePage() {
                     placeholder="••••••••"
                     required
                   />
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-semibold text-gray-300 mb-1.5">كلمة المرور الجديدة</label>
-                    <input
+</div>
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label className="block text-xs font-semibold text-gray-300 mb-1.5">كلمة المرور الجديدة</label>
+<input
                       type="password"
                       value={newPassword}
                       onChange={e => setNewPassword(e.target.value)}
@@ -179,10 +175,10 @@ export default function ProfilePage() {
                       placeholder="••••••••"
                       required
                     />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-gray-300 mb-1.5">تأكيد كلمة المرور الجديدة</label>
-                    <input
+</div>
+<div>
+<label className="block text-xs font-semibold text-gray-300 mb-1.5">تأكيد كلمة المرور الجديدة</label>
+<input
                       type="password"
                       value={confirmPassword}
                       onChange={e => setConfirmPassword(e.target.value)}
@@ -190,21 +186,20 @@ export default function ProfilePage() {
                       placeholder="••••••••"
                       required
                     />
-                  </div>
-                </div>
-
-                <button
+</div>
+</div>
+<button
                   type="submit"
                   disabled={loadingPassword}
                   className="btn-secondary text-xs px-6 py-2.5 rounded-xl font-bold disabled:opacity-50"
                 >
                   {loadingPassword ? 'جاري التحديث...' : 'تحديث كلمة المرور'}
                 </button>
-              </form>
-            </div>
-          </div>
-        </div>
-      </div>
-    </MainLayout>
+</form>
+</div>
+</div>
+</div>
+</div>
+</MainLayout>
   )
 }
