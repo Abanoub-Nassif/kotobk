@@ -12,7 +12,7 @@
   --surface-glass: rgba(255, 255, 255, 0.72);
   --text-primary: #1C1C1E;          /* لون النص */
   --text-secondary: #5B6B80;        /* نص ثانوي */
-  --text-tertiary: #8A97A6;         /* نص خفيف */
+  --text-tertiary: #5B6B80;         /* نص خفيف */
   --accent: #2E7CF6;                /* أزرق الكتاب (مسحوب من صورة الهيرو) */
   --accent-strong: #1D5FD0;
   --deep: #09121E;                  /* إطار الموبايل الغامق */
