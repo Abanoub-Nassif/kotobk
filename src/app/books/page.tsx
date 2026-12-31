@@ -72,23 +72,23 @@ export default async function BooksPage({ searchParams }: BooksPageProps) {
 
         {/* Header */}
         <div className="mb-8">
-<h1 className="text-3xl sm:text-4xl font-black text-white mb-2">
+<h1 className="text-3xl sm:text-4xl font-black text-ink mb-2">
             مكتبة كتبك <BookOpen className="inline w-4 h-4 align-[-2px]" strokeWidth={1.75} />
 </h1>
-<p className="text-gray-400 text-sm">
+<p className="text-ink-muted text-sm">
             استكشف مجموعة متنوعة من الكتب والكتب الإلكترونية بصيغة PDF
           </p>
 </div>
 
         {/* Filters Bar */}
-        <div className="glass p-4 rounded-2xl border border-white/5 mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div className="glass p-4 rounded-2xl border border-black/[0.06] mb-8 flex flex-wrap items-center justify-between gap-4">
 
           {/* Quick Filter Tabs */}
           <div className="flex flex-wrap items-center gap-2">
 <Link
               href="/books"
               className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
-                !filter ? 'bg-primary text-white shadow-purple' : 'bg-white/5 text-gray-400 hover:text-white'
+                !filter ? 'bg-primary text-ink shadow-purple' : 'bg-black/[0.04] text-ink-muted hover:text-ink'
               }`}
             >
               الكل
@@ -96,7 +96,7 @@ export default async function BooksPage({ searchParams }: BooksPageProps) {
 <Link
               href="/books?filter=free"
               className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
-                filter === 'free' ? 'bg-emerald-600 text-white' : 'bg-white/5 text-gray-400 hover:text-white'
+                filter === 'free' ? 'bg-emerald-600 text-ink' : 'bg-black/[0.04] text-ink-muted hover:text-ink'
               }`}
             >
 <Gift className="inline w-4 h-4 align-[-2px]" strokeWidth={1.75} /> كتب مجانية
@@ -104,7 +104,7 @@ export default async function BooksPage({ searchParams }: BooksPageProps) {
 <Link
               href="/books?filter=paid"
               className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
-                filter === 'paid' ? 'bg-amber-600 text-white' : 'bg-white/5 text-gray-400 hover:text-white'
+                filter === 'paid' ? 'bg-amber-600 text-ink' : 'bg-black/[0.04] text-ink-muted hover:text-ink'
               }`}
             >
 <Gem className="inline w-4 h-4 align-[-2px]" strokeWidth={1.75} /> كتب مدفوعة
@@ -112,7 +112,7 @@ export default async function BooksPage({ searchParams }: BooksPageProps) {
 <Link
               href="/books?filter=featured"
               className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
-                filter === 'featured' ? 'bg-primary text-white' : 'bg-white/5 text-gray-400 hover:text-white'
+                filter === 'featured' ? 'bg-primary text-ink' : 'bg-black/[0.04] text-ink-muted hover:text-ink'
               }`}
             >
 <Star className="inline w-4 h-4 align-[-2px]" strokeWidth={1.75} /> مميزة
@@ -128,7 +128,7 @@ export default async function BooksPage({ searchParams }: BooksPageProps) {
               <select
                 name="sort"
                 defaultValue={sort || 'latest'}
-                className="bg-dark-50 border border-primary/30 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none"
+                className="bg-dark-50 border border-primary/30 rounded-xl px-3 py-1.5 text-xs text-ink focus:outline-none"
               >
 <option value="latest">الأحدث إضافة</option>
 <option value="mostRead">الأكثر قراءة</option>
@@ -136,7 +136,7 @@ export default async function BooksPage({ searchParams }: BooksPageProps) {
 <option value="priceAsc">السعر: من الأقل للأعلى</option>
 <option value="priceDesc">السعر: من الأعلى للأقل</option>
 </select>
-<button type="submit" className="px-3 py-1.5 bg-primary/20 text-primary-300 rounded-xl text-xs hover:bg-primary/30">
+<button type="submit" className="px-3 py-1.5 bg-primary/20 text-primary rounded-xl text-xs hover:bg-primary/30">
                 ترتيب
               </button>
 </form>
@@ -149,7 +149,7 @@ export default async function BooksPage({ searchParams }: BooksPageProps) {
 <Link
               href="/books"
               className={`px-3 py-1 rounded-lg text-xs whitespace-nowrap transition-all ${
-                !category ? 'bg-primary/30 text-primary-200 border border-primary/40' : 'bg-white/5 text-gray-400 hover:text-white'
+                !category ? 'bg-primary/30 text-primary border border-primary/40' : 'bg-black/[0.04] text-ink-muted hover:text-ink'
               }`}
             >
               جميع التصنيفات
@@ -159,7 +159,7 @@ export default async function BooksPage({ searchParams }: BooksPageProps) {
                 key={cat.id}
                 href={`/books?category=${cat.slug}${filter ? `&filter=${filter}` : ''}`}
                 className={`px-3 py-1 rounded-lg text-xs whitespace-nowrap transition-all ${
-                  category === cat.slug ? 'bg-primary/30 text-primary-200 border border-primary/40' : 'bg-white/5 text-gray-400 hover:text-white'
+                  category === cat.slug ? 'bg-primary/30 text-primary border border-primary/40' : 'bg-black/[0.04] text-ink-muted hover:text-ink'
                 }`}
               >
                 {cat.name}
@@ -170,10 +170,10 @@ export default async function BooksPage({ searchParams }: BooksPageProps) {
 
         {/* Books Grid */}
         {books.length === 0 ? (
-          <div className="text-center py-20 glass rounded-3xl border border-white/5">
+          <div className="text-center py-20 glass rounded-3xl border border-black/[0.06]">
 <div className="text-6xl mb-4"><BookOpen className="w-8 h-8" strokeWidth={1.5} /></div>
-<h3 className="text-xl font-bold text-white mb-2">لا توجد كتب متاحة حالياً</h3>
-<p className="text-gray-400 text-sm max-w-md mx-auto">
+<h3 className="text-xl font-bold text-ink mb-2">لا توجد كتب متاحة حالياً</h3>
+<p className="text-ink-muted text-sm max-w-md mx-auto">
               لم تتم إضافة كتب مطابقة لهذا التصنيف أو الفلتر بعد. يمكنك التحقق لاحقاً أو استعراض تصنيفات أخرى.
             </p>
 </div>
