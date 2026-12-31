@@ -15,11 +15,21 @@ export const metadata: Metadata = {
   },
 }
 
+// قيم الباليت (مطابقة لـ :root في globals.css)
+const palette = {
+  canvas: '#FFFFFF',
+  textPrimary: '#1D1D1F',
+  surface: '#F5F5F7',
+  border: 'rgba(0,0,0,0.10)',
+  success: '#248A3D',
+  error: '#D70015',
+}
+
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#FFFFFF',
+  themeColor: palette.canvas,
 }
 
 export default function RootLayout({
@@ -45,9 +55,9 @@ export default function RootLayout({
             position="top-center"
             toastOptions={{
               style: {
-                background: '#FFFFFF',
-                color: '#1D1D1F',
-                border: '1px solid rgba(0,0,0,0.08)',
+                background: palette.canvas,
+                color: palette.textPrimary,
+                border: `1px solid ${palette.border}`,
                 borderRadius: '10px',
                 fontFamily: 'Cairo, sans-serif',
                 direction: 'rtl',
@@ -55,14 +65,14 @@ export default function RootLayout({
               },
               success: {
                 iconTheme: {
-                  primary: '#8FBF9A',
-                  secondary: '#141416',
+                  primary: palette.success,
+                  secondary: palette.canvas,
                 },
               },
               error: {
                 iconTheme: {
-                  primary: '#D88A8A',
-                  secondary: '#141416',
+                  primary: palette.error,
+                  secondary: palette.canvas,
                 },
               },
             }}
