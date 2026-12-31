@@ -12,11 +12,11 @@ export default function HeroSection({ startPrice }: HeroSectionProps) {
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="max-w-3xl text-right">
             <h1 className="type-hero font-display font-bold text-ink mb-6">
-              اقرأ آلاف الكتب العربية أونلاين
+              مكتبتك العربية في جيبك
             </h1>
 
             <p className="type-sub text-ink-muted mb-9 max-w-2xl">
-              عالم من الكتب... بين يديك. آلاف الكتب العربية بصيغة PDF تقراها على أي جهاز.
+              آلاف الكتب العربية بصيغة PDF، تقراها أونلاين على أي جهاز.
             </p>
 
             <div className="flex items-center gap-7 flex-wrap mb-10">
