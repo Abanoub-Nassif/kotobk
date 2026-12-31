@@ -40,8 +40,8 @@ export default async function CategoriesPage() {
             {categories.map(cat => {
               const Icon = categoryIcon(cat.icon, cat.slug)
               return (
-                <Link key={cat.id} href={`/categories/${cat.slug}`} className="group block text-right">
-                  <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-white border border-black/[0.06] shadow-[0_1px_2px_rgba(9,18,30,0.05)]">
+                <Link key={cat.id} href={`/categories/${cat.slug}`} className="group flex items-center gap-4 sm:block text-right">
+                  <div className="relative h-16 w-16 shrink-0 sm:h-auto sm:w-full sm:aspect-[16/10] rounded-xl overflow-hidden bg-white border border-black/[0.06] shadow-[0_1px_2px_rgba(9,18,30,0.05)]">
                     {cat.image ? (
                       <ImageWithFallback
                         src={cat.image}
