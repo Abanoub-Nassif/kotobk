@@ -133,6 +133,14 @@ body {
 .book-card:hover { transform: translateY(-3px); }
 .book-card:hover .book-overlay { opacity: 1; }
 .book-overlay { opacity: 0; transition: opacity 0.3s ease; }
+/* على الأجهزة اللمس مفيش hover: نخلي الغلاف والقلب ظاهرين دايمًا */
+@media (hover: none) {
+  .book-overlay { opacity: 1; }
+  .book-heart { opacity: 1; }
+}
+
+.scrollbar-none { scrollbar-width: none; -ms-overflow-style: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }
 
 .bg-hero { background: transparent; }
 .logo-mark {
