@@ -3,7 +3,7 @@ import { authOptions } from '@/lib/auth'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import React from 'react'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, BarChart3, BookOpen, PlusCircle, LayoutGrid, Film, Users, ShoppingBag, Mail, Settings } from 'lucide-react'
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const session = await getServerSession(authOptions)
@@ -13,15 +13,15 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   }
 
   const menuItems = [
-    { href: '/admin', label: 'الإحصائيات العامة', icon: '' },
-    { href: '/admin/books', label: 'إدارة الكتب', icon: '' },
-    { href: '/admin/books/new', label: 'إضافة كتاب جديد', icon: '' },
-    { href: '/admin/categories', label: 'إدارة التصنيفات', icon: '' },
-    { href: '/admin/videos', label: 'إدارة الفيديوهات', icon: '' },
-    { href: '/admin/users', label: 'إدارة المستخدمين', icon: '' },
-    { href: '/admin/orders', label: 'إدارة الطلبات والمبيعات', icon: '' },
-    { href: '/admin/messages', label: 'رسائل اتصل بنا', icon: '' },
-    { href: '/admin/settings', label: 'إعدادات الموقع', icon: '' },
+    { href: '/admin', label: 'الإحصائيات العامة', icon: BarChart3 },
+    { href: '/admin/books', label: 'إدارة الكتب', icon: BookOpen },
+    { href: '/admin/books/new', label: 'إضافة كتاب جديد', icon: PlusCircle },
+    { href: '/admin/categories', label: 'إدارة التصنيفات', icon: LayoutGrid },
+    { href: '/admin/videos', label: 'إدارة الفيديوهات', icon: Film },
+    { href: '/admin/users', label: 'إدارة المستخدمين', icon: Users },
+    { href: '/admin/orders', label: 'إدارة الطلبات والمبيعات', icon: ShoppingBag },
+    { href: '/admin/messages', label: 'رسائل اتصل بنا', icon: Mail },
+    { href: '/admin/settings', label: 'إعدادات الموقع', icon: Settings },
   ]
 
   return (
@@ -44,7 +44,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
               href={item.href}
               className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-ink-muted hover:text-ink hover:bg-black/[0.04] transition-all text-xs font-semibold"
             >
-<span className="text-base">{item.icon}</span>
+<item.icon className="w-4 h-4" strokeWidth={1.75} />
 <span>{item.label}</span>
 </Link>
           ))}
