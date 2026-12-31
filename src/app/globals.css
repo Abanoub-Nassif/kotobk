@@ -5,19 +5,21 @@
 @tailwind utilities;
 
 :root {
-  /* ===== الباليت الواحدة (مصدر الحقيقة) ===== */
-  --canvas: #FFFFFF;              /* خلفية الصفحة */
-  --surface: #F5F5F7;             /* سطح صلب (Apple systemGray6) */
-  --surface-glass: rgba(255, 255, 255, 0.62);  /* سطح زجاجي */
-  --text-primary: #1D1D1F;        /* نص أساسي */
-  --text-secondary: #6E6E73;      /* نص ثانوي */
-  --text-tertiary: #8E8E93;       /* نص خفيف */
-  --accent: #0071E3;              /* الأكسنت الوحيد (Apple blue) */
-  --accent-strong: #0062C4;
-  --border: rgba(0, 0, 0, 0.10);
-  --success: #248A3D;
-  --error: #D70015;
-  --nav-glass: rgba(0, 0, 0, 0.62);
+  /* ===== باليت «الصبح» — مسحوبة من كود صفحة 404 في phonedive (css/404.css) ===== */
+  --canvas: #FFFFFF;                /* خلفية الصفحة */
+  --surface: #F3F9FE;               /* سطح فاتح من تدرّج الصفحة */
+  --surface-2: #E4F0FB;             /* سطح أغمق خطوة */
+  --surface-glass: rgba(255, 255, 255, 0.72);
+  --text-primary: #1D1D1F;          /* نص أساسي (--ink) */
+  --text-secondary: #515154;        /* نص ثانوي (--ink2) */
+  --text-tertiary: #35526B;         /* نص خفيف من لون عنوان الصفحة */
+  --accent: #1F8FE0;                /* أكسنت الصفحة (--accent) */
+  --accent-strong: #1677BF;         /* نهاية تدرّج الزرار */
+  --deep: #10263A;                  /* العميق (--deep) */
+  --border: rgba(16, 38, 58, 0.12);
+  --success: #2F9E63;
+  --error: #D64545;
+  --nav-glass: rgba(16, 38, 58, 0.62);
   --radius: 18px;
 }
 
@@ -28,10 +30,7 @@ html { direction: rtl; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; 
 body {
   font-family: 'Cairo', system-ui, sans-serif;
   background-color: var(--canvas);
-  background-image:
-    radial-gradient(1100px 620px at 88% -8%, rgba(0, 122, 255, 0.13), transparent 62%),
-    radial-gradient(900px 520px at 8% 6%, rgba(88, 86, 214, 0.10), transparent 60%),
-    radial-gradient(1000px 700px at 50% 108%, rgba(0, 122, 255, 0.09), transparent 62%);
+  background-image: radial-gradient(120% 92% at 50% 44%, #FFFFFF 0%, #FFFFFF 38%, var(--surface) 62%, var(--surface-2) 100%);
   background-attachment: fixed;
   background-repeat: no-repeat;
   color: var(--text-primary);
@@ -70,8 +69,8 @@ body {
   background: var(--surface-glass);
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07), inset 0 0 0 1px rgba(0, 0, 0, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 22px 60px -34px rgba(16, 42, 67, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .glass-solid { background: rgba(255, 255, 255, 0.74); }
@@ -137,7 +136,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: var(--accent);
+  background: linear-gradient(180deg, #1E86D4, var(--accent-strong));
   color: #FFFFFF;
   padding: 0.8rem 1.6rem;
   border-radius: 12px;
@@ -175,7 +174,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: var(--accent);
+  background: linear-gradient(180deg, #1E86D4, var(--accent-strong));
   color: #FFFFFF;
   padding: 0.8rem 1.6rem;
   border-radius: 12px;
