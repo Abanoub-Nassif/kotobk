@@ -21,12 +21,19 @@ export default function Navbar() {
   const navRef = useRef<HTMLDivElement | null>(null)
   const linkRefs = useRef<(HTMLAnchorElement | null)[]>([])
   const [indicator, setIndicator] = useState({ left: 0, width: 0, ready: false })
+  const [activeHref, setActiveHref] = useState<string>(pathname)
 
   useEffect(() => {
-    const idx = navLinks.findIndex(l => l.href === pathname)
-    const el = linkRefs.current[idx]
-    if (el) setIndicator({ left: el.offsetLeft, width: el.offsetWidth, ready: true })
+    // لو اللينك المختار لسه جوه نفس المسار سيب عليه، غير كده رجّع للمسار الحالي
+    const stillValid = navLinks.some(l => l.href === activeHref && l.href.split('?')[0] === pathname)
+    if (!stillValid) setActiveHref(pathname)
   }, [pathname])
+
+  useEffect(() => {
+    const idx = navLinks.findIndex(l => l.href === activeHref)
+    const el = linkRefs.current[idx >= 0 ? idx : 0]
+    if (el) setIndicator({ left: el.offsetLeft, width: el.offsetWidth, ready: true })
+  }, [activeHref, pathname])
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20)
@@ -62,7 +69,7 @@ export default function Navbar() {
 
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2.5">
-              <span role="img" aria-label="كتبك" className="logo-mark w-9 h-9" />
+              <img src="/icon.png" alt="كتبك" width={36} height={36} className="w-9 h-9 rounded-[10px]" />
               <span className="text-ink font-bold text-lg">كتبك</span>
             </Link>
 
@@ -78,11 +85,12 @@ export default function Navbar() {
                 }}
               />
               {navLinks.map((link, i) => {
-                const active = pathname === link.href
+                const active = activeHref === link.href
                 return (
                   <Link
                     key={link.href}
                     href={link.href}
+                    onClick={() => setActiveHref(link.href)}
                     ref={el => { linkRefs.current[i] = el }}
                     className={`relative z-10 flex items-center gap-1.5 px-3 py-1.5 text-sm transition-colors ${
                       active ? 'text-ink font-semibold' : 'text-ink-muted hover:text-ink'
@@ -206,7 +214,7 @@ export default function Navbar() {
         <div className="flex flex-col h-full">
           <div className="flex items-center justify-between p-4 border-b border-black/[0.08]">
             <Link href="/" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-2.5">
-              <span role="img" aria-label="كتبك" className="logo-mark w-8 h-8" />
+              <img src="/icon.png" alt="كتبك" width={32} height={32} className="w-8 h-8 rounded-[10px]" />
               <span className="text-ink font-bold">كتبك</span>
             </Link>
             <button onClick={() => setIsMobileOpen(false)} aria-label="إغلاق" className="p-3 text-ink-muted hover:text-ink">
