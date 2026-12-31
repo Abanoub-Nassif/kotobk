@@ -54,7 +54,7 @@ export default function Navbar() {
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2.5">
               <span className="w-9 h-9 rounded-[10px] bg-primary flex items-center justify-center">
-                <span className="text-[#14100A] font-bold text-lg">ك</span>
+                <span className="text-white font-bold text-lg">ك</span>
               </span>
               <span className="text-ink font-bold text-lg">كتبك</span>
             </Link>
@@ -189,7 +189,7 @@ export default function Navbar() {
           <div className="flex items-center justify-between p-4 border-b border-black/[0.08]">
             <Link href="/" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-2.5">
               <span className="w-8 h-8 rounded-[10px] bg-primary flex items-center justify-center">
-                <span className="text-[#14100A] font-bold">ك</span>
+                <span className="text-white font-bold">ك</span>
               </span>
               <span className="text-ink font-bold">كتبك</span>
             </Link>
