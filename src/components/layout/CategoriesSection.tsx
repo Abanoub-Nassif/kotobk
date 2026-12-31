@@ -37,7 +37,7 @@ export default function CategoriesSection({ categories }: { categories: Category
               const Icon = categoryIcon(cat.icon, cat.slug)
               return (
                 <Link key={cat.id} href={`/categories/${cat.slug}`} className="group block text-right">
-                  <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-dark-50">
+                  <div className="glass relative aspect-[4/3] rounded-xl overflow-hidden">
                     {cat.image ? (
                       <ImageWithFallback
                         src={cat.image}
