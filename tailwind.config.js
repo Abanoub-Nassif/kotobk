@@ -33,7 +33,7 @@ module.exports = {
         ink: {
           DEFAULT: '#1C1C1E',
           muted: '#5B6B80',
-          faint: '#8A97A6',
+          faint: '#5B6B80',
         },
         gold: {
           DEFAULT: '#2E7CF6',
