@@ -9,7 +9,7 @@ export default function CTASection() {
   return (
     <section className="py-16 sm:py-24">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="max-w-3xl text-right border-t border-white/10 pt-12">
+        <div className="max-w-3xl text-right border-t border-black/[0.08] pt-12">
           <h2 className="type-title font-display font-bold text-ink mb-4">
             ابدأ رحلتك مع القراءة اليوم
           </h2>
