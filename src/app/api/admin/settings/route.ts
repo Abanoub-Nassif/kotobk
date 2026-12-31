@@ -6,12 +6,18 @@ import { authOptions } from '@/lib/auth'
 
 export const dynamic = 'force-dynamic'
 
-// Public: Get site settings
+// Public: Get site settings (sensitive keys are admin-only)
+const SENSITIVE_KEY = /(email|password|secret|token|admin|key|phone)/i
+
 export async function GET() {
   try {
+    const session = await getServerSession(authOptions)
+    const isAdmin = (session?.user as any)?.role === 'admin'
+
     const settings = await prisma.siteSettings.findMany()
     const settingsMap: Record<string, string> = {}
     settings.forEach((s) => {
+      if (!isAdmin && SENSITIVE_KEY.test(s.key)) return
       settingsMap[s.key] = s.value
     })
 
