@@ -2,6 +2,7 @@ import NextAuth, { NextAuthOptions } from 'next-auth'
 import CredentialsProvider from 'next-auth/providers/credentials'
 import { prisma } from './prisma'
 import bcrypt from 'bcryptjs'
+import { rateLimit } from './utils'
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -14,6 +15,12 @@ export const authOptions: NextAuthOptions = {
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) {
           throw new Error('بريد إلكتروني أو كلمة مرور غير صحيحة')
+        }
+
+        // ١٠ محاولات دخول كل دقيقة لكل إيميل
+        const limit = rateLimit(`login:${String(credentials.email).toLowerCase()}`, 10, 60_000)
+        if (!limit.allowed) {
+          throw new Error('محاولات دخول كثيرة، جرب تاني بعد دقيقة')
         }
 
         const user = await prisma.user.findUnique({
