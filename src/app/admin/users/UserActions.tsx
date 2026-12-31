@@ -111,7 +111,7 @@ export default function UserActions({ userId, isActive, role }: { userId: string
 
       {showPasswordModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-<div className="bg-[#120f24] border border-black/[0.08] rounded-2xl p-6 w-full max-w-sm shadow-2xl space-y-4 text-right">
+<div className="bg-white border border-black/[0.08] rounded-2xl p-6 w-full max-w-sm shadow-2xl space-y-4 text-right">
 <div className="flex items-center justify-between border-b border-black/[0.08] pb-3">
 <h3 className="font-bold text-ink text-sm">تعيين كلمة مرور جديدة <Key className="inline w-6 h-6 align-[-3px]" strokeWidth={1.75} /></h3>
 <button
