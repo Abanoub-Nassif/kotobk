@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 import { useSession } from 'next-auth/react'
 import toast from 'react-hot-toast'
 import { formatDate } from '@/lib/utils'
-import { MessageCircle } from 'lucide-react'
+import { MessageCircle, Star } from 'lucide-react'
 
 interface Review {
   id: string
@@ -76,7 +76,7 @@ export default function ReviewSection({ bookId, reviews: initialReviews, userRat
                     star <= rating ? 'text-amber-400' : 'text-ink-faint'
                   }`}
                 >
-</button>
+<Star className="w-7 h-7" strokeWidth={1.75} fill={star <= rating ? 'currentColor' : 'none'} /></button>
               ))}
             </div>
 </div>
@@ -118,7 +118,7 @@ export default function ReviewSection({ bookId, reviews: initialReviews, userRat
 <span className="text-xs font-bold text-ink">{rev.user.name}</span>
 </div>
 <div className="flex items-center gap-1 text-amber-400 text-xs">
-                  {''.repeat(rev.rating)}
+                  {Array.from({ length: rev.rating }).map((_, i) => (<Star key={i} className="w-3.5 h-3.5" strokeWidth={0} fill="currentColor" />))}
                 </div>
 </div>
               {rev.comment && <p className="text-ink-muted text-xs leading-relaxed">{rev.comment}</p>}
