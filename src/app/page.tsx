@@ -71,30 +71,7 @@ export default async function HomePage() {
   const { latestBooks, mostRead, bestSellers, freeBooks, paidBooks, featuredBooks, categories, videos, priceFloor } = await getHomeData()
 
   const startPrice =
-    priceFloor._min.price != null && priceFloor._min.price > 0import { prisma } from '@/lib/prisma'
-  import { formatPrice } from '@/lib/utils'
-  import MainLayout from '@/components/layout/MainLayout'
-  import HeroSection from '@/components/layout/HeroSection'
-  import BooksSection from '@/components/books/BooksSection'
-  import CategoriesSection from '@/components/layout/CategoriesSection'
-  import VideosSection from '@/components/layout/VideosSection'
-  import CTASection from '@/components/layout/CTASection'
-
-  export const dynamic = 'force-dynamic'
-
-    async function getHomeData() {
-        const [latestBooks, mostRead, bestSellers, freeBooks, paidBooks, featuredBooks, categories, videos] = await Promise.all([
-              prisma.book.findMany({
-                      where: { isPublished: true },
-                      orderBy: { createdAt: 'desc' },
-                      take: 8,
-                      include: { category: true, reviews: { select: { rating: true } } },
-              }),
-              prisma.book.findMany({
-                      where: { isPublished: true },
-                      orderBy: { readCount: 'desc' },
-                      take: 8,
-                      in
+    priceFloor._min.price != null && priceFloor._min.price > 0
       ? formatPrice(priceFloor._min.price)
       : undefined
 
