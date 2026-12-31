@@ -42,7 +42,7 @@ export default function HeroSection({ startPrice }: HeroSectionProps) {
               </div>
             </div>
 
-            <div className="w-full flex justify-center lg:justify-center">
+            <div className="w-full flex justify-center lg:justify-center order-first lg:order-none">
               <div
                 className="hero-art w-full max-w-[260px] sm:max-w-[330px] lg:max-w-[460px] aspect-[3/2]"
                 aria-hidden="true"
