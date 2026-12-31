@@ -88,7 +88,7 @@ export default async function BooksPage({ searchParams }: BooksPageProps) {
 <Link
               href="/books"
               className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
-                !filter ? 'bg-primary text-ink shadow-purple' : 'bg-black/[0.04] text-ink-muted hover:text-ink'
+                !filter ? 'bg-primary text-white shadow-purple' : 'bg-black/[0.04] text-ink-muted hover:text-ink'
               }`}
             >
               الكل
@@ -112,7 +112,7 @@ export default async function BooksPage({ searchParams }: BooksPageProps) {
 <Link
               href="/books?filter=featured"
               className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
-                filter === 'featured' ? 'bg-primary text-ink' : 'bg-black/[0.04] text-ink-muted hover:text-ink'
+                filter === 'featured' ? 'bg-primary text-white' : 'bg-black/[0.04] text-ink-muted hover:text-ink'
               }`}
             >
 <Star className="inline w-4 h-4 align-[-2px]" strokeWidth={1.75} /> مميزة
