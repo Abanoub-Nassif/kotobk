@@ -102,7 +102,7 @@ export default function UserActions({ userId, isActive, role }: { userId: string
 <button
           onClick={() => setShowPasswordModal(true)}
           disabled={loading}
-          className="px-2 py-1 rounded bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 text-[10px] font-bold border border-amber-500/30"
+          className="px-2 py-1 rounded bg-primary/10 hover:bg-primary/15 text-primary text-[10px] font-bold border border-primary/30"
           title="تعيين كلمة سر جديدة للحساب"
         >
 <Key className="inline w-4 h-4 align-[-2px]" strokeWidth={1.75} /> تعيين باسورد
