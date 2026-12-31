@@ -125,9 +125,8 @@ body {
 .glass-nav .input-dark::placeholder { color: rgba(245, 245, 247, 0.55); }
 
 .glass .badge-paid, .glass .badge-featured, .glass .badge-free,
-.glass-nav .badge-paid { color: #F5F5F7 !important; }
+.glass-nav .badge-paid { color: var(--accent-strong) !important; }
 
-.text-gradient,
 /* ---------- الكتب ---------- */
 .book-card { transition: transform 0.35s ease; cursor: pointer; }
 .book-card:hover { transform: translateY(-3px); }
@@ -201,15 +200,19 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: linear-gradient(180deg, #965BE9, var(--accent));
-  color: #FFFFFF;
+  background: rgba(46, 124, 246, 0.10);
+  color: #14459E;
   padding: 0.8rem 1.6rem;
-  border-radius: 12px;
+  border-radius: 14px;
   font-weight: 600;
-  transition: background 0.2s ease;
+  border: 1px solid rgba(46, 124, 246, 0.30);
+  box-shadow: 0 1px 2px rgba(9, 18, 30, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
 }
 
-.btn-gold:hover { background: var(--accent-strong); }
+.btn-gold:hover { background: rgba(46, 124, 246, 0.16); }
 
 .link-quiet {
   display: inline-flex;
