@@ -51,7 +51,7 @@ export default function HeroSection({ startPrice }: HeroSectionProps) {
             </div>
 
             <div className="w-full">
-              <div className="hero-art w-full aspect-[16/9] lg:aspect-[4/3]" aria-hidden="true" />
+              <div className="hero-art w-full aspect-[16/10] lg:aspect-[16/9]" aria-hidden="true" />
             </div>
 
           </div>
