@@ -7,7 +7,8 @@ import CategoriesSection from '@/components/layout/CategoriesSection'
 import VideosSection from '@/components/layout/VideosSection'
 import CTASection from '@/components/layout/CTASection'
 
-export const dynamic = 'force-dynamic'
+// صفحة عامة: تتخزن وتتجدد كل دقيقة بدل ما تتبني من الداتابيز مع كل زيارة
+export const revalidate = 60
 
 async function getHomeData() {
   const [latestBooks, mostRead, bestSellers, freeBooks, paidBooks, featuredBooks, categories, videos] = await Promise.all([
