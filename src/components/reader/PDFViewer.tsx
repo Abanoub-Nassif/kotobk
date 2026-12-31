@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { ArrowLeft, Download } from 'lucide-react'
 
 interface PDFViewerProps {
   bookId: string
@@ -81,64 +82,61 @@ export default function PDFViewer({
   const viewerUrl = `${fileUrl}#page=${currentPage}`
 
   return (
-    <div className={`flex flex-col bg-dark-400 text-white select-none ${isFullScreen ? 'fixed inset-0 z-50 h-screen' : 'min-h-[85vh] rounded-2xl overflow-hidden border border-primary/20 shadow-purple-lg'}`}>
-      
+    <div className={`flex flex-col bg-dark-400 text-ink select-none ${isFullScreen ? 'fixed inset-0 z-50 h-screen' : 'min-h-[85vh] rounded-2xl overflow-hidden border border-primary/20 shadow-purple-lg'}`}>
+
       {/* Top Controls Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-dark-50/90 backdrop-blur-md border-b border-primary/20">
-        <div className="flex items-center gap-3">
-          <Link
+<div className="flex items-center gap-3">
+<Link
             href={`/books/${bookId}`}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300 text-xs transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black/[0.04] hover:bg-black/[0.06] text-ink-muted text-xs transition-colors"
           >
-            <span>←</span>
-            <span>عودة للكتاب</span>
-          </Link>
-
-          <div>
-            <h1 className="text-sm font-bold text-white line-clamp-1">{title}</h1>
-            <p className="text-xs text-primary-300 line-clamp-1">{author}</p>
-          </div>
-        </div>
+<ArrowLeft className="w-4 h-4" strokeWidth={1.75} />
+<span>عودة للكتاب</span>
+</Link>
+<div>
+<h1 className="text-sm font-bold text-ink line-clamp-1">{title}</h1>
+<p className="text-xs text-primary line-clamp-1">{author}</p>
+</div>
+</div>
 
         {/* Page navigation */}
         {!isImage && <div className="flex items-center gap-2">
-          <button
+<button
             onClick={handlePrevPage}
             disabled={currentPage <= 1}
-            className="px-2.5 py-1.5 rounded-lg bg-primary/20 hover:bg-primary/30 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-bold text-primary-200 transition-colors"
+            className="px-2.5 py-1.5 rounded-lg bg-primary/20 hover:bg-primary/30 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-bold text-primary transition-colors"
             title="الصفحة السابقة"
           >
             السابق
           </button>
-
-          <form onSubmit={handleJump} className="flex items-center gap-1">
-            <span className="text-xs text-gray-400">صفحة</span>
-            <input
+<form onSubmit={handleJump} className="flex items-center gap-1">
+<span className="text-xs text-ink-muted">صفحة</span>
+<input
               type="number"
               min="1"
               value={jumpPage}
               onChange={e => setJumpPage(e.target.value)}
-              className="w-14 text-center px-1 py-1 rounded bg-dark border border-primary/30 text-xs text-white focus:outline-none focus:border-primary"
+              className="w-14 text-center px-1 py-1 rounded bg-dark border border-primary/30 text-xs text-ink focus:outline-none focus:border-primary"
             />
-          </form>
-
-          <button
+</form>
+<button
             onClick={handleNextPage}
-            className="px-2.5 py-1.5 rounded-lg bg-primary/20 hover:bg-primary/30 text-xs font-bold text-primary-200 transition-colors"
+            className="px-2.5 py-1.5 rounded-lg bg-primary/20 hover:bg-primary/30 text-xs font-bold text-primary transition-colors"
             title="الصفحة التالية"
           >
             التالي
           </button>
-        </div>}
+</div>}
 
         {/* Screen Controls */}
         <div className="flex items-center gap-2">
-          <button
+<button
             onClick={toggleFullScreen}
-            className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300 text-xs"
+            className="p-1.5 rounded-lg bg-black/[0.04] hover:bg-black/[0.06] text-ink-muted text-xs"
             title={isFullScreen ? "خروج من وضع ملء الشاشة" : "ملء الشاشة"}
           >
-            {isFullScreen ? '🗗' : '⛶'}
+            {isFullScreen ? '' : ''}
           </button>
 
           {allowDownload && (
@@ -147,16 +145,16 @@ export default function PDFViewer({
               download
               className="px-3 py-1.5 rounded-lg bg-emerald-600/30 text-emerald-300 hover:bg-emerald-600/40 text-xs font-semibold flex items-center gap-1"
             >
-              <span>📥</span>
-              <span>تحميل</span>
-            </a>
+<Download className="w-4 h-4" strokeWidth={1.75} />
+<span>تحميل</span>
+</a>
           )}
 
           {savingProgress && (
-            <span className="text-[10px] text-gray-400 animate-pulse">جاري الحفظ...</span>
+            <span className="text-[10px] text-ink-muted animate-pulse">جاري الحفظ...</span>
           )}
         </div>
-      </div>
+</div>
 
       {/* Embedded PDF iframe / object */}
       <div className="flex-1 w-full h-full min-h-[75vh] bg-[#12121A] relative flex items-center justify-center">
@@ -168,14 +166,14 @@ export default function PDFViewer({
       </div>
 
       {/* Bottom Info Bar */}
-      <div className="px-4 py-2 bg-dark-50/80 border-t border-white/5 flex items-center justify-between text-xs text-gray-400">
-        <div>
-          <span>موقع «كتبك» للقراءة المباشرة</span>
-        </div>
-        <div className="flex items-center gap-4">
-          <span>يتم حفظ تقدمك تلقائياً للعودة لاحقاً</span>
-        </div>
-      </div>
-    </div>
+      <div className="px-4 py-2 bg-dark-50/80 border-t border-black/[0.06] flex items-center justify-between text-xs text-ink-muted">
+<div>
+<span>موقع «كتبك» للقراءة المباشرة</span>
+</div>
+<div className="flex items-center gap-4">
+<span>يتم حفظ تقدمك تلقائياً للعودة لاحقاً</span>
+</div>
+</div>
+</div>
   )
 }
