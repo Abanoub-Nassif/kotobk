@@ -2,15 +2,15 @@ import { NextRequest } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { errorResponse, successResponse } from '@/lib/utils'
 import { getServerSession } from 'next-auth'
-import { authOptions } from '@/lib/auth'
+import { authOptions, requireAdmin } from '@/lib/auth'
 
 export const dynamic = 'force-dynamic'
 
 // Admin: Reply or update read status
 export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
   try {
-    const session = await getServerSession(authOptions)
-    if (!session || (session.user as any)?.role !== 'admin') {
+    const session = await requireAdmin()
+    if (!session) {
       return errorResponse('غير مصرح', 403)
     }
 
@@ -38,8 +38,8 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
 // Admin: Delete message
 export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
   try {
-    const session = await getServerSession(authOptions)
-    if (!session || (session.user as any)?.role !== 'admin') {
+    const session = await requireAdmin()
+    if (!session) {
       return errorResponse('غير مصرح', 403)
     }
 
