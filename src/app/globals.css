@@ -285,4 +285,5 @@ body {
   -webkit-mask-image: radial-gradient(ellipse 86% 88% at 50% 50%, #000 62%, rgba(0,0,0,0.72) 84%, transparent 100%);
   mask-image: radial-gradient(ellipse 86% 88% at 50% 50%, #000 62%, rgba(0,0,0,0.72) 84%, transparent 100%);
   mix-blend-mode: multiply;
+  filter: drop-shadow(0 22px 34px rgba(9, 18, 30, 0.16));
 }
