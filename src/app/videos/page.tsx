@@ -60,7 +60,7 @@ export default async function VideosPage() {
                       <div className="w-full h-full flex items-center justify-center text-5xl"><Film className="w-8 h-8" strokeWidth={1.5} /></div>
                     )}
                     <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-center justify-center">
-<div className="w-12 h-12 rounded-full bg-primary/80 backdrop-blur-sm flex items-center justify-center text-ink text-lg shadow-purple group-hover:scale-110 transition-transform">
+<div className="w-12 h-12 rounded-full bg-primary/80 backdrop-blur-sm flex items-center justify-center text-white text-lg shadow-purple group-hover:scale-110 transition-transform">
                         ▶
                       </div>
 </div>
