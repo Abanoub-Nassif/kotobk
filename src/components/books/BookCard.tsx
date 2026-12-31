@@ -101,8 +101,8 @@ export default function BookCard({ book }: { book: Book }) {
 
           {/* تلميح عند المرور */}
           <div className="book-overlay absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent flex flex-col justify-end p-3">
-            <p className="text-ink text-xs font-semibold line-clamp-2 mb-1">{book.title}</p>
-            <p className="text-ink-muted text-xs">
+            <p className="text-white text-xs font-semibold line-clamp-2 mb-1">{book.title}</p>
+            <p className="text-white/80 text-xs">
               {book.isFree ? 'مجاني' : formatPrice(book.price)}
             </p>
           </div>
@@ -158,8 +158,8 @@ export default function BookCard({ book }: { book: Book }) {
               onClick={handleAddToCart}
               className={`w-full mt-2.5 py-2 rounded-[10px] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
                 inCart
-                  ? 'border border-white/15 text-ink-muted'
-                  : 'border border-white/20 text-ink hover:border-white/40 hover:bg-white/5'
+                  ? 'border border-black/[0.10] text-ink-muted'
+                  : 'border border-black/[0.12] text-ink hover:border-white/40 hover:bg-black/[0.04]'
               }`}
             >
               {inCart ? <Check className="w-3.5 h-3.5" strokeWidth={2} /> : <ShoppingCart className="w-3.5 h-3.5" strokeWidth={1.75} />}
