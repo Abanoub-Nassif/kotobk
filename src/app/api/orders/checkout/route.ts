@@ -49,7 +49,7 @@ export async function POST(req: NextRequest) {
         orderNumber,
         userId,
         total,
-        status: 'paid', // Marked paid upon checkout completion
+        status: isActuallyFree ? 'paid' : 'pending',
         paymentId: `PAY-${Date.now()}-${Math.floor(Math.random() * 10000)}`,
         paymentData: JSON.stringify({ method: paymentMethod, processedAt: new Date() }),
         items: {
