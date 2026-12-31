@@ -12,33 +12,25 @@ export default function HeroSection({ startPrice }: HeroSectionProps) {
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
 
-            <div className="text-right">
-              <h1 className="type-hero font-display font-bold text-ink mb-6">
-                مكتبتك العربية في جيبك
-              </h1>
+            <div className="text-center">
+              <div className="glass rounded-[28px] border border-white/70 shadow-[0_14px_44px_rgba(9,18,30,0.07)] px-6 py-9 sm:px-10 sm:py-12">
+                <h1 className="type-hero font-display font-bold text-ink mb-5">
+                  مكتبتك العربية في جيبك
+                </h1>
 
-              <p className="type-sub text-ink-muted mb-9 max-w-2xl">
-                كتب عربية بصيغة PDF، تقراها أونلاين على أي جهاز — من غير تحميل تطبيق.
-              </p>
+                <p className="text-lg sm:text-xl text-ink-muted leading-relaxed max-w-xl mx-auto">
+                  كتب عربية بصيغة PDF، تقراها أونلاين على أي جهاز — من غير تحميل تطبيق.
+                </p>
 
-              <div className="flex items-center gap-7 flex-wrap mb-10">
-                <Link href="/books" className="btn-primary">
-                  اكتشف الكتب
-                </Link>
-                <Link href="/books?filter=free" className="link-quiet">
-                  الكتب المجانية
-                  <ArrowLeft className="w-4 h-4" />
-                </Link>
-              </div>
-
-              <div className="glass rounded-2xl border border-white/70 shadow-[0_10px_30px_rgba(9,18,30,0.06)] px-5 py-4 sm:px-6 sm:py-5">
-                <ul className="space-y-2.5 type-body text-ink-muted">
-                  <li>
-                    كتب مجانية وكتب مدفوعة{startPrice ? ` تبدأ من ${startPrice}` : ''} — السعر ظاهر على كل كتاب قبل ما تفتحه.
-                  </li>
-                  <li>الدفع مرة واحدة، والقراءة أونلاين فورًا — من غير شحن ومن غير انتظار.</li>
-                  <li>مكتبتك بتفضل معاك على أي جهاز، وتقدر تكمّل من المكان اللي وقفت فيه.</li>
-                </ul>
+                <div className="flex items-center justify-center gap-5 flex-wrap mt-9">
+                  <Link href="/books" className="btn-primary">
+                    اكتشف الكتب
+                  </Link>
+                  <Link href="/books?filter=free" className="link-quiet">
+                    الكتب المجانية
+                    <ArrowLeft className="w-4 h-4" />
+                  </Link>
+                </div>
               </div>
             </div>
 
