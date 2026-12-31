@@ -77,14 +77,14 @@ export default async function BookDetailsPage({ params }: BookPageProps) {
 
   return (
     <MainLayout>
-<div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+<div className="container-page py-12">
 
         {/* Book Header Section */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 mb-16">
+        <div className="mb-16 grid grid-cols-1 gap-8 md:grid-cols-12 lg:gap-12">
 
           {/* Cover Column */}
           <div className="md:col-span-5 lg:col-span-4 flex justify-center">
-<div className="relative w-full max-w-sm aspect-[3/4] rounded-2xl overflow-hidden glass border border-primary/30 shadow-purple-lg">
+<div className="sticky top-24 relative w-full max-w-[380px] aspect-[3/4] overflow-hidden rounded-lg border bg-white" style={{ borderColor: 'var(--border)', boxShadow: 'var(--shadow-lg)' }}>
               {book.cover ? (
                 <ImageWithFallback
                   src={book.cover}
@@ -134,7 +134,7 @@ export default async function BookDetailsPage({ params }: BookPageProps) {
               </div>
 
               {/* Title & Author */}
-              <h1 className="text-2xl sm:text-4xl font-black text-ink mb-2 leading-tight">
+              <h1 className="mb-2 font-extrabold text-ink" style={{ fontSize: 'clamp(28px, 3.4vw, 40px)', lineHeight: 1.15, letterSpacing: '-0.01em' }}>
                 {book.title}
               </h1>
 <p className="text-base sm:text-lg text-primary font-medium mb-4">
@@ -167,22 +167,22 @@ export default async function BookDetailsPage({ params }: BookPageProps) {
 </div>
 
               {/* Specs Table */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-xl glass border border-black/[0.06] mb-8 text-xs">
-<div>
-<span className="text-ink-faint block">الصيغة</span>
-<span className="font-semibold text-ink">PDF إلكتروني</span>
+              <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+<div className="rounded-lg border bg-white p-4" style={{ borderColor: 'var(--border)', boxShadow: 'var(--shadow-sm)' }}>
+<span className="mb-1 block text-ink2" style={{ fontSize: '13px' }}>الصيغة</span>
+<span className="font-semibold text-ink" style={{ fontSize: '14px' }}>PDF إلكتروني</span>
 </div>
-<div>
-<span className="text-ink-faint block">اللغة</span>
-<span className="font-semibold text-ink">{book.language === 'ar' ? 'العربية' : book.language}</span>
+<div className="rounded-lg border bg-white p-4" style={{ borderColor: 'var(--border)', boxShadow: 'var(--shadow-sm)' }}>
+<span className="mb-1 block text-ink2" style={{ fontSize: '13px' }}>اللغة</span>
+<span className="font-semibold text-ink" style={{ fontSize: '14px' }}>{book.language === 'ar' ? 'العربية' : book.language}</span>
 </div>
-<div>
-<span className="text-ink-faint block">تاريخ الإضافة</span>
-<span className="font-semibold text-ink">{formatDate(book.createdAt)}</span>
+<div className="rounded-lg border bg-white p-4" style={{ borderColor: 'var(--border)', boxShadow: 'var(--shadow-sm)' }}>
+<span className="mb-1 block text-ink2" style={{ fontSize: '13px' }}>تاريخ الإضافة</span>
+<span className="font-semibold text-ink" style={{ fontSize: '14px' }}>{formatDate(book.createdAt)}</span>
 </div>
-<div>
-<span className="text-ink-faint block">التحميل المباشر</span>
-<span className="font-semibold text-ink">{book.allowDownload ? 'متاح' : 'قراءة فقط'}</span>
+<div className="rounded-lg border bg-white p-4" style={{ borderColor: 'var(--border)', boxShadow: 'var(--shadow-sm)' }}>
+<span className="mb-1 block text-ink2" style={{ fontSize: '13px' }}>التحميل المباشر</span>
+<span className="font-semibold text-ink" style={{ fontSize: '14px' }}>{book.allowDownload ? 'متاح' : 'قراءة فقط'}</span>
 </div>
 </div>
 </div>
