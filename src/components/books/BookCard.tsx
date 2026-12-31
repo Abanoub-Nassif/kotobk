@@ -128,8 +128,8 @@ export default function BookCard({ book }: { book: Book }) {
         </div>
 
         {/* المعلومات: المؤلف والتصنيف والصفحات والسعر */}
-        <div className="p-3 text-right">
-          <h3 className="text-ink font-semibold text-sm line-clamp-1">{book.title}</h3>
+        <div className="p-4 text-right">
+          <h3 className="text-ink font-semibold line-clamp-2" style={{ fontSize: '16px', lineHeight: 1.4 }}>{book.title}</h3>
           <p className="text-ink-muted text-xs mt-0.5 line-clamp-1">{book.author}</p>
           <p className="text-ink-faint text-xs mt-0.5 line-clamp-1">
             {book.category ? book.category.name : 'بدون تصنيف'}
@@ -137,7 +137,7 @@ export default function BookCard({ book }: { book: Book }) {
           </p>
 
           <div className="flex items-center justify-between mt-2">
-            <span className="text-sm font-bold text-ink">
+            <span className="font-bold text-ink" style={{ fontSize: '15px' }}>
               {book.isFree ? 'مجاني' : formatPrice(book.price)}
             </span>
             <span className="flex items-center gap-1 text-ink-faint text-xs">
