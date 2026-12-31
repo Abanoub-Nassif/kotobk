@@ -7,7 +7,7 @@ import { useCart } from '@/hooks/useCart'
 import { formatPrice } from '@/lib/utils'
 import toast from 'react-hot-toast'
 import ImageWithFallback from '@/components/ImageWithFallback'
-import { Heart, ShoppingCart, Check, Eye, Star } from 'lucide-react'
+import { Heart, ShoppingCart, Check, Eye, Star, BookOpen } from 'lucide-react'
 
 interface Book {
   id: string
@@ -88,14 +88,16 @@ export default function BookCard({ book }: { book: Book }) {
               alt={book.title}
               className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               fallback={
-                <div className="text-center px-3">
-                  <p className="text-ink-faint text-xs line-clamp-3">{book.title}</p>
+                <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-3 bg-[linear-gradient(160deg,#F5F5F7,#E8E8ED)]">
+                  <BookOpen className="w-7 h-7 text-ink-faint" strokeWidth={1.5} />
+                  <p className="text-ink-muted text-[11px] text-center line-clamp-3 leading-5">{book.title}</p>
                 </div>
               }
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center px-3">
-              <p className="text-ink-faint text-xs text-center line-clamp-3">{book.title}</p>
+            <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-3 bg-[linear-gradient(160deg,#F5F5F7,#E8E8ED)]">
+              <BookOpen className="w-7 h-7 text-ink-faint" strokeWidth={1.5} />
+              <p className="text-ink-muted text-[11px] text-center line-clamp-3 leading-5">{book.title}</p>
             </div>
           )}
 
@@ -135,7 +137,7 @@ export default function BookCard({ book }: { book: Book }) {
           </p>
 
           <div className="flex items-center justify-between mt-2">
-            <span className={`text-sm font-bold ${book.isFree ? 'text-[#8FBF9A]' : 'text-ink'}`}>
+            <span className="text-sm font-bold text-ink">
               {book.isFree ? 'مجاني' : formatPrice(book.price)}
             </span>
             <span className="flex items-center gap-1 text-ink-faint text-xs">
