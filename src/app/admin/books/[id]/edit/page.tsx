@@ -1,6 +1,7 @@
 import { prisma } from '@/lib/prisma'
 import { notFound } from 'next/navigation'
 import BookForm from '../../BookForm'
+import { Pencil } from 'lucide-react'
 
 interface EditBookPageProps {
   params: { id: string }
@@ -23,12 +24,11 @@ export default async function EditBookPage({ params }: EditBookPageProps) {
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
-      <div>
-        <h1 className="text-2xl sm:text-3xl font-black text-white mb-1">تعديل الكتاب ✏️</h1>
-        <p className="text-gray-400 text-xs">تعديل بيانات: {book.title}</p>
-      </div>
-
-      <BookForm categories={categories} initialData={book} />
-    </div>
+<div>
+<h1 className="text-2xl sm:text-3xl font-black text-ink mb-1">تعديل الكتاب <Pencil className="inline w-6 h-6 align-[-3px]" strokeWidth={1.75} /></h1>
+<p className="text-ink-muted text-xs">تعديل بيانات: {book.title}</p>
+</div>
+<BookForm categories={categories} initialData={book} />
+</div>
   )
 }
