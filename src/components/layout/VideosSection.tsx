@@ -50,7 +50,7 @@ export default function VideosSection({ videos }: { videos: Video[] }) {
                   )}
                   <div className="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/15 transition-colors">
                     <span className="w-12 h-12 rounded-full bg-black/45 backdrop-blur-sm flex items-center justify-center">
-                      <Play className="w-5 h-5 text-ink" fill="currentColor" strokeWidth={0} />
+                      <Play className="w-5 h-5 text-white" fill="currentColor" strokeWidth={0} />
                     </span>
                   </div>
                   {video.duration && (
