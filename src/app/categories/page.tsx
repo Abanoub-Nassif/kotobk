@@ -41,17 +41,17 @@ export default async function CategoriesPage() {
               const Icon = categoryIcon(cat.icon, cat.slug)
               return (
                 <Link key={cat.id} href={`/categories/${cat.slug}`} className="group block text-right">
-                  <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-dark-50">
+                  <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-white border border-black/[0.06] shadow-[0_1px_2px_rgba(9,18,30,0.05)]">
                     {cat.image ? (
                       <ImageWithFallback
                         src={cat.image}
                         alt={cat.name}
                         className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                        fallback={<Icon className="w-10 h-10 text-ink-faint" strokeWidth={1.5} />}
+                        fallback={<Icon className="w-10 h-10 text-primary/80" strokeWidth={1.5} />}
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center">
-                        <Icon className="w-10 h-10 text-ink-faint group-hover:text-ink-muted transition-colors" strokeWidth={1.5} />
+                        <Icon className="w-10 h-10 text-primary/80 group-hover:text-primary transition-colors" strokeWidth={1.5} />
                       </div>
                     )}
                   </div>
