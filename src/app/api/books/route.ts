@@ -71,8 +71,10 @@ export async function GET(req: NextRequest) {
       prisma.book.count({ where }),
     ])
 
+    const publicBooks = books.map(({ pdfFile, ...rest }: any) => rest)
+
     return successResponse({
-      books,
+      books: publicBooks,
       pagination: {
         page,
         limit,
