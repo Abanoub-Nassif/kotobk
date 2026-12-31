@@ -43,7 +43,7 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
         </div>
 
         {/* Header */}
-        <div className="border-b border-white/10 pb-8 mb-10 text-right">
+        <div className="border-b border-black/[0.08] pb-8 mb-10 text-right">
           <div className="flex items-center gap-3 mb-3">
             <Icon className="w-6 h-6 text-ink-muted" strokeWidth={1.5} />
             <h1 className="type-title font-display font-bold text-ink">{category.name}</h1>
