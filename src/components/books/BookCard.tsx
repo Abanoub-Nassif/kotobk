@@ -161,7 +161,7 @@ export default function BookCard({ book }: { book: Book }) {
               className={`w-full mt-2.5 py-2 rounded-[10px] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
                 inCart
                   ? 'border border-black/[0.10] text-ink-muted'
-                  : 'border border-black/[0.12] text-ink hover:border-white/40 hover:bg-black/[0.04]'
+                  : 'border border-black/[0.12] text-ink hover:border-black/25 hover:bg-black/[0.04]'
               }`}
             >
               {inCart ? <Check className="w-3.5 h-3.5" strokeWidth={2} /> : <ShoppingCart className="w-3.5 h-3.5" strokeWidth={1.75} />}
