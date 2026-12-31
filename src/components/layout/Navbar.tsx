@@ -92,11 +92,12 @@ export default function Navbar() {
                     href={link.href}
                     onClick={() => setActiveHref(link.href)}
                     ref={el => { linkRefs.current[i] = el }}
-                    className={`relative z-10 flex items-center gap-1.5 px-3 py-1.5 text-sm transition-colors ${
-                      active ? 'text-ink font-semibold' : 'text-ink-muted hover:text-ink'
+                    style={active ? { color: 'var(--accent-strong)' } : undefined}
+                    className={`relative z-10 flex items-center gap-2 rounded-full px-4 py-2 transition-colors ${
+                      active ? 'font-semibold' : 'text-ink2 hover:text-ink'
                     }`}
                   >
-                    <link.Icon className="w-4 h-4" strokeWidth={1.75} />
+                    <link.Icon className="h-5 w-5" strokeWidth={1.75} />
                     {link.label}
                   </Link>
                 )
