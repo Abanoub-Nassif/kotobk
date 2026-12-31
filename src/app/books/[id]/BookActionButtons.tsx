@@ -58,7 +58,7 @@ export default function BookActionButtons({
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-white/5">
+    <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-black/[0.06]">
       {canRead ? (
         <Link
           href={`/books/${bookId}/read`}
@@ -80,7 +80,7 @@ export default function BookActionButtons({
             onClick={handleAddToCart}
             className={`px-6 py-4 rounded-xl font-bold text-sm transition-all flex items-center gap-2 ${
               isInCart(bookId)
-                ? 'bg-primary/20 text-primary-300 border border-primary/40'
+                ? 'bg-primary/20 text-primary border border-primary/40'
                 : 'btn-secondary'
             }`}
           >
