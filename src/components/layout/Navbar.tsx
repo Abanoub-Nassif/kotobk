@@ -45,8 +45,8 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className={`fixed top-0 right-0 left-0 z-50 transition-colors duration-300 ${
-        isScrolled ? 'bg-dark/90 backdrop-blur-xl border-b border-black/[0.08]' : 'bg-transparent'
+      <nav className={`glass-nav fixed top-0 right-0 left-0 z-50 transition-shadow duration-300 ${
+        isScrolled ? 'shadow-lg' : ''
       }`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="flex items-center justify-between h-16">
