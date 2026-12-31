@@ -117,10 +117,10 @@ export default function BookCard({ book }: { book: Book }) {
             onClick={handleFavorite}
             disabled={isLoading}
             aria-label="إضافة للمفضلة"
-            className="book-heart absolute top-2 left-2 w-8 h-8 rounded-full bg-black/40 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+            className="book-heart absolute top-2 left-2 w-11 h-11 rounded-full bg-black/40 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
           >
             <Heart
-              className={`w-4 h-4 ${isFavorited ? 'text-primary' : 'text-ink'}`}
+              className={`w-5 h-5 ${isFavorited ? 'text-primary' : 'text-ink'}`}
               fill={isFavorited ? 'currentColor' : 'none'}
               strokeWidth={1.75}
             />
