@@ -89,14 +89,14 @@ export default function BookCard({ book }: { book: Book }) {
               className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               fallback={
                 <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-3 cover-fallback">
-                  <BookOpen className="w-7 h-7 text-ink-faint" strokeWidth={1.5} />
+                  <BookOpen className="w-10 h-10 text-primary/70" strokeWidth={1.4} />
                   <p className="text-ink-muted text-[11px] text-center line-clamp-3 leading-5">{book.title}</p>
                 </div>
               }
             />
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-3 cover-fallback">
-              <BookOpen className="w-7 h-7 text-ink-faint" strokeWidth={1.5} />
+              <BookOpen className="w-10 h-10 text-primary/70" strokeWidth={1.4} />
               <p className="text-ink-muted text-[11px] text-center line-clamp-3 leading-5">{book.title}</p>
             </div>
           )}
