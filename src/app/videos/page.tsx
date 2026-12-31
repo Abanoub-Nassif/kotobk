@@ -33,7 +33,9 @@ export default async function VideosPage() {
 
         {videos.length === 0 ? (
           <div className="text-center py-20 glass rounded-3xl border border-black/[0.06]">
-<div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/80 border border-black/[0.06]"><Film className="h-7 w-7 text-primary" strokeWidth=1.5 /></div>
+<div className="mb-5 flex h-24 w-24 items-center justify-center rounded-full" style={{ background: 'var(--accent-soft)' }}>
+        <Film className="h-14 w-14" style={{ color: 'var(--accent-strong)' }} strokeWidth={1.4} />
+      </div>
 <h3 className="text-xl font-bold text-ink mb-2">لا توجد فيديوهات شرح متاحة حالياً</h3>
 <p className="text-ink-muted text-sm">سيتم إضافة فيديوهات ملخصات وشروحات للكتب قريباً.</p>
 </div>
