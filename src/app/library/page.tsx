@@ -66,7 +66,9 @@ export default async function LibraryPage() {
         {/* Header */}
         <div className="mb-10">
 <div className="flex items-center gap-3 mb-2">
-<BookOpen className="w-4 h-4" strokeWidth={1.75} />
+<div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/80 border border-black/[0.06]">
+              <BookOpen className="h-7 w-7 text-primary" strokeWidth=1.5 />
+            </div>
 <h1 className="text-3xl sm:text-4xl font-black text-ink">مكتبتي الشخصية</h1>
 </div>
 <p className="text-ink-muted text-sm">
