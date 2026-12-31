@@ -80,13 +80,6 @@ export default function Navbar() {
 
             {/* Actions */}
             <div className="flex items-center gap-1">
-              <button
-                onClick={() => setIsMobileOpen(true)}
-                aria-label="القائمة"
-                className="lg:hidden p-2 text-ink-muted hover:text-ink transition-colors"
-              >
-                <Menu className="w-6 h-6" strokeWidth={1.75} />
-              </button>
               <div className="relative">
                 <button
                   onClick={() => setIsSearchOpen(!isSearchOpen)}
@@ -172,6 +165,14 @@ export default function Navbar() {
                   <User className="w-4 h-4" strokeWidth={1.75} /> دخول
                 </Link>
               )}
+
+              <button
+                onClick={() => setIsMobileOpen(true)}
+                aria-label="القائمة"
+                className="lg:hidden p-2 text-ink-muted hover:text-ink transition-colors"
+              >
+                <Menu className="w-6 h-6" strokeWidth={1.75} />
+              </button>
 
             </div>
           </div>
