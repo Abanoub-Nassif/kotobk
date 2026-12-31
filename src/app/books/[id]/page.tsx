@@ -9,7 +9,7 @@ import BookCard from '@/components/books/BookCard'
 import ImageWithFallback from '@/components/ImageWithFallback'
 import BookActionButtons from './BookActionButtons'
 import ReviewSection from './ReviewSection'
-import { BookOpen, Eye, FileText, Film, Sparkles } from 'lucide-react'
+import { BookOpen, Eye, FileText, Film, Sparkles, Star } from 'lucide-react'
 
 interface BookPageProps {
   params: { id: string }
@@ -144,7 +144,7 @@ export default async function BookDetailsPage({ params }: BookPageProps) {
               {/* Rating & Reads */}
               <div className="flex items-center gap-6 py-3 border-y border-black/[0.06] mb-6 text-sm text-ink-muted">
 <div className="flex items-center gap-1.5">
-<span className="text-amber-400"></span>
+<Star className="w-4 h-4 text-amber-400" strokeWidth={0} fill="currentColor" />
 <span className="font-bold text-ink">{avgRating ? avgRating.toFixed(1) : 'لا يوجد'}</span>
 <span className="text-xs text-ink-faint">({book.reviews.length} تقييم)</span>
 </div>
