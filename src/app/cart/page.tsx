@@ -16,8 +16,8 @@ export default function CartPage() {
 <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
 <div className="mb-8 flex items-center justify-between">
 <div>
-<h1 className="text-3xl font-black text-white mb-1">سلة المشتريات <ShoppingCart className="inline w-6 h-6 align-[-3px]" strokeWidth={1.75} /></h1>
-<p className="text-gray-400 text-xs">راجع الكتب التي ترغب بشرائها قبل إتمام الدفع</p>
+<h1 className="text-3xl font-black text-ink mb-1">سلة المشتريات <ShoppingCart className="inline w-6 h-6 align-[-3px]" strokeWidth={1.75} /></h1>
+<p className="text-ink-muted text-xs">راجع الكتب التي ترغب بشرائها قبل إتمام الدفع</p>
 </div>
           {cart.items.length > 0 && (
             <button
@@ -30,10 +30,10 @@ export default function CartPage() {
         </div>
 
         {cart.items.length === 0 ? (
-          <div className="glass p-12 sm:p-16 rounded-3xl border border-white/5 text-center">
+          <div className="glass p-12 sm:p-16 rounded-3xl border border-black/[0.06] text-center">
 <ShoppingCart className="w-4 h-4" strokeWidth={1.75} />
-<h2 className="text-xl font-bold text-white mb-2">سلتك فارغة</h2>
-<p className="text-gray-400 text-xs max-w-sm mx-auto mb-6">
+<h2 className="text-xl font-bold text-ink mb-2">سلتك فارغة</h2>
+<p className="text-ink-muted text-xs max-w-sm mx-auto mb-6">
               لم تقم بإضافة أي كتاب مدفوع إلى سلة المشتريات بعد.
             </p>
 <Link href="/books" className="btn-primary text-xs px-8 py-3.5 rounded-xl font-bold inline-block">
@@ -47,7 +47,7 @@ export default function CartPage() {
               {cart.items.map(item => (
                 <div
                   key={item.id}
-                  className="glass p-4 rounded-2xl border border-white/5 flex items-center justify-between gap-4"
+                  className="glass p-4 rounded-2xl border border-black/[0.06] flex items-center justify-between gap-4"
                 >
 <div className="flex items-center gap-4">
 <div className="relative w-16 h-20 rounded-xl overflow-hidden glass bg-dark-50 shrink-0">
@@ -63,14 +63,14 @@ export default function CartPage() {
                       )}
                     </div>
 <div>
-<h3 className="font-bold text-white text-sm line-clamp-1 mb-1">{item.title}</h3>
-<p className="text-gray-400 text-xs mb-1">{item.author}</p>
+<h3 className="font-bold text-ink text-sm line-clamp-1 mb-1">{item.title}</h3>
+<p className="text-ink-muted text-xs mb-1">{item.author}</p>
 <span className="text-gold font-bold text-xs">{formatPrice(item.price)}</span>
 </div>
 </div>
 <button
                     onClick={() => removeItem(item.id)}
-                    className="p-2 text-gray-500 hover:text-red-400 transition-colors text-sm"
+                    className="p-2 text-ink-faint hover:text-red-400 transition-colors text-sm"
                     title="حذف من السلة"
                   >
 <Trash2 className="w-8 h-8" strokeWidth={1.5} />
@@ -81,15 +81,15 @@ export default function CartPage() {
 
             {/* Summary */}
             <div className="glass p-6 rounded-3xl border border-primary/20 shadow-purple h-fit">
-<h2 className="font-bold text-white text-base mb-4 pb-3 border-b border-white/5">
+<h2 className="font-bold text-ink text-base mb-4 pb-3 border-b border-black/[0.06]">
                 ملخص الطلب
               </h2>
-<div className="space-y-2.5 text-xs text-gray-300 mb-6">
+<div className="space-y-2.5 text-xs text-ink-muted mb-6">
 <div className="flex justify-between">
 <span>عدد الكتب</span>
 <span>{cart.items.length}</span>
 </div>
-<div className="flex justify-between font-bold text-sm text-white pt-3 border-t border-white/5">
+<div className="flex justify-between font-bold text-sm text-ink pt-3 border-t border-black/[0.06]">
 <span>المجموع الإجمالي</span>
 <span className="text-gold">{formatPrice(cart.total)}</span>
 </div>
