@@ -20,6 +20,16 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
     const session = await getServerSession(authOptions)
     const userId = (session?.user as any)?.id as string | undefined
     const role = (session?.user as any)?.role
+
+    const loginSetting = await prisma.siteSettings.findUnique({
+      where: { key: 'requireLoginToRead' },
+      select: { value: true },
+    })
+    const requireLogin = loginSetting?.value === 'true'
+    if (requireLogin && !userId && role !== 'admin') {
+      return new Response('يجب تسجيل الدخول للقراءة', { status: 401 })
+    }
+
     let hasAccess = role === 'admin' || book.isFree
 
     if (!hasAccess && userId) {
