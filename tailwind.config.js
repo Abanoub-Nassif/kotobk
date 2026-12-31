@@ -16,10 +16,10 @@ module.exports = {
       },
       borderRadius: { sm: '8px', md: '12px', lg: '16px', xl: '24px' },
       colors: {
-        accent: { DEFAULT: '#2E7CF6', soft: '#EFF6FF', strong: '#1D5FD0' },
+        accent: { DEFAULT: '#1F6FE0', soft: '#EFF6FF', strong: '#1D5FD0' },
         ink2: '#5B6B80',
         primary: {
-          DEFAULT: '#2E7CF6',
+          DEFAULT: '#1F6FE0',
           50: '#EFF6FF',
           100: '#DBEAFE',
           200: '#BFDBFE',
@@ -45,7 +45,7 @@ module.exports = {
           faint: '#5B6B80',
         },
         gold: {
-          DEFAULT: '#2E7CF6',
+          DEFAULT: '#1F6FE0',
           light: '#4E93FF',
           dark: '#1D5FD0',
         },
