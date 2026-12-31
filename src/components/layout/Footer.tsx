@@ -75,7 +75,7 @@ export default function Footer() {
   ]
 
   return (
-    <footer className="glass-nav mt-20">
+    <footer className="footer-glass mt-20">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-10 text-right">
 
