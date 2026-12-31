@@ -2,9 +2,9 @@ import {
   Ghost, Search, Fingerprint, Swords, ScrollText, Rocket, BookOpen,
   Lightbulb, GraduationCap, Globe, Library, Film, Landmark, Feather, Compass,
 } from 'lucide-react'
-import type { ComponentType } from 'react'
+import type { LucideIcon } from 'lucide-react'
 
-type IconType = ComponentType<{ className?: string; strokeWidth?: number }>
+type IconType = LucideIcon
 
 // التصنيفات بتيجي من الداتا بالاسم أو الـ slug — بنطابق كلمات مفتاحية
 const byKey: Record<string, IconType> = {
