@@ -3,6 +3,7 @@ import MainLayout from '@/components/layout/MainLayout'
 import Link from 'next/link'
 import Image from 'next/image'
 import { getYouTubeId, getYouTubeThumbnail } from '@/lib/utils'
+import { BookOpen, Film } from 'lucide-react'
 
 export const dynamic = 'force-dynamic'
 
@@ -19,22 +20,22 @@ export default async function VideosPage() {
 
   return (
     <MainLayout>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-        <div className="mb-10 text-center">
-          <h1 className="text-3xl sm:text-5xl font-black text-white mb-3">
-            فيديوهات شرح الكتب 🎬
-          </h1>
-          <p className="text-gray-400 text-sm max-w-xl mx-auto">
+<div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+<div className="mb-10 text-center">
+<h1 className="text-3xl sm:text-5xl font-black text-ink mb-3">
+            فيديوهات شرح الكتب <Film className="inline w-4 h-4 align-[-2px]" strokeWidth={1.75} />
+</h1>
+<p className="text-ink-muted text-sm max-w-xl mx-auto">
             ملخصات مرئية وشروحات تفاعلية لأبرز الكتب لتتعرف على محتواها قبل البدء في القراءة
           </p>
-        </div>
+</div>
 
         {videos.length === 0 ? (
-          <div className="text-center py-20 glass rounded-3xl border border-white/5">
-            <div className="text-6xl mb-4">🎬</div>
-            <h3 className="text-xl font-bold text-white mb-2">لا توجد فيديوهات شرح متاحة حالياً</h3>
-            <p className="text-gray-400 text-sm">سيتم إضافة فيديوهات ملخصات وشروحات للكتب قريباً.</p>
-          </div>
+          <div className="text-center py-20 glass rounded-3xl border border-black/[0.06]">
+<div className="text-6xl mb-4"><Film className="w-8 h-8" strokeWidth={1.5} /></div>
+<h3 className="text-xl font-bold text-ink mb-2">لا توجد فيديوهات شرح متاحة حالياً</h3>
+<p className="text-ink-muted text-sm">سيتم إضافة فيديوهات ملخصات وشروحات للكتب قريباً.</p>
+</div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {videos.map(video => {
@@ -45,9 +46,9 @@ export default async function VideosPage() {
                 <Link
                   key={video.id}
                   href={`/videos/${video.id}`}
-                  className="group glass rounded-2xl overflow-hidden border border-white/5 hover:border-primary/40 transition-all duration-300 hover:shadow-card-hover"
+                  className="group glass rounded-2xl overflow-hidden border border-black/[0.06] hover:border-primary/40 transition-all duration-300 hover:shadow-card-hover"
                 >
-                  <div className="relative aspect-video bg-dark-50 overflow-hidden">
+<div className="relative aspect-video bg-dark-50 overflow-hidden">
                     {thumbnail ? (
                       <Image
                         src={thumbnail}
@@ -56,41 +57,40 @@ export default async function VideosPage() {
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-5xl">🎬</div>
+                      <div className="w-full h-full flex items-center justify-center text-5xl"><Film className="w-8 h-8" strokeWidth={1.5} /></div>
                     )}
                     <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-center justify-center">
-                      <div className="w-12 h-12 rounded-full bg-primary/80 backdrop-blur-sm flex items-center justify-center text-white text-lg shadow-purple group-hover:scale-110 transition-transform">
+<div className="w-12 h-12 rounded-full bg-primary/80 backdrop-blur-sm flex items-center justify-center text-ink text-lg shadow-purple group-hover:scale-110 transition-transform">
                         ▶
                       </div>
-                    </div>
+</div>
                     {video.duration && (
-                      <div className="absolute bottom-2 left-2 bg-black/80 px-2 py-0.5 rounded text-[10px] text-white">
+                      <div className="absolute bottom-2 left-2 bg-black/80 px-2 py-0.5 rounded text-[10px] text-ink">
                         {video.duration}
                       </div>
                     )}
                   </div>
-
-                  <div className="p-4">
-                    <h3 className="font-bold text-white text-sm mb-1.5 line-clamp-1 group-hover:text-primary-300 transition-colors">
+<div className="p-4">
+<h3 className="font-bold text-ink text-sm mb-1.5 line-clamp-1 group-hover:text-primary transition-colors">
                       {video.title}
                     </h3>
                     {video.book && (
-                      <p className="text-xs text-primary-400 font-medium mb-2">
-                        📖 كتاب: {video.book.title}
+                      <p className="text-xs text-primary font-medium mb-2">
+<BookOpen className="inline w-4 h-4 align-[-2px]" strokeWidth={1.75} /> كتاب: {video.book.title}
                       </p>
                     )}
                     {video.description && (
-                      <p className="text-gray-400 text-xs line-clamp-2 leading-relaxed">
+                      <p className="text-ink-muted text-xs line-clamp-2 leading-relaxed">
                         {video.description}
                       </p>
                     )}
                   </div>
-                </Link>
+</Link>
               )
             })}
           </div>
         )}
       </div>
-    </MainLayout>
+</MainLayout>
   )
 }
