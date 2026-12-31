@@ -77,7 +77,6 @@ export default async function HomePage() {
 
   return (
     <MainLayout>
-      <div className="has-mobile-cta">
       <HeroSection startPrice={startPrice} />
 
       <BooksSection
@@ -140,7 +139,6 @@ export default async function HomePage() {
       )}
 
       <CTASection />
-      </div>
     </MainLayout>
   )
 }
