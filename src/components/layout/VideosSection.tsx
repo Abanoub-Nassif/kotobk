@@ -35,7 +35,7 @@ export default function VideosSection({ videos }: { videos: Video[] }) {
 
             return (
               <Link key={video.id} href={`/videos/${video.id}`} className="group block text-right">
-                <div className="relative aspect-video rounded-xl overflow-hidden bg-dark-50">
+                <div className="glass relative aspect-video rounded-xl overflow-hidden">
                   {thumbnail ? (
                     <Image
                       src={thumbnail}
