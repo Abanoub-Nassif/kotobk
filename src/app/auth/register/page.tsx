@@ -70,16 +70,16 @@ function RegisterForm() {
       <div className="text-center mb-8">
         <Link href="/" className="inline-flex items-center gap-2 mb-3">
           <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary to-primary-800 flex items-center justify-center shadow-purple">
-            <span className="text-white font-black text-2xl">ك</span>
+            <span className="text-ink font-black text-2xl">ك</span>
           </div>
         </Link>
-        <h1 className="text-2xl font-black text-white">انضم إلى مكتبة كتبك</h1>
-        <p className="text-gray-400 text-xs mt-1">أنشئ حسابك وابدأ رحلتك في عالم المعرفة</p>
+        <h1 className="text-2xl font-black text-ink">انضم إلى مكتبة كتبك</h1>
+        <p className="text-ink-muted text-xs mt-1">أنشئ حسابك وابدأ رحلتك في عالم المعرفة</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-xs font-semibold text-gray-300 mb-1.5">الاسم بالكامل</label>
+          <label className="block text-xs font-semibold text-ink-muted mb-1.5">الاسم بالكامل</label>
           <input
             type="text"
             value={name}
@@ -91,7 +91,7 @@ function RegisterForm() {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-gray-300 mb-1.5">البريد الإلكتروني</label>
+          <label className="block text-xs font-semibold text-ink-muted mb-1.5">البريد الإلكتروني</label>
           <input
             type="email"
             value={email}
@@ -103,7 +103,7 @@ function RegisterForm() {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-gray-300 mb-1.5">كلمة المرور</label>
+          <label className="block text-xs font-semibold text-ink-muted mb-1.5">كلمة المرور</label>
           <input
             type="password"
             value={password}
@@ -115,7 +115,7 @@ function RegisterForm() {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-gray-300 mb-1.5">تأكيد كلمة المرور</label>
+          <label className="block text-xs font-semibold text-ink-muted mb-1.5">تأكيد كلمة المرور</label>
           <input
             type="password"
             value={confirmPassword}
@@ -135,9 +135,9 @@ function RegisterForm() {
         </button>
       </form>
 
-      <div className="text-center mt-6 pt-6 border-t border-white/5 text-xs text-gray-400">
+      <div className="text-center mt-6 pt-6 border-t border-black/[0.06] text-xs text-ink-muted">
         لديك حساب بالفعل؟{' '}
-        <Link href={`/auth/login?callbackUrl=${encodeURIComponent(callbackUrl)}`} className="text-primary-300 font-bold hover:underline">
+        <Link href={`/auth/login?callbackUrl=${encodeURIComponent(callbackUrl)}`} className="text-primary font-bold hover:underline">
           تسجيل الدخول
         </Link>
       </div>
@@ -148,7 +148,7 @@ function RegisterForm() {
 export default function RegisterPage() {
   return (
     <div className="min-h-screen flex items-center justify-center p-4 bg-hero">
-      <Suspense fallback={<div className="text-white text-sm">جاري التحميل...</div>}>
+      <Suspense fallback={<div className="text-ink text-sm">جاري التحميل...</div>}>
         <RegisterForm />
       </Suspense>
     </div>
