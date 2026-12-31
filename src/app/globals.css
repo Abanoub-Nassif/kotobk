@@ -12,13 +12,13 @@
   --text-primary: #1C1C1E;
   --text-secondary: #5B6B80;
   --text-tertiary: #5B6B80;
-  --accent: #2E7CF6;
+  --accent: #1F6FE0;                /* أبيض عليه 4.76:1 */
   --accent-strong: #1D5FD0;
   --accent-soft: #EFF6FF;
   --border: rgba(9, 18, 30, 0.08);
-  --success: #2E9E6B;
-  --error: #D64545;
-  --danger: #D64545;
+  --success: #1F7A4D;               /* 5.32:1 على أبيض */
+  --error: #C93A3A;                 /* 5.06:1 على أبيض */
+  --danger: #C93A3A;
 
   --radius-sm: 8px;
   --radius-md: 12px;
