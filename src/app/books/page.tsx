@@ -1,7 +1,7 @@
 import { prisma } from '@/lib/prisma'
 import MainLayout from '@/components/layout/MainLayout'
 import BookCard from '@/components/books/BookCard'
-import SortSelect from '@/components/books/SortSelect'
+import BookSort from '@/components/books/BookSort'
 import Link from 'next/link'
 import { BookOpen } from 'lucide-react'
 
@@ -84,7 +84,7 @@ export default async function BooksPage({ searchParams }: BooksPageProps) {
         {/* شريط الأدوات: الترتيب + عدد النتائج */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <SortSelect value={sort || 'latest'} />
+            <BookSort value={sort || 'latest'} />
             <span className="text-ink2" style={{ fontSize: '13px' }}>
               {books.length} نتيجة
             </span>
