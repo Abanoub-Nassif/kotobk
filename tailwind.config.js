@@ -8,7 +8,16 @@ module.exports = {
   theme: {
     extend: {
       // ===== الباليت الواحدة (نفس قيم :root في globals.css — لازم يفضلوا متطابقين) =====
+      maxWidth: { container: '1200px' },
+      boxShadow: {
+        sm: '0 1px 2px rgba(16,24,40,0.06)',
+        md: '0 4px 12px -2px rgba(16,24,40,0.08), 0 1px 2px rgba(16,24,40,0.04)',
+        lg: '0 24px 48px -16px rgba(16,24,40,0.16)',
+      },
+      borderRadius: { sm: '8px', md: '12px', lg: '16px', xl: '24px' },
       colors: {
+        accent: { DEFAULT: '#2E7CF6', soft: '#EFF6FF', strong: '#1D5FD0' },
+        ink2: '#5B6B80',
         primary: {
           DEFAULT: '#2E7CF6',
           50: '#EFF6FF',
