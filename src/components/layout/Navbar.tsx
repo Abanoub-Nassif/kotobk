@@ -46,7 +46,7 @@ export default function Navbar() {
   return (
     <>
       <nav className={`fixed top-0 right-0 left-0 z-50 transition-colors duration-300 ${
-        isScrolled ? 'bg-dark/90 backdrop-blur-xl border-b border-white/10' : 'bg-transparent'
+        isScrolled ? 'bg-dark/90 backdrop-blur-xl border-b border-black/[0.08]' : 'bg-transparent'
       }`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="flex items-center justify-between h-16">
@@ -136,7 +136,7 @@ export default function Navbar() {
                   </button>
                   {isUserMenuOpen && (
                     <div className="absolute top-12 left-0 w-56 glass-dark rounded-xl p-2 shadow-purple-lg">
-                      <div className="px-3 py-2 border-b border-white/10 mb-1">
+                      <div className="px-3 py-2 border-b border-black/[0.08] mb-1">
                         <p className="text-ink font-semibold text-sm">{session.user?.name}</p>
                         <p className="text-ink-muted text-xs mt-0.5">{session.user?.email}</p>
                       </div>
@@ -186,7 +186,7 @@ export default function Navbar() {
 
       <div className={`mobile-menu ${isMobileOpen ? 'open' : ''} z-[70]`}>
         <div className="flex flex-col h-full">
-          <div className="flex items-center justify-between p-4 border-b border-white/10">
+          <div className="flex items-center justify-between p-4 border-b border-black/[0.08]">
             <Link href="/" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-2.5">
               <span className="w-8 h-8 rounded-[10px] bg-primary flex items-center justify-center">
                 <span className="text-[#14100A] font-bold">ك</span>
@@ -214,7 +214,7 @@ export default function Navbar() {
             ))}
           </div>
 
-          <div className="p-4 border-t border-white/10">
+          <div className="p-4 border-t border-black/[0.08]">
             {session ? (
               <div className="space-y-1">
                 <Link href="/library" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 py-3 text-ink-muted hover:text-ink text-sm">
