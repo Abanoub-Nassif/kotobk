@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import ImageWithFallback from '@/components/ImageWithFallback'
-import { ArrowLeft, Ghost, Search, Fingerprint, Swords, ScrollText, Rocket, BookOpen, Lightbulb, GraduationCap, Globe, Library } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
+import { categoryIcon } from '@/components/CategoryIcon'
 
 interface Category {
   id: string
@@ -9,12 +10,6 @@ interface Category {
   image: string | null
   icon: string | null
   _count: { books: number }
-}
-
-const categoryIcons: Record<string, any> = {
-  'horror': Ghost, 'mystery': Search, 'detective': Fingerprint, 'adventure': Swords,
-  'history': ScrollText, 'sci-fi': Rocket, 'novels': BookOpen, 'self-help': Lightbulb,
-  'education': GraduationCap, 'culture': Globe, 'default': Library,
 }
 
 export default function CategoriesSection({ categories }: { categories: Category[] }) {
@@ -39,7 +34,7 @@ export default function CategoriesSection({ categories }: { categories: Category
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-8">
             {categories.map((cat) => {
-              const Icon = categoryIcons[cat.icon || ''] || categoryIcons['default']
+              const Icon = categoryIcon(cat.icon, cat.slug)
               return (
                 <Link key={cat.id} href={`/categories/${cat.slug}`} className="group block text-right">
                   <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-dark-50">
