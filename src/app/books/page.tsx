@@ -1,6 +1,7 @@
 import { prisma } from '@/lib/prisma'
 import MainLayout from '@/components/layout/MainLayout'
 import BookCard from '@/components/books/BookCard'
+import SortSelect from '@/components/books/SortSelect'
 import Link from 'next/link'
 import { BookOpen, Gem, Gift, Star } from 'lucide-react'
 
@@ -80,32 +81,20 @@ export default async function BooksPage({ searchParams }: BooksPageProps) {
           </p>
 </div>
 
-        {/* Filters Bar */}
-        <div className="glass p-4 rounded-2xl border border-black/[0.06] mb-8 flex flex-wrap items-center justify-between gap-4">
-
-          {/* Sort Selection & Category dropdown */}
-          <div className="flex flex-wrap items-center gap-3">
-<form method="GET" action="/books" className="flex items-center gap-2">
-              {filter && <input type="hidden" name="filter" value={filter} />}
-              {category && <input type="hidden" name="category" value={category} />}
-
-              <select
-                name="sort"
-                defaultValue={sort || 'latest'}
-                className="h-10 bg-white/70 border border-black/10 rounded-xl px-3 text-[13px] text-ink focus:outline-none focus:border-primary/40"
-              >
-<option value="latest">الأحدث إضافة</option>
-<option value="mostRead">الأكثر قراءة</option>
-<option value="bestSeller">الأكثر مبيعاً</option>
-<option value="priceAsc">السعر: من الأقل للأعلى</option>
-<option value="priceDesc">السعر: من الأعلى للأقل</option>
-</select>
-<button type="submit" className="h-10 px-4 bg-primary/10 text-primary border border-primary/25 rounded-xl text-[13px] font-semibold hover:bg-primary/15">
-                ترتيب
-              </button>
-</form>
-</div>
-</div>
+        {/* شريط الأدوات: الترتيب + عدد النتائج */}
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <SortSelect value={sort || 'latest'} />
+            <span className="text-ink2" style={{ fontSize: '13px' }}>
+              {books.length} نتيجة
+            </span>
+          </div>
+          {(filter || category || q) && (
+            <Link href="/books" className="text-[13px] font-semibold text-accent-strong hover:underline">
+              مسح الفلاتر
+            </Link>
+          )}
+        </div>
 
         {/* Categories Bar */}
         {categories.length > 0 && (
