@@ -10,17 +10,17 @@ module.exports = {
       // ===== الباليت الواحدة (نفس قيم :root في globals.css — لازم يفضلوا متطابقين) =====
       colors: {
         primary: {
-          DEFAULT: '#8D55DE',
-          50: '#F6F2FE',
-          100: '#EDE4FC',
-          200: '#DCCBFA',
-          300: '#C4A6F4',
-          400: '#A97DEA',
-          500: '#8D55DE',
-          600: '#7C47CD',
-          700: '#6F3DC0',
-          800: '#5B31A0',
-          900: '#40226F',
+          DEFAULT: '#2E7CF6',
+          50: '#EFF6FF',
+          100: '#DBEAFE',
+          200: '#BFDBFE',
+          300: '#93C5FD',
+          400: '#4E93FF',
+          500: '#2E7CF6',
+          600: '#2E6FE0',
+          700: '#1D5FD0',
+          800: '#1E40AF',
+          900: '#1E3A8A',
         },
         dark: {
           DEFAULT: '#FFFFFF',
@@ -36,9 +36,9 @@ module.exports = {
           faint: '#8A97A6',
         },
         gold: {
-          DEFAULT: '#8D55DE',
-          light: '#A97DEA',
-          dark: '#6F3DC0',
+          DEFAULT: '#2E7CF6',
+          light: '#4E93FF',
+          dark: '#1D5FD0',
         },
       },
       fontFamily: {
