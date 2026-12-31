@@ -1,25 +1,50 @@
-import { Ghost, Search, Fingerprint, Swords, ScrollText, Rocket, BookOpen, Lightbulb, GraduationCap, Globe, Library, Film, Landmark, Feather, Compass } from 'lucide-react'
+import {
+  Ghost, Search, Fingerprint, Swords, ScrollText, Rocket, BookOpen,
+  Lightbulb, GraduationCap, Globe, Library, Film, Landmark, Feather, Compass,
+} from 'lucide-react'
+import type { ComponentType } from 'react'
 
-// الأيقونات جاية من الداتا كإيموجي أو كمفتاح — بنحوّلها لأيقونة من المكتبة
-const byEmoji: Record<string, any> = {
-  '': Ghost, '': Search, '': Search, '': Fingerprint, '': Fingerprint,
-  '': Swords, '': Swords, '': ScrollText, '': Rocket, '': BookOpen,
-  '': BookOpen, '': Lightbulb, '': GraduationCap, '': Globe, '': Globe,
-  '': Film, '': Landmark, '': Landmark, '': Feather, '': Feather,
-  '': Compass, '': Library, '': Library,
-}
+type IconType = ComponentType<{ className?: string; strokeWidth?: number }>
 
-const byKey: Record<string, any> = {
-  horror: Ghost, mystery: Search, detective: Fingerprint, adventure: Swords,
-  history: ScrollText, 'sci-fi': Rocket, novels: BookOpen, 'self-help': Lightbulb,
-  education: GraduationCap, culture: Globe, default: Library,
+// التصنيفات بتيجي من الداتا بالاسم أو الـ slug — بنطابق كلمات مفتاحية
+const byKey: Record<string, IconType> = {
+  horror: Ghost,
+  رعب: Ghost,
+  mystery: Search,
+  غموض: Search,
+  detective: Fingerprint,
+  بوليسي: Fingerprint,
+  adventure: Swords,
+  مغامرات: Swords,
+  history: ScrollText,
+  تاريخ: ScrollText,
+  'sci-fi': Rocket,
+  sci: Rocket,
+  خيال: Rocket,
+  novels: BookOpen,
+  روايات: BookOpen,
+  'self-help': Lightbulb,
+  تطوير: Lightbulb,
+  education: GraduationCap,
+  تعليم: GraduationCap,
+  culture: Globe,
+  ثقافة: Globe,
+  poetry: Feather,
+  شعر: Feather,
+  philosophy: Compass,
+  فلسفة: Compass,
+  art: Film,
+  فن: Film,
+  religion: Landmark,
+  دين: Landmark,
+  default: Library,
 }
 
 export function categoryIcon(icon?: string | null, slug?: string | null) {
-  if (icon && byEmoji[icon]) return byEmoji[icon]
-  if (icon && byKey[icon]) return byKey[icon]
-  if (slug && byKey[slug]) return byKey[slug]
-  return Library
+  const needle = (slug || icon || '').toLowerCase().trim()
+  if (needle && byKey[needle]) return byKey[needle]
+  const hit = Object.keys(byKey).find((k) => k !== 'default' && needle.includes(k))
+  return hit ? byKey[hit] : Library
 }
 
 export default categoryIcon
