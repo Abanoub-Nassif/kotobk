@@ -17,12 +17,12 @@ export const metadata: Metadata = {
 
 // قيم الباليت (مطابقة لـ :root في globals.css)
 const palette = {
-  canvas: '#FFFFFF',
-  textPrimary: '#1D1D1F',
-  surface: '#F3F9FE',
-  border: 'rgba(16,38,58,0.12)',
-  success: '#2F9E63',
-  error: '#D64545',
+  canvas: '#0A0A0F',
+  textPrimary: '#F4F1FF',
+  surface: '#14131F',
+  border: 'rgba(255,255,255,0.10)',
+  success: '#2FBF71',
+  error: '#FF5A5F',
 }
 
 export const viewport: Viewport = {
@@ -55,7 +55,7 @@ export default function RootLayout({
             position="top-center"
             toastOptions={{
               style: {
-                background: palette.canvas,
+                background: palette.surface,
                 color: palette.textPrimary,
                 border: `1px solid ${palette.border}`,
                 borderRadius: '10px',
