@@ -9,8 +9,8 @@
   --bg-alt: #F5F5F7;
   --surface: rgba(255, 255, 255, 0.72);
   --text: #1D1D1F;
-  --muted: #6E6E73;
-  --faint: #8E8E93;
+  --muted: #55555A;
+  --faint: #6E6E73;
   --line: rgba(0, 0, 0, 0.08);
   --line-strong: rgba(0, 0, 0, 0.14);
   --accent: #007AFF;
@@ -63,46 +63,47 @@ body {
 
 /* ---------- جلاس حقيقي هادي ---------- */
 .glass,
-.glass-solid,
-.glass-nav {
-  background: rgba(12, 12, 14, 0.42);
-  backdrop-filter: blur(26px) saturate(180%);
-  -webkit-backdrop-filter: blur(26px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+.glass-solid {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07), inset 0 0 0 1px rgba(0, 0, 0, 0.035);
 }
 
-.glass-solid { background: rgba(12, 12, 14, 0.55); }
+.glass-solid { background: rgba(255, 255, 255, 0.74); }
 
-.glass-nav { background: rgba(12, 12, 14, 0.42); }
+.footer-glass {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-top: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+.glass-nav {
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
 
 /* النص جوه الجلاس الغامق يبقى فاتح */
-.glass .text-ink,
-.glass-solid .text-ink,
 .glass-nav .text-ink,
-.glass .text-white,
-.glass-solid .text-white,
 .glass-nav .text-white { color: #F5F5F7 !important; }
 
-.glass .text-ink-muted,
-.glass-solid .text-ink-muted,
-.glass-nav .text-ink-muted { color: rgba(245, 245, 247, 0.72) !important; }
+.glass-nav .text-ink-muted { color: rgba(245, 245, 247, 0.74) !important; }
 
-.glass .text-ink-faint,
-.glass-solid .text-ink-faint,
-.glass-nav .text-ink-faint { color: rgba(245, 245, 247, 0.55) !important; }
+.glass-nav .text-ink-faint { color: rgba(245, 245, 247, 0.58) !important; }
 
-.glass .hover\:text-ink:hover,
-.glass-nav .hover\:text-ink:hover { color: #FFFFFF; }
+.glass-nav .hover\:text-ink:hover { color: #FFFFFF !important; }
 
-.glass .input-dark,
 .glass-nav .input-dark {
   background: rgba(255, 255, 255, 0.12);
   border-color: rgba(255, 255, 255, 0.22);
   color: #F5F5F7;
 }
 
-.glass .input-dark::placeholder,
 .glass-nav .input-dark::placeholder { color: rgba(245, 245, 247, 0.55); }
 
 .glass .badge-paid, .glass .badge-featured, .glass .badge-free,
@@ -232,8 +233,8 @@ body {
   animation: shimmer 2s linear infinite;
 }
 
-.star-filled { color: #FF9500; }
-.star-empty { color: #D1D1D6; }
+.star-filled { color: #1D1D1F; }
+.star-empty { color: #C7C7CC; }
 
 /* ---------- حالات نص فقط، بدون كبسولة ---------- */
 .badge-free, .badge-paid, .badge-featured {
@@ -248,9 +249,9 @@ body {
   color: var(--muted);
 }
 
-.badge-free { color: #34A853; }
+.badge-free { color: var(--text); }
 .badge-paid { color: var(--text); }
-.badge-featured { color: var(--accent); }
+.badge-featured { color: var(--text); }
 
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(14px); }
@@ -313,5 +314,5 @@ body {
 
 .mobile-menu.open { transform: translateX(0); }
 
-.toast-success { background: #FFFFFF; border: 1px solid #34A853; color: #1D1D1F; }
-.toast-error { background: #FFFFFF; border: 1px solid #FF3B30; color: #1D1D1F; }
+.toast-success { background: #FFFFFF; border: 1px solid rgba(0,0,0,0.12); color: #1D1D1F; }
+.toast-error { background: #FFFFFF; border: 1px solid rgba(0,0,0,0.12); color: #1D1D1F; }
