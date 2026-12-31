@@ -75,7 +75,7 @@ export default function Footer() {
   ]
 
   return (
-    <footer className="border-t border-white/10 mt-20">
+    <footer className="border-t border-black/[0.08] mt-20">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 text-right">
 
@@ -124,7 +124,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="border-t border-white/10 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="border-t border-black/[0.08] mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-ink-faint text-xs">
             © {new Date().getFullYear()} {settings.siteName || 'كتبك | KOTOBK'}. جميع الحقوق محفوظة.
           </p>
