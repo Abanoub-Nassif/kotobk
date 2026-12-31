@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import toast from 'react-hot-toast'
 import StorageUploadButton from '@/components/StorageUploadButton'
+import { Pencil, Trash2 } from 'lucide-react'
 
 interface Category {
   id: string
@@ -21,7 +22,7 @@ export default function CategoryManager({ initialCategories }: { initialCategori
   const [categories, setCategories] = useState(initialCategories)
   const [name, setName] = useState('')
   const [description, setDescription] = useState('')
-  const [icon, setIcon] = useState('📚')
+  const [icon, setIcon] = useState('')
   const [order, setOrder] = useState(0)
   const [imageUrl, setImageUrl] = useState('')
   const [loading, setLoading] = useState(false)
@@ -50,7 +51,7 @@ export default function CategoryManager({ initialCategories }: { initialCategori
         toast.success(editingId ? 'تم تحديث التصنيف' : 'تم إضافة التصنيف')
         setName('')
         setDescription('')
-        setIcon('📚')
+        setIcon('')
         setOrder(0)
         setImageUrl('')
         setEditingId(null)
@@ -69,7 +70,7 @@ export default function CategoryManager({ initialCategories }: { initialCategori
     setEditingId(cat.id)
     setName(cat.name)
     setDescription(cat.description || '')
-    setIcon(cat.icon || '📚')
+    setIcon(cat.icon || '')
     setOrder(cat.order)
     setImageUrl(cat.image || '')
   }
@@ -91,14 +92,13 @@ export default function CategoryManager({ initialCategories }: { initialCategori
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
       {/* Form */}
-      <form onSubmit={handleSubmit} className="glass p-6 rounded-3xl border border-white/5 space-y-4 h-fit">
-        <h2 className="text-sm font-bold text-white mb-2">
+      <form onSubmit={handleSubmit} className="glass p-6 rounded-3xl border border-black/[0.06] space-y-4 h-fit">
+<h2 className="text-sm font-bold text-ink mb-2">
           {editingId ? 'تعديل التصنيف' : 'إضافة تصنيف جديد'}
         </h2>
-
-        <div>
-          <label className="block text-xs font-semibold text-gray-300 mb-1">اسم التصنيف *</label>
-          <input
+<div>
+<label className="block text-xs font-semibold text-ink-muted mb-1">اسم التصنيف *</label>
+<input
             type="text"
             value={name}
             onChange={e => setName(e.target.value)}
@@ -106,46 +106,41 @@ export default function CategoryManager({ initialCategories }: { initialCategori
             className="input-dark text-xs w-full"
             placeholder="مثال: رعب، خيال علمي..."
           />
-        </div>
-
-        <div>
-          <label className="block text-xs font-semibold text-gray-300 mb-1">الأيقونة (رمز تعبيري)</label>
-          <input
+</div>
+<div>
+<label className="block text-xs font-semibold text-ink-muted mb-1">الأيقونة (رمز تعبيري)</label>
+<input
             type="text"
             value={icon}
             onChange={e => setIcon(e.target.value)}
             className="input-dark text-xs w-full"
-            placeholder="مثال: 👻، 🚀، 🔍"
+            placeholder="مثال: ، ، "
           />
-        </div>
-
-        <div>
-          <label className="block text-xs font-semibold text-gray-300 mb-1">ترتيب الظهور</label>
-          <input
+</div>
+<div>
+<label className="block text-xs font-semibold text-ink-muted mb-1">ترتيب الظهور</label>
+<input
             type="number"
             value={order}
             onChange={e => setOrder(parseInt(e.target.value) || 0)}
             className="input-dark text-xs w-full"
           />
-        </div>
-
-        <div>
-          <label className="block text-xs font-semibold text-gray-300 mb-1">الوصف</label>
-          <textarea
+</div>
+<div>
+<label className="block text-xs font-semibold text-ink-muted mb-1">الوصف</label>
+<textarea
             value={description}
             onChange={e => setDescription(e.target.value)}
             rows={2}
             className="input-dark text-xs w-full"
             placeholder="وصف مختصر للكتب في هذا التصنيف..."
           />
-        </div>
-
-        <div>
-          <label className="block text-xs font-semibold text-gray-300 mb-1">صورة التصنيف</label>
-          <StorageUploadButton purpose="category" onUploadComplete={setImageUrl} label="رفع صورة التصنيف" />
-        </div>
-
-        <div className="flex gap-2 pt-2">
+</div>
+<div>
+<label className="block text-xs font-semibold text-ink-muted mb-1">صورة التصنيف</label>
+<StorageUploadButton purpose="category" onUploadComplete={setImageUrl} label="رفع صورة التصنيف" />
+</div>
+<div className="flex gap-2 pt-2">
           {editingId && (
             <button
               type="button"
@@ -162,49 +157,48 @@ export default function CategoryManager({ initialCategories }: { initialCategori
           >
             {loading ? 'جاري الحفظ...' : editingId ? 'تحديث التصنيف' : 'إضافة التصنيف'}
           </button>
-        </div>
-      </form>
+</div>
+</form>
 
       {/* List */}
       <div className="lg:col-span-2 space-y-3">
         {categories.length === 0 ? (
-          <div className="glass p-12 rounded-3xl border border-white/5 text-center text-xs text-gray-400">
+          <div className="glass p-12 rounded-3xl border border-black/[0.06] text-center text-xs text-ink-muted">
             لا توجد تصنيفات بعد. أضف أول تصنيف من النموذج.
           </div>
         ) : (
           categories.map(cat => (
             <div
               key={cat.id}
-              className="glass p-4 rounded-2xl border border-white/5 flex items-center justify-between gap-4"
+              className="glass p-4 rounded-2xl border border-black/[0.06] flex items-center justify-between gap-4"
             >
-              <div className="flex items-center gap-3">
-                <span className="text-2xl">{cat.icon || '📂'}</span>
-                <div>
-                  <h3 className="font-bold text-white text-xs">{cat.name}</h3>
-                  <span className="text-[11px] text-gray-500">
+<div className="flex items-center gap-3">
+<span className="text-2xl">{cat.icon || ''}</span>
+<div>
+<h3 className="font-bold text-ink text-xs">{cat.name}</h3>
+<span className="text-[11px] text-ink-faint">
                     الترتيب: {cat.order} | الكتب: {cat._count?.books || 0}
                   </span>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <button
+</div>
+</div>
+<div className="flex items-center gap-2">
+<button
                   onClick={() => handleEdit(cat)}
-                  className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-primary-300 text-xs"
+                  className="p-1.5 rounded-lg bg-black/[0.04] hover:bg-black/[0.06] text-primary text-xs"
                 >
-                  ✏️
-                </button>
-                <button
+<Pencil className="w-8 h-8" strokeWidth={1.5} />
+</button>
+<button
                   onClick={() => handleDelete(cat.id)}
                   className="p-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs"
                 >
-                  🗑️
-                </button>
-              </div>
-            </div>
+<Trash2 className="w-8 h-8" strokeWidth={1.5} />
+</button>
+</div>
+</div>
           ))
         )}
       </div>
-    </div>
+</div>
   )
 }
