@@ -25,6 +25,12 @@ html { direction: rtl; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; 
 body {
   font-family: 'Cairo', system-ui, sans-serif;
   background-color: var(--bg);
+  background-image:
+    radial-gradient(1100px 620px at 88% -8%, rgba(0, 122, 255, 0.13), transparent 62%),
+    radial-gradient(900px 520px at 8% 6%, rgba(88, 86, 214, 0.10), transparent 60%),
+    radial-gradient(1000px 700px at 50% 108%, rgba(0, 122, 255, 0.09), transparent 62%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
   color: var(--text);
   min-height: 100vh;
   overflow-x: hidden;
@@ -56,21 +62,51 @@ body {
 ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 3px; }
 
 /* ---------- جلاس حقيقي هادي ---------- */
-.glass {
-  background: var(--surface);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid var(--line);
-  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+.glass,
+.glass-solid,
+.glass-nav {
+  background: rgba(12, 12, 14, 0.42);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.10);
 }
 
-.glass-dark {
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid var(--line);
-  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+.glass-solid { background: rgba(12, 12, 14, 0.55); }
+
+.glass-nav { background: rgba(12, 12, 14, 0.42); }
+
+/* النص جوه الجلاس الغامق يبقى فاتح */
+.glass .text-ink,
+.glass-solid .text-ink,
+.glass-nav .text-ink,
+.glass .text-white,
+.glass-solid .text-white,
+.glass-nav .text-white { color: #F5F5F7; }
+
+.glass .text-ink-muted,
+.glass-solid .text-ink-muted,
+.glass-nav .text-ink-muted { color: rgba(245, 245, 247, 0.72); }
+
+.glass .text-ink-faint,
+.glass-solid .text-ink-faint,
+.glass-nav .text-ink-faint { color: rgba(245, 245, 247, 0.55); }
+
+.glass .hover\:text-ink:hover,
+.glass-nav .hover\:text-ink:hover { color: #FFFFFF; }
+
+.glass .input-dark,
+.glass-nav .input-dark {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #F5F5F7;
 }
+
+.glass .input-dark::placeholder,
+.glass-nav .input-dark::placeholder { color: rgba(245, 245, 247, 0.55); }
+
+.glass .badge-paid, .glass .badge-featured, .glass .badge-free,
+.glass-nav .badge-paid { color: #F5F5F7; }
 
 .purple-glow { box-shadow: none; }
 .purple-glow-lg { box-shadow: none; }
@@ -88,8 +124,8 @@ body {
 .book-card:hover .book-overlay { opacity: 1; }
 .book-overlay { opacity: 0; transition: opacity 0.3s ease; }
 
-.bg-hero { background: var(--bg-alt); }
-.bg-section { background: var(--bg); }
+.bg-hero { background: transparent; }
+.bg-section { background: transparent; }
 
 /* ---------- الأزرار ---------- */
 .btn-primary {
@@ -235,10 +271,11 @@ body {
   z-index: 40;
   padding: 0.75rem 1rem;
   padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-top: 1px solid var(--line);
+  background: rgba(12, 12, 14, 0.5);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 -10px 30px rgba(0,0,0,0.12);
 }
 
 @media (min-width: 768px) { .mobile-cta { display: none; } }
@@ -265,10 +302,10 @@ body {
   right: 0;
   height: 100vh;
   width: 280px;
-  background: rgba(255,255,255,0.94);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border-left: 1px solid var(--line);
+  background: rgba(12,12,14,0.62);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border-left: 1px solid rgba(255,255,255,0.14);
   z-index: 1000;
   transform: translateX(100%);
   transition: transform 0.3s ease;
