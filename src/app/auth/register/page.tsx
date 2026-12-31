@@ -9,7 +9,9 @@ import toast from 'react-hot-toast'
 function RegisterForm() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const callbackUrl = searchParams.get('callbackUrl') || '/'
+  const rawCallback = searchParams.get('callbackUrl') || '/'
+  // مسارات داخلية بس — يمنع open redirect لأي دومين خارجي
+  const callbackUrl = rawCallback.startsWith('/') && !rawCallback.startsWith('//') ? rawCallback : '/'
 
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
