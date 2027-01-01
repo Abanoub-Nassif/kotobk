@@ -48,7 +48,14 @@ export default function PDFViewer({
           'pdfjs-dist/build/pdf.worker.min.js',
           import.meta.url
         ).toString()
-        const doc = await pdfjs.getDocument({ url: fileUrl, withCredentials: true }).promise
+        const doc = await pdfjs.getDocument({
+          url: fileUrl,
+          withCredentials: true,
+          // من غير ملفات الـCMap والخطوط القياسية، pdf.js بيرسم العربي بحروف مقلوبة
+          cMapUrl: `https://cdn.jsdelivr.net/npm/pdfjs-dist@${pdfjs.version}/cmaps/`,
+          cMapPacked: true,
+          standardFontDataUrl: `https://cdn.jsdelivr.net/npm/pdfjs-dist@${pdfjs.version}/standard_fonts/`,
+        }).promise
         if (cancelled) {
           doc.destroy?.()
           return
