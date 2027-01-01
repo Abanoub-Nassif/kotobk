@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { ArrowLeft, Download, Maximize2, Minimize2, ExternalLink } from 'lucide-react'
 
@@ -27,7 +27,79 @@ export default function PDFViewer({
   const [isFullScreen, setIsFullScreen] = useState(false)
   const [jumpPage, setJumpPage] = useState(String(initialPage))
   const [savingProgress, setSavingProgress] = useState(false)
+  const fileUrl = `/api/books/${bookId}/file`
   const isImage = pdfUrl.endsWith('#image') || /\.(avif|gif|jpe?g|png|webp|bmp)(?:$|[?#])/i.test(pdfUrl)
+
+  // عارض PDF مبني على pdf.js: بيرندر الصفحة على canvas، فبيشتغل على الموبايل كمان
+  // (كروم أندرويد مش بيعرض PDF جوه iframe أصلًا)
+  const canvasRef = useRef<HTMLCanvasElement | null>(null)
+  const docRef = useRef<any>(null)
+  const [numPages, setNumPages] = useState(totalPages)
+  const [pdfLoading, setPdfLoading] = useState(!isImage)
+  const [pdfError, setPdfError] = useState(false)
+
+  useEffect(() => {
+    if (isImage) return
+    let cancelled = false
+    ;(async () => {
+      try {
+        const pdfjs: any = await import('pdfjs-dist/build/pdf')
+        pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+          'pdfjs-dist/build/pdf.worker.min.js',
+          import.meta.url
+        ).toString()
+        const doc = await pdfjs.getDocument({ url: fileUrl, withCredentials: true }).promise
+        if (cancelled) {
+          doc.destroy?.()
+          return
+        }
+        docRef.current = doc
+        setNumPages(doc.numPages || totalPages)
+        setPdfLoading(false)
+      } catch {
+        if (!cancelled) {
+          setPdfError(true)
+          setPdfLoading(false)
+        }
+      }
+    })()
+    return () => {
+      cancelled = true
+      docRef.current?.destroy?.()
+      docRef.current = null
+    }
+  }, [fileUrl, isImage, totalPages])
+
+  useEffect(() => {
+    if (isImage || pdfLoading || pdfError) return
+    const doc = docRef.current
+    const canvas = canvasRef.current
+    if (!doc || !canvas) return
+    let cancelled = false
+    ;(async () => {
+      try {
+        const pageNumber = Math.min(Math.max(currentPage, 1), doc.numPages)
+        const page = await doc.getPage(pageNumber)
+        if (cancelled) return
+        const parentWidth = canvas.parentElement?.clientWidth || 900
+        const base = page.getViewport({ scale: 1 })
+        const fit = Math.min(2, Math.max(0.4, (parentWidth - 8) / base.width))
+        const ratio = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1
+        const viewport = page.getViewport({ scale: fit * ratio })
+        canvas.width = Math.floor(viewport.width)
+        canvas.height = Math.floor(viewport.height)
+        canvas.style.width = `${Math.floor(viewport.width / ratio)}px`
+        canvas.style.height = `${Math.floor(viewport.height / ratio)}px`
+        await page.render({
+          canvasContext: canvas.getContext('2d') as CanvasRenderingContext2D,
+          viewport,
+        }).promise
+      } catch {
+        if (!cancelled) setPdfError(true)
+      }
+    })()
+    return () => { cancelled = true }
+  }, [currentPage, pdfLoading, pdfError, isImage])
 
   // Save reading progress on unmount or page change
   useEffect(() => {
@@ -57,7 +129,7 @@ export default function PDFViewer({
   }
 
   const handleNextPage = () => {
-    setCurrentPage(prev => prev + 1)
+    setCurrentPage(prev => (numPages ? Math.min(prev + 1, numPages) : prev + 1))
     setJumpPage(String(currentPage + 1))
   }
 
@@ -78,7 +150,6 @@ export default function PDFViewer({
   }
 
   // Construct PDF URL with parameters for native embedding viewer
-  const fileUrl = `/api/books/${bookId}/file`
   const viewerUrl = `${fileUrl}#page=${currentPage}`
 
   return (
@@ -174,7 +245,32 @@ export default function PDFViewer({
           <img src={fileUrl} alt={title} className="max-h-[85vh] max-w-full object-contain" />
         ) : (
           <>
-            <iframe src={viewerUrl} className="w-full h-full min-h-[75vh] border-0" title={title} />
+            {pdfLoading && (
+              <div className="flex flex-col items-center gap-3 text-ink-muted">
+                <span className="h-8 w-8 animate-spin rounded-full border-2 border-black/10" style={{ borderTopColor: 'var(--accent)' }} />
+                <span style={{ fontSize: '13px' }}>جاري تحميل الصفحة...</span>
+              </div>
+            )}
+
+            {pdfError && (
+              <div className="flex flex-col items-center gap-3 px-6 text-center">
+                <span className="text-ink" style={{ fontSize: '15px', fontWeight: 600 }}>
+                  تعذر عرض الملف داخل الصفحة
+                </span>
+                <a href={fileUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                  افتح الملف في تاب جديد
+                </a>
+              </div>
+            )}
+
+            {!pdfError && (
+              <canvas
+                ref={canvasRef}
+                className={`mx-auto block max-w-full rounded-md bg-white shadow-sm ${pdfLoading ? 'hidden' : ''}`}
+                aria-label={`صفحة ${currentPage} من ${title}`}
+              />
+            )}
+
             <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-lg border border-white/15 bg-[rgba(9,18,30,0.72)] px-3 py-2 text-[12px] text-white backdrop-blur-sm">
               لو الملف مش ظاهر،{' '}
               <a href={fileUrl} target="_blank" rel="noopener noreferrer" className="font-bold underline">
