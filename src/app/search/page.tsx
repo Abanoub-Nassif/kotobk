@@ -66,7 +66,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
 <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
 
         {/* Search Input Box */}
-        <div className="glass p-6 sm:p-10 rounded-3xl border border-primary/20 shadow-purple mb-10">
+        <div className="mb-10 rounded-xl border bg-white p-6 sm:p-10" style={{ borderColor: 'var(--border)', boxShadow: 'var(--shadow-sm)' }}>
 <h1 className="text-2xl sm:text-3xl font-black text-ink mb-4 text-center">
             البحث في مكتبة كتبك <Search className="inline w-4 h-4 align-[-2px]" strokeWidth={1.75} />
 </h1>
@@ -76,7 +76,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
               name="q"
               defaultValue={q}
               placeholder="ابحث باسم الكتاب، المؤلف، أو كلمة في الوصف..."
-              className="input-dark text-sm flex-1"
+              className="input-dark flex-1" style={{ height: '56px', borderRadius: '12px', fontSize: '15px' }}
             />
 <button type="submit" className="btn-primary px-6 py-3 rounded-xl font-bold text-xs whitespace-nowrap">
               بحث
