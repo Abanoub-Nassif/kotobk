@@ -13,11 +13,14 @@ interface BooksPageProps {
     filter?: string // free | paid | featured
     sort?: string // latest | mostRead | bestSeller | priceAsc | priceDesc
     q?: string
+    page?: string
   }
 }
 
 export default async function BooksPage({ searchParams }: BooksPageProps) {
   const { category, filter, sort, q } = searchParams
+  const PER_PAGE = 24
+  const page = Math.max(1, Number(searchParams.page || '1') || 1)
 
   const where: any = { isPublished: true }
 
@@ -52,10 +55,12 @@ export default async function BooksPage({ searchParams }: BooksPageProps) {
     orderBy = { price: 'desc' }
   }
 
-  const [books, categories] = await Promise.all([
+  const [books, categories, totalBooks] = await Promise.all([
     prisma.book.findMany({
       where,
       orderBy,
+      skip: (page - 1) * PER_PAGE,
+      take: PER_PAGE,
       include: {
         category: true,
         reviews: { select: { rating: true } },
@@ -65,7 +70,20 @@ export default async function BooksPage({ searchParams }: BooksPageProps) {
       where: { isActive: true },
       orderBy: { order: 'asc' },
     }),
+    prisma.book.count({ where }),
   ])
+
+  const totalPages = Math.max(1, Math.ceil(totalBooks / PER_PAGE))
+  const pageHref = (n: number) => {
+    const params = new URLSearchParams()
+    if (category) params.set('category', category)
+    if (filter) params.set('filter', filter)
+    if (sort) params.set('sort', sort)
+    if (q) params.set('q', q)
+    if (n > 1) params.set('page', String(n))
+    const qs = params.toString()
+    return qs ? `/books?${qs}` : '/books'
+  }
 
   return (
     <MainLayout>
@@ -86,7 +104,7 @@ export default async function BooksPage({ searchParams }: BooksPageProps) {
           <div className="flex items-center gap-3">
             <BookSort value={sort || 'latest'} />
             <span className="text-ink2" style={{ fontSize: '13px' }}>
-              {books.length} نتيجة
+              {totalBooks} نتيجة
             </span>
           </div>
           {(filter || category || q) && (
@@ -142,6 +160,30 @@ export default async function BooksPage({ searchParams }: BooksPageProps) {
               <BookCard key={book.id} book={book} />
             ))}
           </div>
+        )}
+
+        {totalPages > 1 && (
+          <nav className="mt-10 flex items-center justify-center gap-2">
+            {Array.from({ length: totalPages }).map((_, i) => {
+              const n = i + 1
+              const active = n === page
+              return (
+                <Link
+                  key={n}
+                  href={pageHref(n)}
+                  className="inline-flex h-10 min-w-10 items-center justify-center rounded-md border px-3 font-semibold transition-colors"
+                  style={{
+                    fontSize: '14px',
+                    borderColor: active ? 'var(--accent)' : 'var(--border)',
+                    background: active ? 'var(--accent)' : '#FFFFFF',
+                    color: active ? '#FFFFFF' : 'var(--text-secondary)',
+                  }}
+                >
+                  {n}
+                </Link>
+              )
+            })}
+          </nav>
         )}
       </div>
 </MainLayout>
