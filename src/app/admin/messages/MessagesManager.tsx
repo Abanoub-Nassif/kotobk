@@ -143,7 +143,7 @@ export default function MessagesManager({ initialMessages }: { initialMessages: 
 </div>
 <div className="flex items-center gap-2">
                   {msg.reply && (
-                    <span className="text-[10px] text-emerald-400">
+                    <span className="text-[11px] font-semibold" style={{ color: 'var(--success)' }}>
                       تم الرد <Check className="inline w-4 h-4 align-[-2px]" strokeWidth={1.75} />
 </span>
                   )}
@@ -151,7 +151,7 @@ export default function MessagesManager({ initialMessages }: { initialMessages: 
 </div>
 </div>
 <p className="text-primary font-medium text-xs mb-1 line-clamp-1">{msg.subject}</p>
-<p className="text-ink-muted text-[11px] line-clamp-2">{msg.message}</p>
+<p className="text-ink2 line-clamp-2" style={{ fontSize: '12px', lineHeight: 1.6 }}>{msg.message}</p>
 </div>
           ))
         )}
@@ -181,7 +181,7 @@ export default function MessagesManager({ initialMessages }: { initialMessages: 
                 </button>
 <button
                   onClick={() => handleDelete(selectedMessage.id)}
-                  className="p-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs transition-colors"
+                  className="rounded-lg border p-2 text-xs transition-colors" style={{ color: 'var(--danger)', borderColor: 'var(--border)' }}
                   title="حذف الرسالة"
                 >
 <Trash2 className="w-8 h-8" strokeWidth={1.5} />
@@ -192,23 +192,23 @@ export default function MessagesManager({ initialMessages }: { initialMessages: 
             {/* User message */}
             <div>
 <span className="text-xs text-ink-muted font-semibold block mb-2">رسالة المستخدم:</span>
-<div className="text-sm text-gray-200 whitespace-pre-wrap leading-relaxed p-4 bg-dark-50/70 rounded-2xl border border-black/[0.06]">
+<div className="whitespace-pre-wrap rounded-xl border p-4 text-ink" style={{ fontSize: '15px', lineHeight: 1.7, background: '#F7F8FA', borderColor: 'var(--border)' }}>
                 {selectedMessage.message}
               </div>
 </div>
 
             {/* Previous reply status if exists */}
             {selectedMessage.reply && (
-              <div className="p-4 bg-emerald-950/20 rounded-2xl border border-emerald-500/30">
+              <div className="rounded-xl border p-4" style={{ background: '#F7F8FA', borderColor: 'var(--border)' }}>
 <div className="flex items-center justify-between mb-2">
-<span className="text-xs font-bold text-emerald-400">الرد الحالي المعروض للمستخدم:</span>
+<span className="text-xs font-bold text-ink">الرد الحالي المعروض للمستخدم:</span>
                   {selectedMessage.repliedAt && (
                     <span className="text-[10px] text-ink-muted">
                       {formatDate(selectedMessage.repliedAt)}
                     </span>
                   )}
                 </div>
-<p className="text-sm text-gray-200 whitespace-pre-wrap leading-relaxed">
+<p className="whitespace-pre-wrap text-ink" style={{ fontSize: '15px', lineHeight: 1.7 }}>
                   {selectedMessage.reply}
                 </p>
 </div>
@@ -236,7 +236,7 @@ export default function MessagesManager({ initialMessages }: { initialMessages: 
 <MessageCircle className="w-4 h-4" strokeWidth={1.75} />
 <span>{isSubmittingReply ? 'جاري الإرسال...' : selectedMessage.reply ? 'تحديث الرد على الموقع' : 'إرسال الرد على الموقع'}</span>
 </button>
-<span className="text-[11px] text-ink-faint">
+<span className="text-[11px] text-ink-muted">
                   سيتمكن المستخدم من رؤية هذا الرد مباشرة في ملفه الشخصي وصفحة التواصل
                 </span>
 </div>
@@ -246,7 +246,7 @@ export default function MessagesManager({ initialMessages }: { initialMessages: 
           <div className="glass p-16 rounded-3xl border border-black/[0.06] text-center text-xs text-ink-muted flex flex-col items-center justify-center min-h-[300px]">
 <Inbox className="w-4 h-4" strokeWidth={1.75} />
 <p className="font-semibold text-ink-muted mb-1">اختر رسالة من القائمة لعرض تفاصيلها</p>
-<p className="text-ink-faint text-[11px]">يمكنك قراءة استفسارات المستخدمين والرد عليها مباشرة داخل الموقع.</p>
+<p className="text-ink-muted text-[11px]">يمكنك قراءة استفسارات المستخدمين والرد عليها مباشرة داخل الموقع.</p>
 </div>
         )}
       </div>
