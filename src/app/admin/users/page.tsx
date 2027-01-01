@@ -48,7 +48,7 @@ export default async function AdminUsersPage() {
                     </span>
 </td>
 <td className="p-3">
-<span className={`text-[11px] ${u.isActive ? 'text-emerald-400' : 'text-red-400 font-bold'}`}>
+<span className="text-[11px] font-semibold" style={{ color: u.isActive ? 'var(--success)' : 'var(--danger)' }}>
                       {u.isActive ? '● نشط' : ' محظور'}
                     </span>
 </td>
