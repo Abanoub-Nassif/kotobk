@@ -1,6 +1,13 @@
 import MainLayout from '@/components/layout/MainLayout'
 import { BookOpen } from 'lucide-react'
 
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'من نحن',
+  description: 'تعرّف على كتبك: منصة عربية لقراءة الكتب الإلكترونية أونلاين.',
+}
+
 export default function AboutPage() {
   return (
     <MainLayout>
