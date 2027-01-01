@@ -61,7 +61,7 @@ export default async function AdminOrdersPage() {
 </td>
 <td className="p-3 font-bold text-gold text-sm">{formatPrice(order.total)}</td>
 <td className="p-3">
-<span className={`text-[10px] font-bold ${ order.status === 'paid' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-400' }`}>
+<span className={`rounded-full px-2.5 py-1 font-semibold ${ order.status === 'paid' ? 'badge-success' : 'badge-warning' }`} style={{ fontSize: '12px' }}>
                         {order.status === 'paid' ? 'مدفوع ومؤكد ' : order.status}
                       </span>
 </td>
