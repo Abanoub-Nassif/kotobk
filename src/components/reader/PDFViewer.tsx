@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { ArrowLeft, Download , Maximize2, Minimize2 } from 'lucide-react'
+import { ArrowLeft, Download, Maximize2, Minimize2, ExternalLink } from 'lucide-react'
 
 interface PDFViewerProps {
   bookId: string
@@ -140,6 +140,17 @@ export default function PDFViewer({
             {isFullScreen ? (<Minimize2 className="h-[18px] w-[18px]" strokeWidth={1.75} />) : (<Maximize2 className="h-[18px] w-[18px]" strokeWidth={1.75} />)}
           </button>
 
+          <a
+            href={fileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-black/[0.08] bg-black/[0.03] px-3 text-[13px] font-semibold text-ink-muted transition-colors hover:bg-black/[0.06] hover:text-ink"
+            title="افتح الملف في تاب جديد"
+          >
+            <ExternalLink className="h-[18px] w-[18px]" strokeWidth={1.75} />
+            <span>فتح في تاب جديد</span>
+          </a>
+
           {allowDownload && (
             <a
               href={fileUrl}
@@ -162,7 +173,15 @@ export default function PDFViewer({
         {isImage ? (
           <img src={fileUrl} alt={title} className="max-h-[85vh] max-w-full object-contain" />
         ) : (
-          <iframe src={viewerUrl} className="w-full h-full min-h-[75vh] border-0" title={title} />
+          <>
+            <iframe src={viewerUrl} className="w-full h-full min-h-[75vh] border-0" title={title} />
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-lg border border-white/15 bg-[rgba(9,18,30,0.72)] px-3 py-2 text-[12px] text-white backdrop-blur-sm">
+              لو الملف مش ظاهر،{' '}
+              <a href={fileUrl} target="_blank" rel="noopener noreferrer" className="font-bold underline">
+                افتحه في تاب جديد
+              </a>
+            </div>
+          </>
         )}
       </div>
 
