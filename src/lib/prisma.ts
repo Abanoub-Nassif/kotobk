@@ -9,7 +9,10 @@ let databaseUrl = process.env.DATABASE_URL || '';
 
 // إضافة حد الاتصالات برمجياً لتجنب مشكلة الـ FATAL: too many connections
 if (databaseUrl && !databaseUrl.includes('connection_limit')) {
-  databaseUrl += databaseUrl.includes('?') ? '&connection_limit=2' : '?connection_limit=2';
+  databaseUrl += databaseUrl.includes('?') ? '&connection_limit=1' : '?connection_limit=1';
+}
+if (databaseUrl && !databaseUrl.includes('pool_timeout')) {
+  databaseUrl += '&pool_timeout=20';
 }
 
 export const prisma =
@@ -23,4 +26,6 @@ export const prisma =
     log: process.env.NODE_ENV === 'development' ? ['query'] : ['error'],
   })
 
-if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma
+// نخزّن العميل عالميًا في الإنتاج كمان: Next بيبني bundles منفصلة لكل راوت،
+// وكل واحدة كانت بتعمل PrismaClient لوحدها فتستهلك اتصالات الداتابيز كلها
+globalForPrisma.prisma = prisma
