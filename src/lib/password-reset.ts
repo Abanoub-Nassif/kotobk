@@ -76,7 +76,8 @@ export async function sendResetEmail(to: string, name: string, link: string) {
     return { sent: false }
   }
 
-  const nodemailer = await import('nodemailer')
+  const mod: any = await import('nodemailer')
+  const nodemailer = mod.default ?? mod
   const transporter = nodemailer.createTransport({
     host: cfg.host,
     port: cfg.port,
