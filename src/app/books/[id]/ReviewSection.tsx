@@ -103,8 +103,12 @@ export default function ReviewSection({ bookId, reviews: initialReviews, userRat
 
       {/* Reviews List */}
       {reviews.length === 0 ? (
-        <div className="text-center py-8 text-ink-faint text-sm">
-          لا توجد مراجعات بعد. كن أول من يقيّم هذا الكتاب!
+        <div className="flex min-h-[240px] flex-col items-center justify-center rounded-xl border bg-white px-6 py-10 text-center" style={{ borderColor: 'var(--border)' }}>
+          <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full" style={{ background: 'var(--accent-soft)' }}>
+            <Star className="h-10 w-10" style={{ color: 'var(--accent-strong)' }} strokeWidth={1.4} />
+          </div>
+          <p className="font-semibold text-ink" style={{ fontSize: '16px' }}>لا توجد مراجعات بعد</p>
+          <p className="mt-1 text-ink2" style={{ fontSize: '14px', lineHeight: 1.7 }}>كن أول من يقيّم هذا الكتاب!</p>
         </div>
       ) : (
         <div className="space-y-4">
