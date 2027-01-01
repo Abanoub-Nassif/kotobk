@@ -97,8 +97,12 @@ export default function PDFViewer({
         canvas.height = Math.floor(viewport.height)
         canvas.style.width = `${Math.floor(viewport.width / ratio)}px`
         canvas.style.height = `${Math.floor(viewport.height / ratio)}px`
+        const ctx = canvas.getContext('2d') as CanvasRenderingContext2D
+        // الصفحة عربي (dir=rtl)، وكانفس بيورث الاتجاه ده فكروم بيعيد ترتيب
+        // الحروف جوه الرسمة والعربي بيطلع مقلوب. لازم الاتجاه ltr على الكانفس.
+        ctx.direction = 'ltr'
         await page.render({
-          canvasContext: canvas.getContext('2d') as CanvasRenderingContext2D,
+          canvasContext: ctx,
           viewport,
         }).promise
       } catch {
@@ -273,6 +277,8 @@ export default function PDFViewer({
             {!pdfError && (
               <canvas
                 ref={canvasRef}
+                dir="ltr"
+                style={{ direction: 'ltr' }}
                 className={`mx-auto block max-w-full rounded-md bg-white shadow-sm ${pdfLoading ? 'hidden' : ''}`}
                 aria-label={`صفحة ${currentPage} من ${title}`}
               />
