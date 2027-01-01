@@ -356,3 +356,25 @@ body {
 [class*="shadow-["] {
   box-shadow: var(--shadow-sm);
 }
+
+/* ===== جداول اللوحة (دستور التصميم) ===== */
+.admin-shell table { width: 100%; border-collapse: collapse; background: var(--surface); }
+.admin-shell thead th {
+  height: 44px;
+  padding: 0 16px;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: #F9FAFB;
+  white-space: nowrap;
+}
+.admin-shell tbody td {
+  height: 56px;
+  padding: 0 16px;
+  font-size: 14px;
+  color: var(--text-primary);
+  border-top: 1px solid rgba(9, 18, 30, 0.06);
+  vertical-align: middle;
+}
+.admin-shell tbody tr:hover { background: #FAFBFC; }
