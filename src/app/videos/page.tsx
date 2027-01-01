@@ -5,6 +5,13 @@ import Image from 'next/image'
 import { getYouTubeId, getYouTubeThumbnail } from '@/lib/utils'
 import { BookOpen, Film, Play } from 'lucide-react'
 
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'الفيديوهات',
+  description: 'فيديوهات ومراجعات الكتب على كتبك.',
+}
+
 // صفحة عامة: تتخزن وتتجدد كل دقيقة بدل ما تتبني من الداتابيز مع كل زيارة
 export const revalidate = 60
 
