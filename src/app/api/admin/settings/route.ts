@@ -7,7 +7,7 @@ import { authOptions, requireAdmin } from '@/lib/auth'
 export const dynamic = 'force-dynamic'
 
 // Public: Get site settings (sensitive keys are admin-only)
-const SENSITIVE_KEY = /(email|password|secret|token|admin|key|phone)/i
+const SENSITIVE_KEY = /(email|password|secret|token|admin|key|phone|pass|smtp)/i
 
 export async function GET() {
   try {
