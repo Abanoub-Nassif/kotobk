@@ -86,8 +86,13 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
     }
 
     const safeTitle = book.title.replace(/[\r\n"\\]/g, '_').slice(0, 120) || 'book'
+    // بعض المصادر بترجع application/octet-stream للـPDF، والمتصفح ساعتها بينزّله بدل ما يعرضه
+    const upstreamType = upstream.headers.get('content-type') || ''
+    const isPdfFile = /\.pdf(?:$|[?#])/i.test(rawUrl) || /pdf/i.test(upstreamType)
+    const contentType = isPdfFile ? 'application/pdf' : (upstreamType || 'application/octet-stream')
+
     const headers = new Headers({
-      'Content-Type': upstream.headers.get('content-type') || 'application/octet-stream',
+      'Content-Type': contentType,
       'Content-Disposition': `inline; filename="book.pdf"; filename*=UTF-8''${encodeURIComponent(`${safeTitle}.pdf`)}`,
       'Cache-Control': 'private, no-store',
       'X-Content-Type-Options': 'nosniff',
