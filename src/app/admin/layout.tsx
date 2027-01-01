@@ -25,7 +25,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex-1 overflow-y-auto p-6 lg:p-8">
+      <main className="admin-shell flex-1 overflow-y-auto p-6 lg:p-8">
         <div className="mx-auto max-w-[1200px]">
           {children}
         </div>
