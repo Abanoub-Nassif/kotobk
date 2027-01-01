@@ -86,7 +86,7 @@ export default function UserActions({ userId, isActive, role }: { userId: string
           onClick={handleToggleActive}
           disabled={loading}
           className={`px-2.5 py-1 rounded text-[11px] font-semibold transition-colors ${
-            isActive ? 'bg-red-500/10 text-red-400 hover:bg-red-500/20' : 'bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20'
+            isActive ? 'badge-danger' : 'badge-success'
           }`}
         >
           {isActive ? 'حظر الحساب' : 'إلغاء الحظر'}
