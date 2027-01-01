@@ -5,6 +5,13 @@ import BookSort from '@/components/books/BookSort'
 import Link from 'next/link'
 import { BookOpen } from 'lucide-react'
 
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'الكتب',
+  description: 'كل الكتب المتاحة على كتبك، ابحث، صنّف، واقرأ أونلاين.',
+}
+
 export const dynamic = 'force-dynamic'
 
 interface BooksPageProps {
