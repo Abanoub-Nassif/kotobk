@@ -121,7 +121,7 @@ export default function AdminSettingsPage() {
     <div className="max-w-3xl space-y-6">
 <div>
 <h1 className="text-2xl sm:text-3xl font-black text-ink mb-1">إعدادات الموقع <Settings className="inline w-6 h-6 align-[-3px]" strokeWidth={1.75} /></h1>
-<p className="text-ink-muted text-xs">تخصيص الهوية، بيانات الاتصال، روابط التواصل وإعدادات المتجر</p>
+<p className="text-ink-muted text-xs">تخصيص الهوية، بيانات الاتصال وإعدادات المتجر</p>
 </div>
 <form onSubmit={handleSave} className="glass p-6 sm:p-8 rounded-3xl border border-black/[0.06] space-y-6">
 <div>
@@ -163,51 +163,6 @@ export default function AdminSettingsPage() {
 </div>
 </div>
 <div className="pt-4 border-t border-black/[0.06]">
-<h2 className="text-sm font-bold text-ink mb-4">روابط مواقع التواصل الاجتماعي</h2>
-<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-<div>
-<label className="block text-xs font-semibold text-ink-muted mb-1.5">رابط فيسبوك</label>
-<input
-                type="url"
-                value={facebookUrl}
-                onChange={e => setFacebookUrl(e.target.value)}
-                className="input-dark text-xs w-full"
-                placeholder="https://facebook.com/..."
-              />
-</div>
-<div>
-<label className="block text-xs font-semibold text-ink-muted mb-1.5">رابط منصة X (تويتر)</label>
-<input
-                type="url"
-                value={twitterUrl}
-                onChange={e => setTwitterUrl(e.target.value)}
-                className="input-dark text-xs w-full"
-                placeholder="https://x.com/..."
-              />
-</div>
-<div>
-<label className="block text-xs font-semibold text-ink-muted mb-1.5">رابط انستجرام</label>
-<input
-                type="url"
-                value={instagramUrl}
-                onChange={e => setInstagramUrl(e.target.value)}
-                className="input-dark text-xs w-full"
-                placeholder="https://instagram.com/..."
-              />
-</div>
-<div>
-<label className="block text-xs font-semibold text-ink-muted mb-1.5">رابط قناة يوتيوب</label>
-<input
-                type="url"
-                value={youtubeUrl}
-                onChange={e => setYoutubeUrl(e.target.value)}
-                className="input-dark text-xs w-full"
-                placeholder="https://youtube.com/@..."
-              />
-</div>
-</div>
-</div>
-<div className="pt-4 border-t border-black/[0.06]">
 <h2 className="text-sm font-bold text-ink mb-4">إعدادات القراءة والتحميل</h2>
 <div className="space-y-3">
 <label className="flex items-center gap-2 text-xs text-ink-muted cursor-pointer">
@@ -233,59 +188,6 @@ export default function AdminSettingsPage() {
 </label>
 </div>
 </div>
-<div className="mt-8">
-  <h3 className="mb-1 font-bold text-ink" style={{ fontSize: '16px' }}>روابط التواصل الاجتماعي</h3>
-  <p className="mb-4 text-ink2" style={{ fontSize: '13px' }}>
-    أضف الروابط اللي عايزها واختار أيقونتها. أي رابط فاضي مش هيظهر في الفوتر.
-  </p>
-  <div className="space-y-3">
-    {socials.map((item, idx) => (
-      <div key={idx} className="flex flex-wrap items-center gap-3 rounded-lg border bg-white p-3" style={{ borderColor: 'var(--border)' }}>
-        <select
-          value={item.icon}
-          onChange={e => setSocials(prev => prev.map((x, i) => i === idx ? { ...x, icon: e.target.value } : x))}
-          className="input-dark"
-          style={{ height: '44px', fontSize: '14px', width: '150px' }}
-        >
-          {['youtube', 'whatsapp', 'tiktok', 'facebook', 'instagram', 'x', 'telegram', 'linkedin', 'globe'].map(icon => (
-            <option key={icon} value={icon}>{icon}</option>
-          ))}
-        </select>
-        <input
-          value={item.url}
-          onChange={e => setSocials(prev => prev.map((x, i) => i === idx ? { ...x, url: e.target.value } : x))}
-          placeholder="https://..."
-          className="input-dark flex-1"
-          style={{ height: '44px', fontSize: '14px', minWidth: '200px' }}
-        />
-        <input
-          value={item.label}
-          onChange={e => setSocials(prev => prev.map((x, i) => i === idx ? { ...x, label: e.target.value } : x))}
-          placeholder="الاسم"
-          className="input-dark"
-          style={{ height: '44px', fontSize: '14px', width: '130px' }}
-        />
-        <button
-          type="button"
-          onClick={() => setSocials(prev => prev.filter((_, i) => i !== idx))}
-          className="rounded-md px-3 font-semibold"
-          style={{ height: '44px', fontSize: '13px', color: 'var(--danger)', border: '1px solid var(--border)' }}
-        >
-          حذف
-        </button>
-      </div>
-    ))}
-    <button
-      type="button"
-      onClick={() => setSocials(prev => [...prev, { url: '', icon: 'youtube', label: '' }])}
-      className="btn-gold"
-      style={{ height: '44px', fontSize: '14px' }}
-    >
-      إضافة رابط
-    </button>
-  </div>
-</div>
-
 <div className="mt-8">
   <h3 className="mb-1 font-bold text-ink" style={{ fontSize: '16px' }}>إعدادات البريد (SMTP)</h3>
   <p className="mb-4 text-ink2" style={{ fontSize: '13px' }}>
