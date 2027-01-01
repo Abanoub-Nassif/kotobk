@@ -4,6 +4,13 @@ import Link from 'next/link'
 import ImageWithFallback from '@/components/ImageWithFallback'
 import { categoryIcon } from '@/components/CategoryIcon'
 
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'التصنيفات',
+  description: 'تصنيفات كتبك: روايات، تنمية بشرية، دين، تاريخ وأكثر.',
+}
+
 // صفحة عامة: تتخزن وتتجدد كل دقيقة بدل ما تتبني من الداتابيز مع كل زيارة
 export const revalidate = 60
 
