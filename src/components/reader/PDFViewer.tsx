@@ -133,10 +133,11 @@ export default function PDFViewer({
         <div className="flex items-center gap-2">
 <button
             onClick={toggleFullScreen}
-            className="p-1.5 rounded-lg bg-black/[0.04] hover:bg-black/[0.06] text-ink-muted text-xs"
+            aria-label={isFullScreen ? "خروج من وضع ملء الشاشة" : "ملء الشاشة"}
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-black/[0.08] bg-black/[0.03] text-ink-muted transition-colors hover:bg-black/[0.06] hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
             title={isFullScreen ? "خروج من وضع ملء الشاشة" : "ملء الشاشة"}
           >
-            {isFullScreen ? (<Minimize2 className="w-4 h-4" strokeWidth={1.75} />) : (<Maximize2 className="w-4 h-4" strokeWidth={1.75} />)}
+            {isFullScreen ? (<Minimize2 className="h-[18px] w-[18px]" strokeWidth={1.75} />) : (<Maximize2 className="h-[18px] w-[18px]" strokeWidth={1.75} />)}
           </button>
 
           {allowDownload && (
