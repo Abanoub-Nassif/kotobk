@@ -65,7 +65,7 @@ export default function AdminBookActions({ bookId, isPublished }: { bookId: stri
 <button
         onClick={handleDelete}
         disabled={loading}
-        className="p-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs"
+        className="p-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-xs" style={{ color: 'var(--danger)' }}
         title="حذف الكتاب"
       >
 <Trash2 className="w-4 h-4" strokeWidth={1.75} />
