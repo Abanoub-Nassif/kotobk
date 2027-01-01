@@ -14,6 +14,11 @@ export default function AdminSettingsPage() {
   const [twitterUrl, setTwitterUrl] = useState('')
   const [instagramUrl, setInstagramUrl] = useState('')
   const [youtubeUrl, setYoutubeUrl] = useState('')
+  const [smtpHost, setSmtpHost] = useState('')
+  const [smtpPort, setSmtpPort] = useState('587')
+  const [smtpUser, setSmtpUser] = useState('')
+  const [smtpPass, setSmtpPass] = useState('')
+  const [smtpFromName, setSmtpFromName] = useState('كتبك')
 
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -35,6 +40,10 @@ export default function AdminSettingsPage() {
           if (s.twitterUrl) setTwitterUrl(s.twitterUrl)
           if (s.instagramUrl) setInstagramUrl(s.instagramUrl)
           if (s.youtubeUrl) setYoutubeUrl(s.youtubeUrl)
+          if (s.smtp_host) setSmtpHost(s.smtp_host)
+          if (s.smtp_port) setSmtpPort(s.smtp_port)
+          if (s.smtp_user) setSmtpUser(s.smtp_user)
+          if (s.smtp_from_name) setSmtpFromName(s.smtp_from_name)
         }
       } catch (err) {
         console.error(err)
@@ -63,6 +72,11 @@ export default function AdminSettingsPage() {
           twitterUrl,
           instagramUrl,
           youtubeUrl,
+          smtp_host: smtpHost,
+          smtp_port: smtpPort,
+          smtp_user: smtpUser,
+          ...(smtpPass ? { smtp_pass: smtpPass } : {}),
+          smtp_from_name: smtpFromName,
         }),
       })
 
@@ -204,6 +218,35 @@ export default function AdminSettingsPage() {
 </label>
 </div>
 </div>
+<div className="mt-8">
+  <h3 className="mb-1 font-bold text-ink" style={{ fontSize: '16px' }}>إعدادات البريد (SMTP)</h3>
+  <p className="mb-4 text-ink2" style={{ fontSize: '13px' }}>
+    تُستخدم لإرسال رابط تعيين كلمة المرور. كلمة المرور محفوظة ومش بتتعرض تاني بعد الحفظ.
+  </p>
+  <div className="grid gap-4 sm:grid-cols-2">
+    <div>
+      <label className="mb-1.5 block font-semibold text-ink2" style={{ fontSize: '13px' }}>SMTP Host</label>
+      <input value={smtpHost} onChange={e => setSmtpHost(e.target.value)} placeholder="smtp.gmail.com" className="input-dark w-full" style={{ height: '48px', fontSize: '14px' }} />
+    </div>
+    <div>
+      <label className="mb-1.5 block font-semibold text-ink2" style={{ fontSize: '13px' }}>Port</label>
+      <input value={smtpPort} onChange={e => setSmtpPort(e.target.value)} placeholder="587" className="input-dark w-full" style={{ height: '48px', fontSize: '14px' }} />
+    </div>
+    <div>
+      <label className="mb-1.5 block font-semibold text-ink2" style={{ fontSize: '13px' }}>اسم المُرسل</label>
+      <input value={smtpFromName} onChange={e => setSmtpFromName(e.target.value)} placeholder="كتبك" className="input-dark w-full" style={{ height: '48px', fontSize: '14px' }} />
+    </div>
+    <div>
+      <label className="mb-1.5 block font-semibold text-ink2" style={{ fontSize: '13px' }}>البريد (User)</label>
+      <input value={smtpUser} onChange={e => setSmtpUser(e.target.value)} placeholder="you@gmail.com" className="input-dark w-full" style={{ height: '48px', fontSize: '14px' }} />
+    </div>
+    <div className="sm:col-span-2">
+      <label className="mb-1.5 block font-semibold text-ink2" style={{ fontSize: '13px' }}>كلمة مرور التطبيق (App Password)</label>
+      <input type="password" value={smtpPass} onChange={e => setSmtpPass(e.target.value)} placeholder="اتركها فاضية لو مش عايز تغيّرها" className="input-dark w-full" style={{ height: '48px', fontSize: '14px' }} />
+    </div>
+  </div>
+</div>
+
 <div className="pt-4 border-t border-black/[0.06] flex justify-end">
 <button
             type="submit"
