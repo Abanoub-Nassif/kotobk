@@ -4,15 +4,36 @@ import { Providers } from './providers'
 import { Toaster } from 'react-hot-toast'
 
 export const metadata: Metadata = {
-  title: 'كتبك | KOTOBK - عالم من الكتب بين يديك',
-  description: 'اكتشف عوالم جديدة، واقرأ قصصًا ومعارف لا تنتهي مع كتبك - متجر الكتب الإلكترونية العربي',
-  keywords: 'كتب إلكترونية، كتب pdf، مكتبة عربية، كتبك، kotobk',
-  openGraph: {
-    title: 'كتبك | KOTOBK',
-    description: 'عالم من الكتب بين يديك',
-    locale: 'ar_EG',
-    type: 'website',
+  metadataBase: new URL('https://kotobk.vercel.app'),
+  title: {
+    default: 'كتبك',
+    template: '%s — كتبك',
   },
+  description:
+    'متجر كتب إلكترونية عربي: اقرأ كتب PDF أونلاين، حمّل الكتب، وابنِ مكتبتك الخاصة.',
+  applicationName: 'كتبك',
+  keywords: ['كتب إلكترونية', 'كتب PDF', 'مكتبة عربية', 'كتبك', 'kotobk'],
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    locale: 'ar_EG',
+    url: 'https://kotobk.vercel.app',
+    siteName: 'كتبك',
+    title: 'كتبك',
+    description: 'اقرأ كتب PDF أونلاين وابنِ مكتبتك الخاصة.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'كتبك',
+    description: 'اقرأ كتب PDF أونلاين وابنِ مكتبتك الخاصة.',
+  },
+  appleWebApp: {
+    capable: true,
+    title: 'كتبك',
+    statusBarStyle: 'default',
+  },
+  manifest: '/manifest.webmanifest',
+  robots: { index: true, follow: true },
 }
 
 // قيم الباليت (مطابقة لـ :root في globals.css)
