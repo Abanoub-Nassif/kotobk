@@ -143,10 +143,10 @@ body {
 .book-card:hover { transform: translateY(-3px); }
 .book-card:hover .book-overlay { opacity: 1; }
 .book-overlay { opacity: 0; transition: opacity 0.3s ease; }
-/* على الأجهزة اللمس مفيش hover: نخلي الغلاف والقلب ظاهرين دايمًا */
+/* على الأجهزة اللمس مفيش hover: نخلي الغلاف ظاهر دايمًا.
+   القلب ظاهر دايمًا في كل الأحوال (مش معتمد على hover) */
 @media (hover: none) {
   .book-overlay { opacity: 1; }
-  .book-heart { opacity: 1; }
 }
 
 .scrollbar-none { scrollbar-width: none; -ms-overflow-style: none; }
