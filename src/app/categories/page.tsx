@@ -53,12 +53,12 @@ export default async function CategoriesPage() {
                   className="group block rounded-lg border bg-white p-5 text-right transition-all duration-240 hover:-translate-y-0.5"
                   style={{ borderColor: 'var(--border)', boxShadow: 'var(--shadow-sm)' }}
                 >
-                  <div className="mb-4 flex h-[72px] w-[72px] items-center justify-center rounded-full" style={{ background: 'var(--accent-soft)' }}>
+                  <div className="relative mb-4 flex h-[72px] w-[72px] shrink-0 items-center justify-center overflow-hidden rounded-full" style={{ background: 'var(--accent-soft)' }}>
                     {cat.image ? (
                       <ImageWithFallback
                         src={cat.image}
                         alt={cat.name}
-                        className="h-[72px] w-[72px] rounded-full object-cover"
+                        className="object-cover"
                         fallback={<Icon className="h-6 w-6" style={{ color: 'var(--accent-strong)' }} strokeWidth={1.6} />}
                       />
                     ) : (
