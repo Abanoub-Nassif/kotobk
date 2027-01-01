@@ -145,15 +145,16 @@ export default async function BooksPage({ searchParams }: BooksPageProps) {
 
         {/* Books Grid */}
         {books.length === 0 ? (
-          <div className="text-center py-20 glass rounded-3xl border border-black/[0.06]">
-<div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/80 border border-black/[0.06]">
-              <BookOpen className="h-6 w-6 text-primary" strokeWidth={1.5} />
+          <div className="mx-auto flex min-h-[240px] w-full max-w-lg flex-col items-center justify-center rounded-xl border bg-white px-6 py-12 text-center" style={{ borderColor: 'var(--border)', boxShadow: 'var(--shadow-sm)' }}>
+            <div className="mb-5 flex h-24 w-24 items-center justify-center rounded-full" style={{ background: 'var(--accent-soft)' }}>
+              <BookOpen className="h-14 w-14" style={{ color: 'var(--accent-strong)' }} strokeWidth={1.4} />
             </div>
-<h3 className="text-xl font-bold text-ink mb-2">لا توجد كتب متاحة حالياً</h3>
-<p className="text-ink-muted text-sm max-w-md mx-auto">
-              لم تتم إضافة كتب مطابقة لهذا التصنيف أو الفلتر بعد. يمكنك التحقق لاحقاً أو استعراض تصنيفات أخرى.
+            <h3 className="mb-2 font-bold text-ink" style={{ fontSize: '24px' }}>لا توجد كتب متاحة حاليًا</h3>
+            <p className="mb-6 text-ink2" style={{ fontSize: '16px', lineHeight: 1.75 }}>
+              مفيش كتب مطابقة للفلتر ده. جرّب تصنيف تاني أو ارجع لكل الكتب.
             </p>
-</div>
+            <Link href="/books" className="btn-primary">كل الكتب</Link>
+          </div>
         ) : (
           <div className="books-grid">
             {books.map(book => (
