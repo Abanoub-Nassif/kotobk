@@ -28,7 +28,7 @@ const nextConfig = {
     return [{ source: '/:path*', headers: securityHeaders }]
   },
   experimental: {
-    serverComponentsExternalPackages: ['@prisma/client', 'bcryptjs'],
+    serverComponentsExternalPackages: ['@prisma/client', 'bcryptjs', 'nodemailer'],
   },
   images: {
     // تم إضافة 'utfs.io' هنا للسماح بعرض أغلفة الكتب المرفوعة سحابياً
