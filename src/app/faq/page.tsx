@@ -1,6 +1,13 @@
 import MainLayout from '@/components/layout/MainLayout'
 import { HelpCircle } from 'lucide-react'
 
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'الأسئلة الشائعة',
+  description: 'إجابات عن أكثر الأسئلة تكرارًا حول الشراء والقراءة على كتبك.',
+}
+
 export default function FAQPage() {
   const faqs = [
     {
