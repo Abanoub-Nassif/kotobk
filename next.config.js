@@ -15,7 +15,7 @@ const securityHeaders = [
       "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
       "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com",
       "connect-src 'self' https:",
-      "object-src 'none'",
+      "object-src 'self'",
       "base-uri 'self'",
       "frame-ancestors 'self'",
     ].join('; '),
