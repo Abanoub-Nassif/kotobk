@@ -190,7 +190,7 @@ export default function CategoryManager({ initialCategories }: { initialCategori
 </button>
 <button
                   onClick={() => handleDelete(cat.id)}
-                  className="p-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs"
+                  className="p-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-xs" style={{ color: 'var(--danger)' }}
                 >
 <Trash2 className="w-8 h-8" strokeWidth={1.5} />
 </button>
