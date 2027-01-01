@@ -50,50 +50,64 @@ export async function verifyResetToken(token: string) {
   return user
 }
 
-/**
- * إرسال الإيميل. المزوّد متغير واحد: RESEND_API_KEY.
- * لو مش متظبط، الرابط بيطبع في اللوج (للتطوير).
- */
-export async function sendResetEmail(to: string, name: string, link: string) {
-  const apiKey = process.env.RESEND_API_KEY
-  const from = process.env.EMAIL_FROM || 'كتبك <onboarding@resend.dev>'
+/** إعدادات SMTP: من جدول الإعدادات أولًا، وfallback لمتغيرات البيئة */
+async function smtpConfig() {
+  const rows = await prisma.siteSettings.findMany({
+    where: { key: { in: ['smtp_host', 'smtp_port', 'smtp_user', 'smtp_pass', 'smtp_from_name'] } },
+    select: { key: true, value: true },
+  })
+  const map: Record<string, string> = {}
+  rows.forEach(r => { map[r.key] = r.value })
 
-  if (!apiKey) {
-    console.warn('[password-reset] RESEND_API_KEY غير متظبط. الرابط:', link)
+  return {
+    host: map.smtp_host || process.env.SMTP_HOST || '',
+    port: Number(map.smtp_port || process.env.SMTP_PORT || 587),
+    user: map.smtp_user || process.env.SMTP_USER || '',
+    pass: map.smtp_pass || process.env.SMTP_PASS || '',
+    fromName: map.smtp_from_name || process.env.SMTP_FROM_NAME || 'كتبك',
+  }
+}
+
+export async function sendResetEmail(to: string, name: string, link: string) {
+  const cfg = await smtpConfig()
+
+  if (!cfg.host || !cfg.user || !cfg.pass) {
+    console.warn('[password-reset] إعدادات SMTP ناقصة. الرابط:', link)
     return { sent: false }
   }
 
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      from,
-      to,
-      subject: 'تعيين كلمة مرور جديدة لحسابك في كتبك',
-      html: `
-        <div style="font-family:system-ui,Segoe UI,Tahoma,sans-serif;direction:rtl;text-align:right;padding:24px">
-          <h2 style="color:#1C1C1E;margin:0 0 12px">أهلًا ${name || ''}</h2>
-          <p style="color:#5B6B80;line-height:1.8;margin:0 0 20px">
-            وصلنا طلب لتعيين كلمة مرور جديدة لحسابك في كتبك. الرابط صالح لمدة ساعة ويُستخدم مرة واحدة.
-          </p>
-          <a href="${link}" style="display:inline-block;background:#1F6FE0;color:#fff;text-decoration:none;padding:12px 24px;border-radius:12px;font-weight:600">
-            تعيين كلمة المرور الجديدة
-          </a>
-          <p style="color:#5B6B80;font-size:13px;line-height:1.7;margin-top:20px">
-            لو مش إنت اللي طلبت ده، تجاهل الرسالة — كلمة مرورك مش هتتغير.
-          </p>
-        </div>`,
-    }),
+  const nodemailer = await import('nodemailer')
+  const transporter = nodemailer.createTransport({
+    host: cfg.host,
+    port: cfg.port,
+    secure: cfg.port === 465,
+    auth: { user: cfg.user, pass: cfg.pass },
   })
 
-  if (!res.ok) {
-    const detail = await res.text()
-    console.error('[password-reset] فشل إرسال الإيميل:', res.status, detail)
+  const html = `
+    <div style="font-family:system-ui,Segoe UI,Tahoma,sans-serif;direction:rtl;text-align:right;padding:24px">
+      <h2 style="color:#1C1C1E;margin:0 0 12px">أهلًا ${name || ''}</h2>
+      <p style="color:#5B6B80;line-height:1.8;margin:0 0 20px">
+        وصلنا طلب لتعيين كلمة مرور جديدة لحسابك في كتبك. الرابط صالح لمدة ساعة ويُستخدم مرة واحدة.
+      </p>
+      <a href="${link}" style="display:inline-block;background:#1F6FE0;color:#fff;text-decoration:none;padding:12px 24px;border-radius:12px;font-weight:600">
+        تعيين كلمة المرور الجديدة
+      </a>
+      <p style="color:#5B6B80;font-size:13px;line-height:1.7;margin-top:20px">
+        لو مش إنت اللي طلبت ده، تجاهل الرسالة — كلمة مرورك مش هتتغير.
+      </p>
+    </div>`
+
+  try {
+    await transporter.sendMail({
+      from: `"${cfg.fromName}" <${cfg.user}>`,
+      to,
+      subject: 'تعيين كلمة مرور جديدة لحسابك في كتبك',
+      html,
+    })
+    return { sent: true }
+  } catch (error) {
+    console.error('[password-reset] فشل إرسال الإيميل:', error)
     return { sent: false }
   }
-
-  return { sent: true }
 }
