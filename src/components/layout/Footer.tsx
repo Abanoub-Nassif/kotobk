@@ -2,7 +2,25 @@
 
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { Facebook, Instagram, Youtube, Twitter } from 'lucide-react'
+import { Facebook, Instagram, Youtube, Twitter, Send, Linkedin, Globe, Music2, MessageCircle } from 'lucide-react'
+
+
+const SOCIAL_ICONS: Record<string, any> = {
+  youtube: Youtube,
+  whatsapp: MessageCircle,
+  tiktok: Music2,
+  facebook: Facebook,
+  instagram: Instagram,
+  x: Twitter,
+  twitter: Twitter,
+  telegram: Send,
+  linkedin: Linkedin,
+}
+
+function socialIcon(name?: string) {
+  if (!name) return Globe
+  return SOCIAL_ICONS[String(name).toLowerCase()] || Globe
+}
 
 export default function Footer() {
   const [settings, setSettings] = useState<{
@@ -28,17 +46,32 @@ export default function Footer() {
     loadSettings()
   }, [])
 
-  const facebookUrl = settings.facebookUrl || '#'
-  const twitterUrl = settings.twitterUrl || '#'
-  const instagramUrl = settings.instagramUrl || '#'
-  const youtubeUrl = settings.youtubeUrl || '#'
+  // الروابط الاجتماعية: قايمة من الإعدادات، وأي رابط فاضي ميتعرضش خالص
+  const socials = (() => {
+    const raw = (settings as any).social_links
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw)
+        if (Array.isArray(parsed)) {
+          return parsed
+            .filter((item: any) => item && typeof item.url === 'string' && item.url.trim())
+            .map((item: any) => ({
+              href: item.url.trim(),
+              label: item.label || item.icon || 'رابط',
+              Icon: socialIcon(item.icon),
+            }))
+        }
+      } catch {
+        // تجاهل لو القيمة مش JSON صالح
+      }
+    }
 
-  const socials = [
-    { href: twitterUrl, label: 'تويتر / X', Icon: Twitter },
-    { href: facebookUrl, label: 'فيسبوك', Icon: Facebook },
-    { href: instagramUrl, label: 'انستجرام', Icon: Instagram },
-    { href: youtubeUrl, label: 'يوتيوب', Icon: Youtube },
-  ]
+    return [
+      { href: settings.youtubeUrl || '', label: 'يوتيوب', Icon: Youtube },
+      { href: settings.facebookUrl || '', label: 'فيسبوك', Icon: Facebook },
+      { href: settings.instagramUrl || '', label: 'انستجرام', Icon: Instagram },
+    ].filter(item => item.href && item.href !== '#')
+  })()
 
   const linkGroups = [
     {
