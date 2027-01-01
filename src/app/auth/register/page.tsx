@@ -70,7 +70,7 @@ function RegisterForm() {
   }
 
   return (
-    <div className="w-full max-w-md glass-dark p-8 sm:p-10 rounded-3xl border border-primary/30 shadow-purple-lg">
+    <div className="w-full max-w-[420px] rounded-xl border bg-white p-8 sm:p-10" style={{ borderColor: 'var(--border)', boxShadow: 'var(--shadow-lg)' }}>
       <div className="text-center mb-8">
         <Link href="/" className="inline-flex items-center gap-2 mb-3">
           <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary to-primary-800 flex items-center justify-center shadow-purple">
@@ -90,7 +90,7 @@ function RegisterForm() {
             onChange={e => setName(e.target.value)}
             placeholder="محمد أحمد"
             required
-            className="input-dark text-sm w-full"
+            className="input-dark w-full" style={{ height: '52px', borderRadius: '12px', fontSize: '15px' }}
           />
         </div>
 
@@ -102,7 +102,7 @@ function RegisterForm() {
             onChange={e => setEmail(e.target.value)}
             placeholder="example@kotobk.com"
             required
-            className="input-dark text-sm w-full"
+            className="input-dark w-full" style={{ height: '52px', borderRadius: '12px', fontSize: '15px' }}
           />
         </div>
 
@@ -115,7 +115,7 @@ function RegisterForm() {
             onChange={e => setPassword(e.target.value)}
             placeholder="•••••••• (٨ أحرف على الأقل)"
             required
-            className="input-dark text-sm w-full pl-11"
+            className="input-dark w-full pl-11" style={{ height: '52px', borderRadius: '12px', fontSize: '15px' }}
           />
           <button
             type="button"
@@ -136,7 +136,7 @@ function RegisterForm() {
             onChange={e => setConfirmPassword(e.target.value)}
             placeholder="••••••••"
             required
-            className="input-dark text-sm w-full"
+            className="input-dark w-full" style={{ height: '52px', borderRadius: '12px', fontSize: '15px' }}
           />
         </div>
 
