@@ -24,15 +24,33 @@ export default function Navbar() {
   const [activeHref, setActiveHref] = useState<string>(pathname)
 
   useEffect(() => {
-    // لو اللينك المختار لسه جوه نفس المسار سيب عليه، غير كده رجّع للمسار الحالي
-    const stillValid = navLinks.some(l => l.href === activeHref && l.href.split('?')[0] === pathname)
-    if (!stillValid) setActiveHref(pathname)
+    // نحدد اللينك النشط من العنوان الحقيقي (بما فيه ?filter=free / ?filter=paid)
+    const filter = typeof window !== 'undefined'
+      ? new URLSearchParams(window.location.search).get('filter')
+      : null
+    const match = navLinks.find(l => {
+      const [path, query] = l.href.split('?')
+      if (path !== pathname) return false
+      if (!query) return !filter
+      return new URLSearchParams(query).get('filter') === filter
+    })
+    setActiveHref(match ? match.href : pathname)
   }, [pathname])
 
   useEffect(() => {
-    const idx = navLinks.findIndex(l => l.href === activeHref)
-    const el = linkRefs.current[idx >= 0 ? idx : 0]
-    if (el) setIndicator({ left: el.offsetLeft, width: el.offsetWidth, ready: true })
+    const place = () => {
+      const idx = navLinks.findIndex(l => l.href === activeHref)
+      const el = linkRefs.current[idx >= 0 ? idx : 0]
+      if (el) setIndicator({ left: el.offsetLeft, width: el.offsetWidth, ready: true })
+    }
+    place()
+    window.addEventListener('resize', place)
+    // بعد ما الخطوط تتحمّل الأعراض بتتغير، فنعيد الحساب
+    const t = window.setTimeout(place, 400)
+    return () => {
+      window.removeEventListener('resize', place)
+      window.clearTimeout(t)
+    }
   }, [activeHref, pathname])
 
   useEffect(() => {
@@ -74,7 +92,7 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop nav */}
-            <div ref={navRef} className="hidden lg:flex relative items-center gap-7">
+            <div ref={navRef} className="relative hidden items-center gap-1 lg:flex">
               <span
                 aria-hidden="true"
                 className="nav-indicator"
@@ -93,11 +111,11 @@ export default function Navbar() {
                     onClick={() => setActiveHref(link.href)}
                     ref={el => { linkRefs.current[i] = el }}
                     style={active ? { color: 'var(--accent-strong)' } : undefined}
-                    className={`relative z-10 flex items-center gap-2 rounded-full px-4 py-2 transition-colors ${
+                    className={`relative z-10 flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[10px] px-3 py-2 transition-colors ${
                       active ? 'font-semibold' : 'text-ink2 hover:text-ink'
                     }`}
                   >
-                    <link.Icon className="h-5 w-5" strokeWidth={1.75} />
+                    <link.Icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
                     {link.label}
                   </Link>
                 )
@@ -230,7 +248,7 @@ export default function Navbar() {
                 href={link.href}
                 onClick={() => setIsMobileOpen(false)}
                 className={`flex items-center gap-3 py-3 text-sm font-medium transition-colors ${
-                  pathname === link.href ? 'text-ink' : 'text-ink-muted hover:text-ink'
+                  activeHref === link.href ? 'text-ink font-semibold' : 'text-ink-muted hover:text-ink'
                 }`}
               >
                 <link.Icon className="w-4 h-4" strokeWidth={1.75} />
