@@ -19,6 +19,7 @@ export default function AdminSettingsPage() {
   const [smtpUser, setSmtpUser] = useState('')
   const [smtpPass, setSmtpPass] = useState('')
   const [smtpFromName, setSmtpFromName] = useState('كتبك')
+  const [socials, setSocials] = useState<{ url: string; icon: string; label: string }[]>([])
 
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -44,6 +45,19 @@ export default function AdminSettingsPage() {
           if (s.smtp_port) setSmtpPort(s.smtp_port)
           if (s.smtp_user) setSmtpUser(s.smtp_user)
           if (s.smtp_from_name) setSmtpFromName(s.smtp_from_name)
+          if (s.social_links) {
+            try {
+              const parsed = JSON.parse(s.social_links)
+              if (Array.isArray(parsed)) setSocials(parsed)
+            } catch {}
+          } else {
+            const legacy = [
+              { url: s.youtubeUrl || '', icon: 'youtube', label: 'يوتيوب' },
+              { url: s.facebookUrl || '', icon: 'facebook', label: 'فيسبوك' },
+              { url: s.instagramUrl || '', icon: 'instagram', label: 'انستجرام' },
+            ].filter(item => item.url)
+            if (legacy.length) setSocials(legacy)
+          }
         }
       } catch (err) {
         console.error(err)
@@ -77,6 +91,7 @@ export default function AdminSettingsPage() {
           smtp_user: smtpUser,
           ...(smtpPass ? { smtp_pass: smtpPass } : {}),
           smtp_from_name: smtpFromName,
+          social_links: JSON.stringify(socials.filter(item => item.url.trim())),
         }),
       })
 
@@ -218,6 +233,59 @@ export default function AdminSettingsPage() {
 </label>
 </div>
 </div>
+<div className="mt-8">
+  <h3 className="mb-1 font-bold text-ink" style={{ fontSize: '16px' }}>روابط التواصل الاجتماعي</h3>
+  <p className="mb-4 text-ink2" style={{ fontSize: '13px' }}>
+    أضف الروابط اللي عايزها واختار أيقونتها. أي رابط فاضي مش هيظهر في الفوتر.
+  </p>
+  <div className="space-y-3">
+    {socials.map((item, idx) => (
+      <div key={idx} className="flex flex-wrap items-center gap-3 rounded-lg border bg-white p-3" style={{ borderColor: 'var(--border)' }}>
+        <select
+          value={item.icon}
+          onChange={e => setSocials(prev => prev.map((x, i) => i === idx ? { ...x, icon: e.target.value } : x))}
+          className="input-dark"
+          style={{ height: '44px', fontSize: '14px', width: '150px' }}
+        >
+          {['youtube', 'whatsapp', 'tiktok', 'facebook', 'instagram', 'x', 'telegram', 'linkedin', 'globe'].map(icon => (
+            <option key={icon} value={icon}>{icon}</option>
+          ))}
+        </select>
+        <input
+          value={item.url}
+          onChange={e => setSocials(prev => prev.map((x, i) => i === idx ? { ...x, url: e.target.value } : x))}
+          placeholder="https://..."
+          className="input-dark flex-1"
+          style={{ height: '44px', fontSize: '14px', minWidth: '200px' }}
+        />
+        <input
+          value={item.label}
+          onChange={e => setSocials(prev => prev.map((x, i) => i === idx ? { ...x, label: e.target.value } : x))}
+          placeholder="الاسم"
+          className="input-dark"
+          style={{ height: '44px', fontSize: '14px', width: '130px' }}
+        />
+        <button
+          type="button"
+          onClick={() => setSocials(prev => prev.filter((_, i) => i !== idx))}
+          className="rounded-md px-3 font-semibold"
+          style={{ height: '44px', fontSize: '13px', color: 'var(--danger)', border: '1px solid var(--border)' }}
+        >
+          حذف
+        </button>
+      </div>
+    ))}
+    <button
+      type="button"
+      onClick={() => setSocials(prev => [...prev, { url: '', icon: 'youtube', label: '' }])}
+      className="btn-gold"
+      style={{ height: '44px', fontSize: '14px' }}
+    >
+      إضافة رابط
+    </button>
+  </div>
+</div>
+
 <div className="mt-8">
   <h3 className="mb-1 font-bold text-ink" style={{ fontSize: '16px' }}>إعدادات البريد (SMTP)</h3>
   <p className="mb-4 text-ink2" style={{ fontSize: '13px' }}>
