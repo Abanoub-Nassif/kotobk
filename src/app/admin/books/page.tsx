@@ -87,7 +87,7 @@ export default async function AdminBooksPage() {
                         ) : (
                           <span className="badge-paid text-[10px]">مدفوع</span>
                         )}
-                        <span className={`text-[10px] ${book.isPublished ? 'text-emerald-400' : 'text-ink-faint'}`}>
+                        <span className="text-[11px] font-semibold" style={{ color: book.isPublished ? 'var(--success)' : 'var(--text-muted)' }}>
                           {book.isPublished ? '● منشور' : '○ مخفي'}
                         </span>
 </div>
